@@ -8,10 +8,12 @@
  * @module
  */
 
+import type * as account from "../account.js";
 import type * as ai from "../ai.js";
 import type * as allowance from "../allowance.js";
 import type * as auth from "../auth.js";
 import type * as batches from "../batches.js";
+import type * as billing from "../billing.js";
 import type * as budget from "../budget.js";
 import type * as costAccounting from "../costAccounting.js";
 import type * as http from "../http.js";
@@ -24,10 +26,12 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  account: typeof account;
   ai: typeof ai;
   allowance: typeof allowance;
   auth: typeof auth;
   batches: typeof batches;
+  billing: typeof billing;
   budget: typeof budget;
   costAccounting: typeof costAccounting;
   http: typeof http;
