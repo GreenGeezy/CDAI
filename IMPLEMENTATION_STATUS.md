@@ -10,7 +10,7 @@
 - Photo re-encoding utility prepares bounded JPEGs without original metadata.
 
 ## External steps still required
-- Confirm CDAI private before any push; no source has been uploaded.
+- CDAI privacy confirmed in GitHub; baseline and implementation pushed to main.
 - Deploy website to Cloudflare Pages; then add explicit Hostinger `infusekit` CNAME.
 - Configure Codemagic `infusekit_ios` environment group and signing; configure `infusekit_upload` Android signing identity.
 - Create InfuseKit App Store Connect record and live subscription products.
@@ -18,6 +18,6 @@
 - Replace prelaunch privacy/terms disclosures with actual connected-app data handling before connected testing.
 - Existing conservative five-cent request reservation still needs a verified upper-bound model-cost check before production traffic.
 
-Browser inspection was attempted twice during the continuation, but the tool returned a Work-settings disabled message. This is a tool-access blocker, not a claim that the user has not enabled or authorized browser use.
+Browser access recovered on retry. GitHub identity verification completed by the user. Cloudflare Pages project infusekit created; static website upload is in progress.
 
-Do not claim the app is production-ready or that a signed TestFlight build exists. No public deployment or DNS mutation has been performed.
+Do not claim the app is production-ready or that a signed TestFlight build exists. Hostinger infusekit CNAME points to infusekit.pages.dev, TTL 300. Existing records preserved.
