@@ -1,0 +1,20 @@
+{
+  "name": "infusekit-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "astro": "^7.4.2"
+  },
+  "optionalDependencies": {
+    "@astrojs/compiler-binding-win32-x64-msvc": "0.5.2",
+    "@rolldown/binding-win32-x64-msvc": "1.2.15"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

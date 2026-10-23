@@ -1,0 +1,64 @@
+workflows:
+  ios-testflight:
+    name: InfuseKit iOS TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      node: 22.22.0
+      xcode: latest
+      groups:
+        - infusekit_ios
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.agcomsolutions.infusekit
+      vars:
+        XCODE_PROJECT: ios/App/App.xcodeproj
+        XCODE_SCHEME: App
+    scripts:
+      - name: Install dependencies
+        script: npm ci
+      - name: Validate application
+        script: |
+          node --test tests/*.test.mjs
+          npm run build
+      - name: Synchronize native packages on macOS
+        script: npx cap sync ios
+      - name: Configure signing
+        script: xcode-project use-profiles
+      - name: Set unique build number
+        script: |
+          cd ios/App
+          agvtool new-version -all "$(($BUILD_NUMBER + 100))"
+      - name: Build signed archive
+        script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
+        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
+        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        submit_to_testflight: true
+  android-internal:
+    name: InfuseKit Android bundle
+    instance_type: linux_x2
+    max_build_duration: 30
+    environment:
+      node: 22.22.0
+      java: 21
+      android_signing:
+        - infusekit_upload
+    scripts:
+      - name: Build web application
+        script: |
+          npm ci
+          node --test tests/*.test.mjs
+          npm run build
+          npx cap sync android
+      - name: Build Android bundle
+        script: |
+          cd android
+          ./gradlew bundleRelease
+    artifacts:
+      - android/app/build/outputs/**/*.aab

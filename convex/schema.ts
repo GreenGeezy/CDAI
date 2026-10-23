@@ -5,6 +5,6 @@ export default defineSchema({...authTables,
  batches:defineTable({owner:v.string(),name:v.string(),notes:v.string(),createdAt:v.number()}).index('by_owner',['owner']),
  reports:defineTable({owner:v.string(),message:v.string(),createdAt:v.number()}),
  budgets:defineTable({month:v.string(),reservedCents:v.number()}).index('by_month',['month']),
- requests:defineTable({owner:v.string(),requestId:v.string(),status:v.union(v.literal('pending'),v.literal('success'),v.literal('failed')),createdAt:v.number(),reservedCents:v.number()}).index('by_owner',['owner']).index('by_request',['owner','requestId']),
+ requests:defineTable({owner:v.string(),requestId:v.string(),status:v.union(v.literal('pending'),v.literal('success'),v.literal('failed')),createdAt:v.number(),reservedCents:v.number(),settledCents:v.optional(v.number())}).index('by_owner',['owner']).index('by_request',['owner','requestId']),
  entitlements:defineTable({owner:v.string(),expiresAt:v.number(),trial:v.boolean(),trialStartedAt:v.optional(v.number())}).index('by_owner',['owner'])
 });

@@ -42,7 +42,7 @@ export const personalize=action({args:{templateId:v.string(),ingredients:v.strin
   const id=await ctx.runMutation(internal.budget.reserve,{owner:identity.subject,requestId:args.requestId});
   try{
     const result=await adapt(args.templateId,args.ingredients);
-    await ctx.runMutation(internal.budget.settle,{id,success:true});
+    await ctx.runMutation(internal.budget.settle,{id,success:true,costUsd:result.costUsd??undefined});
     return result.recipe;
   }catch{
     await ctx.runMutation(internal.budget.settle,{id,success:false});
@@ -55,7 +55,7 @@ export const pilotCheck=internalAction({args:{},handler:async(ctx)=>{
   const id=await ctx.runMutation(internal.budget.reserve,{owner:'internal-pilot',requestId:crypto.randomUUID()});
   try{
     const result=await adapt('oats','1 cup oats, 1 cup oat milk, 1/2 cup plain yogurt, 1/2 cup blueberries');
-    await ctx.runMutation(internal.budget.settle,{id,success:true});
+    await ctx.runMutation(internal.budget.settle,{id,success:true,costUsd:result.costUsd??undefined});
     return result;
   }catch(error){await ctx.runMutation(internal.budget.settle,{id,success:false});throw error;}
 }});

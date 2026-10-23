@@ -13,6 +13,7 @@ import type * as allowance from "../allowance.js";
 import type * as auth from "../auth.js";
 import type * as batches from "../batches.js";
 import type * as budget from "../budget.js";
+import type * as costAccounting from "../costAccounting.js";
 import type * as http from "../http.js";
 
 import type {
@@ -27,6 +28,7 @@ declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   batches: typeof batches;
   budget: typeof budget;
+  costAccounting: typeof costAccounting;
   http: typeof http;
 }>;
 

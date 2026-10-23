@@ -1,6 +1,7 @@
 import {internalMutation} from './_generated/server';
 import {v} from 'convex/values';
 import {allowance} from './allowance';
+import {settledCents} from './costAccounting';
 // Conservative reservations are retained on failure: provider billing can occur
 // even if the client never receives a response. Customer allowance is separate.
 export const reserve=internalMutation({args:{owner:v.string(),requestId:v.string()},handler:async(ctx,{owner,requestId})=>{
@@ -13,4 +14,12 @@ export const reserve=internalMutation({args:{owner:v.string(),requestId:v.string
  if(budget)await ctx.db.patch(budget._id,{reservedCents:budget.reservedCents+cents});else await ctx.db.insert('budgets',{month,reservedCents:cents});
  return ctx.db.insert('requests',{owner,requestId,status:'pending',createdAt:now,reservedCents:cents});
 }});
-export const settle=internalMutation({args:{id:v.id('requests'),success:v.boolean()},handler:async(ctx,{id,success})=>{const row=await ctx.db.get(id);if(row?.status==='pending')await ctx.db.patch(id,{status:success?'success':'failed'});}});
+export const settle=internalMutation({args:{id:v.id('requests'),success:v.boolean(),costUsd:v.optional(v.number())},handler:async(ctx,{id,success,costUsd})=>{
+ const row=await ctx.db.get(id);if(!row||row.status!=='pending')return;
+ const actual=settledCents(row.reservedCents,costUsd);
+ // Settle against the original reservation month, including across midnight UTC.
+ const month=new Date(row.createdAt).toISOString().slice(0,7);
+ const budget=await ctx.db.query('budgets').withIndex('by_month',q=>q.eq('month',month)).unique();
+ if(budget)await ctx.db.patch(budget._id,{reservedCents:Math.max(0,budget.reservedCents-row.reservedCents+actual)});
+ await ctx.db.patch(id,{status:success?'success':'failed',settledCents:actual});
+}});

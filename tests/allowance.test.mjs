@@ -5,9 +5,10 @@ import ts from 'typescript';
 const source=ts.transpileModule(fs.readFileSync(new URL('../convex/allowance.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext}}).outputText;
 const {allowance}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
 const now=1800000000000;
-test('free success is lifetime; failures and abandoned requests do not use allowance',()=>{
+test('free success is lifetime; pending requests cannot bypass limits',()=>{
  assert.equal(allowance([{status:'success',createdAt:1}],null,now).remaining,0);
- assert.equal(allowance([{status:'failed',createdAt:now},{status:'pending',createdAt:now-120001}],null,now).remaining,1);
+ assert.equal(allowance([{status:'failed',createdAt:now}],null,now).remaining,1);
+ assert.equal(allowance([{status:'pending',createdAt:now-120001}],null,now).remaining,0);
  assert.equal(allowance([{status:'pending',createdAt:now}],null,now).remaining,0);
 });
 test('trial starts a separate allowance from the initial free recipe',()=>{
