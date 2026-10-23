@@ -7,6 +7,7 @@ import {settledCents} from './costAccounting';
 export const reserve=internalMutation({args:{owner:v.string(),requestId:v.string()},handler:async(ctx,{owner,requestId})=>{
  const prior=await ctx.db.query('requests').withIndex('by_request',q=>q.eq('owner',owner).eq('requestId',requestId)).unique();if(prior)throw new Error('Request already submitted.');
  const now=Date.now();const history=await ctx.db.query('requests').withIndex('by_owner',q=>q.eq('owner',owner)).collect();
+ if(history.filter(r=>r.createdAt>now-60000).length>=6)throw new Error('Please wait a minute before trying again.');
  const entitlement=await ctx.db.query('entitlements').withIndex('by_owner',q=>q.eq('owner',owner)).unique();
  if(allowance(history,entitlement,now).remaining===0)throw new Error('Your recipe allowance has been reached.');
  const month=new Date(now).toISOString().slice(0,7);const budget=await ctx.db.query('budgets').withIndex('by_month',q=>q.eq('month',month)).unique();

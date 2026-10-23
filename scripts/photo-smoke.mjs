@@ -1,0 +1,13 @@
+import {ConvexHttpClient} from 'convex/browser';
+import {makeFunctionReference} from 'convex/server';
+import fs from 'node:fs';
+const client=new ConvexHttpClient('https://opulent-barracuda-114.convex.cloud');
+const login=await client.action(makeFunctionReference('auth:signIn'),{provider:'anonymous'});
+if(!login.tokens?.token)throw new Error('Guest authentication failed');
+client.setAuth(login.tokens.token);
+const file=fs.readFileSync('public/images/pantry.jpg');
+const result=await client.action(makeFunctionReference('vision:recognize'),{image:'data:image/jpeg;base64,'+file.toString('base64'),consent:true,requestId:crypto.randomUUID()});
+console.log(JSON.stringify({stage:'recognition',result}));
+if(!result.ingredients.length)throw new Error('Expected pantry ingredients');
+const recipe=await client.action(makeFunctionReference('ai:personalize'),{templateId:'brownies',ingredients:result.ingredients.join(', '),requestId:crypto.randomUUID()});
+console.log(JSON.stringify({stage:'recipe',recipe}));
