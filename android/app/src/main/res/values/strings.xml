@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">InfuseKit</string>
+    <string name="title_activity_main">InfuseKit</string>
+    <string name="package_name">com.agcomsolutions.infusekit</string>
+    <string name="custom_url_scheme">com.agcomsolutions.infusekit</string>
+</resources>
