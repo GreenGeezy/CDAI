@@ -74,3 +74,10 @@ https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purch
 - Ingredient matching presents three catalogue options with additional ingredients before any cloud request. Failed AI or exhausted allowance does not remove these options.
 - All presets have prepared cannabis fat substitutions within the guided cooking steps, including added measured recipe fats for oat bites, chia pudding and egg bites. These recipes remain drafts awaiting cook testing.
 - 29 regression checks pass. No iPhone purchase success or public-release readiness is claimed by these code checks.
+
+## Model upgrade — October 24
+- Supersedes the earlier 2.5-model entries: Gemini 3.5 Flash-Lite is deployed to development and production for recognition and recipes.
+- Verified a production operator request reports the new model and returns a complete recipe. Improved full ingredient-list instructions, boxed-mix substitutions and missing-staple handling.
+- 31 automated checks, production build, iOS sync, connected photo-to-recipe flow, sparse pantry tests, account isolation and deletion checks pass.
+- Latest code must be built through Codemagic main / ios-testflight before the iPhone receives frontend changes. The server model upgrade is already live.
+- Remaining public-release blockers above are not waived by these checks. This is an internal TestFlight candidate, not a verified public-release build.

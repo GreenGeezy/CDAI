@@ -25,3 +25,7 @@ test('peanuts alone returns recipes with additional ingredients',()=>{const matc
 const edibleCode=fs.readFileSync('src/edibleCooking.ts','utf8').replace("'./presets'",JSON.stringify(presetsURL));
 const {edibleCookingSteps}=await import(asModule(edibleCode));
 test('every preset has explicit prepared-cannabis steps in cooking mode',()=>{for(const recipe of presets){const steps=edibleCookingSteps(recipe.ingredients,recipe.steps);assert.match(steps[0],/prepared cannabis/,recipe.id);assert.match(steps.at(-1),/Label the finished food/,recipe.id)}});
+
+const {includeMissingStaples}=await import(asModule(fs.readFileSync('src/pantryCompleteness.ts','utf8')));
+test('unconfirmed staples are shown even when the model omits them',()=>{assert.deepEqual(includeMissingStaples(['1 cup flour','1/4 tsp salt','2 eggs'],[],JSON.stringify({pantry:'flour, eggs'})),['1/4 tsp salt'])});
+test('confirmed and optional staples do not become shopping requirements',()=>{assert.deepEqual(includeMissingStaples(['1/4 tsp salt','optional sugar'],[],'salt'),[])});

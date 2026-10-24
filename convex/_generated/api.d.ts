@@ -10,6 +10,7 @@
 
 import type * as account from "../account.js";
 import type * as ai from "../ai.js";
+import type * as aiConfig from "../aiConfig.js";
 import type * as allowance from "../allowance.js";
 import type * as appleNative from "../appleNative.js";
 import type * as auth from "../auth.js";
@@ -30,6 +31,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   account: typeof account;
   ai: typeof ai;
+  aiConfig: typeof aiConfig;
   allowance: typeof allowance;
   appleNative: typeof appleNative;
   auth: typeof auth;
