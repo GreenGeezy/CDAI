@@ -5,7 +5,7 @@ import ts from 'typescript';
 const asModule=(code)=>'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(code,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64');
 const presetsURL=asModule(fs.readFileSync('src/presets.ts','utf8'));
 const matching=fs.readFileSync('src/recipeMatching.ts','utf8').replace("'./presets'",JSON.stringify(presetsURL));
-const {selectRecipeTemplate}=await import(asModule(matching));
+const {selectRecipeTemplate,recipeSuggestions,missingIngredients}=await import(asModule(matching));
 const {presets}=await import(presetsURL);
 test('pantry selection does not always return brownies',()=>{assert.equal(selectRecipeTemplate(JSON.stringify({pantry:'pasta butter parsley'})).id,'herb-pasta')});
 test('all dietary selections are applied together',()=>{const recipe=selectRecipeTemplate(JSON.stringify({pantry:'coconut milk chia raspberries',diet:['Vegan','Gluten-free'],avoid:['Peanuts']}));assert.equal(recipe.id,'chia-pudding')});
@@ -19,3 +19,9 @@ test('generated butter recipe cannot pass dairy-free or vegan restrictions',()=>
 test('plant milk and nut butter do not trigger a milk exclusion',()=>{assert.doesNotThrow(()=>validateRecipeRestrictions(['coconut milk','peanut butter'],JSON.stringify({avoid:['Milk']})))});
 test('nut substitution still triggers a declared nut exclusion',()=>{assert.throws(()=>validateRecipeRestrictions(['almond milk'],JSON.stringify({avoid:['Tree nuts']})),/conflicts/)});
 test('ordinary pantry flour does not silently become specialty gluten-free flour',()=>{assert.equal(selectRecipeTemplate(JSON.stringify({pantry:'flour cocoa powder eggs butter sugar vanilla extract'})).id,'brownies')});
+
+test('brownie mix, butter and sugar returns useful recipe options',()=>{const matches=recipeSuggestions(JSON.stringify({pantry:'brownie mix, butter, sugar'}));assert.ok(matches.length);assert.ok(matches.some(p=>p.id==='box-brownies'));assert.ok(missingIngredients(matches[0],'brownie mix, butter, sugar').length)});
+test('peanuts alone returns recipes with additional ingredients',()=>{const matches=recipeSuggestions(JSON.stringify({pantry:'peanuts'}));assert.equal(matches[0].id,'oat-bites');assert.ok(missingIngredients(matches[0],'peanuts').length)});
+const edibleCode=fs.readFileSync('src/edibleCooking.ts','utf8').replace("'./presets'",JSON.stringify(presetsURL));
+const {edibleCookingSteps}=await import(asModule(edibleCode));
+test('every preset has explicit prepared-cannabis steps in cooking mode',()=>{for(const recipe of presets){const steps=edibleCookingSteps(recipe.ingredients,recipe.steps);assert.match(steps[0],/prepared cannabis/,recipe.id);assert.match(steps.at(-1),/Label the finished food/,recipe.id)}});

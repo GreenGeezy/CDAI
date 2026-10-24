@@ -65,3 +65,12 @@ https://apps.apple.com/ca/app/canabee/id1542549490
 https://apps.apple.com/us/app/dosed-cannabis-cooking-calc/id1497228760
 https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase
 
+
+## Ingredient and conversion flow fixes — October 24
+- Add Ingredients is a primary home action with common ingredient chips and autocomplete; suggestions require explicit selection.
+- Calculator has its own home shortcut and bottom tab.
+- Paywall CTA starts sign-in and continues to the store sheet in one flow; cancellation exits cleanly and duplicate taps are guarded. Trial eligibility is checked again before purchase; changed eligibility requires review of paid terms.
+- AI permission is a one-time explicit Allow & analyze action, remembered locally and revocable from My Kitchen. Provider disclosure is preserved under Apple 5.1.2(i).
+- Ingredient matching presents three catalogue options with additional ingredients before any cloud request. Failed AI or exhausted allowance does not remove these options.
+- All presets have prepared cannabis fat substitutions within the guided cooking steps, including added measured recipe fats for oat bites, chia pudding and egg bites. These recipes remain drafts awaiting cook testing.
+- 29 regression checks pass. No iPhone purchase success or public-release readiness is claimed by these code checks.

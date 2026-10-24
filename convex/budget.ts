@@ -1,5 +1,5 @@
 import {internalMutation} from './_generated/server';
-import {v} from 'convex/values';
+import {v,ConvexError} from 'convex/values';
 import {allowance} from './allowance';
 import {settledCents} from './costAccounting';
 // Conservative reservations are retained on failure: provider billing can occur
@@ -15,9 +15,9 @@ export const reserve=internalMutation({args:{owner:v.string(),requestId:v.string
  const entitlement=await ctx.db.query('entitlements').withIndex('by_owner',q=>q.eq('owner',owner)).unique();
  const since=entitlement&&entitlement.expiresAt>now?(entitlement.trial?(entitlement.trialStartedAt??0):now-30*86400000):0;
  const history=(await Promise.all((['success','pending'] as const).map(status=>ctx.db.query('requests').withIndex('by_owner_status_createdAt',q=>q.eq('owner',owner).eq('status',status).gte('createdAt',since).lte('createdAt',now)).take(21)))).flat();
- if(allowance(history,entitlement,now).remaining===0)throw new Error('Your recipe allowance has been reached.');
+ if(allowance(history,entitlement,now).remaining===0)throw new ConvexError({code:'ALLOWANCE_REACHED',message:'Your included AI recipes have been used. Choose a recipe below or view Pro plans.'});
  const month=new Date(now).toISOString().slice(0,7);const budget=await ctx.db.query('budgets').withIndex('by_month',q=>q.eq('month',month)).unique();
- const cents=5;if((budget?.reservedCents??0)+cents>500)throw new Error('AI is temporarily at capacity. Your saved recipes remain available.');
+ const cents=5;if((budget?.reservedCents??0)+cents>500)throw new ConvexError({code:'CAPACITY',message:'AI is busy right now. You can use the suggested recipes below.'});
  if(budget)await ctx.db.patch(budget._id,{reservedCents:budget.reservedCents+cents});else await ctx.db.insert('budgets',{month,reservedCents:cents});
  return ctx.db.insert('requests',{owner,requestId,status:'pending',createdAt:now,reservedCents:cents});
 }});
