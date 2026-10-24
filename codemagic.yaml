@@ -7,7 +7,7 @@ workflows:
       app_store_connect: Codemagic LLC Final Key
     environment:
       node: 22.22.0
-      xcode: latest
+      xcode: 26.6
       groups:
         - infusekit_ios
       ios_signing:
@@ -44,8 +44,7 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: true
-        beta_groups:
-          - InfuseKit Internal
+        # Internal testers receive processed builds through Apple's automatic distribution.
   android-internal:
     name: InfuseKit Android bundle
     instance_type: linux_x2

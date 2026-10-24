@@ -1,5 +1,5 @@
 import {action} from './_generated/server';
-import {internal} from './_generated/api';
+import {api,internal} from './_generated/api';
 import {v} from 'convex/values';
 async function visionFetch(url:string,options:RequestInit){
  let response=await fetch(url,options);
@@ -9,11 +9,12 @@ async function visionFetch(url:string,options:RequestInit){
 }
 
 export const recognize=action({args:{image:v.string(),consent:v.boolean(),requestId:v.string()},handler:async(ctx,args)=>{
- const user=await ctx.auth.getUserIdentity();if(!user)throw new Error('Sign in before analyzing your photo.');
+ const user=await ctx.runQuery(internal.account.active,{});if(!user)throw new Error('Sign in before analyzing your photo.');
  if(!args.consent)throw new Error('Photo processing permission is required.');
  if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(args.image)||args.image.length>2000000)throw new Error('Choose a JPEG photo under 1.5 MB.');
  if(args.requestId.length<8||args.requestId.length>100)throw new Error('Invalid request.');
- const id=await ctx.runMutation(internal.budget.reserve,{owner:user.subject,requestId:args.requestId});
+ await ctx.runAction(api.billing.reconcile,{});
+ const id=await ctx.runMutation(internal.budget.reserve,{owner:user,requestId:args.requestId});
  let costUsd:number|undefined;
  try{
   const key=process.env.OPENROUTER_API_KEY;if(!key)throw new Error('Photo analysis is not configured.');

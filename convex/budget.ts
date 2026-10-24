@@ -6,9 +6,11 @@ import {settledCents} from './costAccounting';
 // even if the client never receives a response. Customer allowance is separate.
 export const reserve=internalMutation({args:{owner:v.string(),requestId:v.string()},handler:async(ctx,{owner,requestId})=>{
  const prior=await ctx.db.query('requests').withIndex('by_request',q=>q.eq('owner',owner).eq('requestId',requestId)).unique();if(prior)throw new Error('Request already submitted.');
- const now=Date.now();const history=await ctx.db.query('requests').withIndex('by_owner',q=>q.eq('owner',owner)).collect();
- if(history.filter(r=>r.createdAt>now-60000).length>=6)throw new Error('Please wait a minute before trying again.');
+ const now=Date.now();const recent=await ctx.db.query('requests').withIndex('by_owner_createdAt',q=>q.eq('owner',owner).gt('createdAt',now-60000).lte('createdAt',now)).take(6);
+ if(recent.length>=6)throw new Error('Please wait a minute before trying again.');
  const entitlement=await ctx.db.query('entitlements').withIndex('by_owner',q=>q.eq('owner',owner)).unique();
+ const since=entitlement&&entitlement.expiresAt>now?(entitlement.trial?(entitlement.trialStartedAt??0):now-30*86400000):0;
+ const history=(await Promise.all((['success','pending'] as const).map(status=>ctx.db.query('requests').withIndex('by_owner_status_createdAt',q=>q.eq('owner',owner).eq('status',status).gte('createdAt',since).lte('createdAt',now)).take(21)))).flat();
  if(allowance(history,entitlement,now).remaining===0)throw new Error('Your recipe allowance has been reached.');
  const month=new Date(now).toISOString().slice(0,7);const budget=await ctx.db.query('budgets').withIndex('by_month',q=>q.eq('month',month)).unique();
  const cents=5;if((budget?.reservedCents??0)+cents>500)throw new Error('AI is temporarily at capacity. Your saved recipes remain available.');

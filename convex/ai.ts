@@ -1,5 +1,5 @@
 import {action, internalAction} from './_generated/server';
-import {internal} from './_generated/api';
+import {api,internal} from './_generated/api';
 import {v} from 'convex/values';
 import {recipes} from '../src/recipes';
 
@@ -35,11 +35,12 @@ async function adapt(templateId:string,ingredients:string){
 }
 
 export const personalize=action({args:{templateId:v.string(),ingredients:v.string(),requestId:v.string()},handler:async(ctx,args)=>{
-  const identity=await ctx.auth.getUserIdentity();
+  const identity=await ctx.runQuery(internal.account.active,{});
   if(!identity)throw new Error('Sign in to personalize your recipe.');
   if(args.requestId.length<8||args.requestId.length>100)throw new Error('Invalid request identifier.');
   if(!recipes.some(recipe=>recipe.id===args.templateId)||args.ingredients.length>2000)throw new Error('Invalid recipe request.');
-  const id=await ctx.runMutation(internal.budget.reserve,{owner:identity.subject,requestId:args.requestId});
+ await ctx.runAction(api.billing.reconcile,{});
+  const id=await ctx.runMutation(internal.budget.reserve,{owner:identity,requestId:args.requestId});
   try{
     const result=await adapt(args.templateId,args.ingredients);
     await ctx.runMutation(internal.budget.settle,{id,success:true,costUsd:result.costUsd??undefined});
