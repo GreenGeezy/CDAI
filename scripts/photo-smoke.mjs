@@ -9,5 +9,5 @@ const file=fs.readFileSync('public/images/pantry.jpg');
 const result=await client.action(makeFunctionReference('vision:recognize'),{image:'data:image/jpeg;base64,'+file.toString('base64'),consent:true,requestId:crypto.randomUUID()});
 console.log(JSON.stringify({stage:'recognition',result}));
 if(!result.ingredients.length)throw new Error('Expected pantry ingredients');
-const recipe=await client.action(makeFunctionReference('ai:personalize'),{templateId:'brownies',ingredients:result.ingredients.join(', '),requestId:crypto.randomUUID()});
+const recipe=await client.action(makeFunctionReference('ai:personalize'),{templateId:'auto',ingredients:JSON.stringify({pantry:result.ingredients.join(', '),diet:[],avoid:[]}),requestId:crypto.randomUUID()});
 console.log(JSON.stringify({stage:'recipe',recipe}));

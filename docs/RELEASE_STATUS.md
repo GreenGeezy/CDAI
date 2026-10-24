@@ -29,10 +29,39 @@
 - Install the newest TestFlight candidate and verify genuine Apple login, camera/library, native purchases/cancellation/restore, backgrounding and account switching.
 - Apple authorization revocation on deletion and provider-side RevenueCat data deletion still need a verified implementation/process.
 - Google sign-in and Android billing/signing/Play setup are not complete. No Android readiness is claimed.
-- Recipe infusion substitutions, flower preparation guidance, cook testing, timers and resumable cooking remain incomplete.
-- Nine beginner recipe cards still need matching images; existing six dietary photographs are illustrative.
-- Public privacy/terms/deletion pages must be updated and deployed to reflect native connected testing before public release.
+- Recipe cook testing and a reviewed flower preparation guide remain incomplete; prepared-fat substitution copy, cooking timers and resumable steps are implemented.
+- All 15 recipe cards have bundled illustrative photography; confirm rendering on the next iPhone build.
+- Public privacy/terms/deletion updates were deployed; confirm final policy behavior against the release candidate.
 - Final age rating, privacy disclosures, screenshots, app description, subscription review screenshots and final review submission remain outstanding.
 - EU trader/DSA requirements need truthful completion before EU distribution; country selection alone does not resolve them.
 
 Keep copy concise. Add required billing/privacy disclosures and review access instructions, without unnecessary commentary. No real-device success, sandbox purchase success or App Store approval is claimed.
+## October 24 continuation
+- Tester redeemed the invitation and confirmed InfuseKit now appears in TestFlight. Visibility issue resolved; no other apps changed.
+- Build 1.0.0 (2), UUID 5d4bb7b0-4ca1-4c7f-b770-f20321f25ac9, archived/uploaded/processed from commit d7d339f. Codemagic then attempted external beta review because submit_to_testflight means review submission, not binary upload. Current YAML disables beta/public review submission and retains upload + Apple internal automatic distribution. This latest configuration still needs its next CI run.
+- Both subscriptions moved to access level 1 in the Apple group; save action initiated, final persisted state needs confirmation.
+- Localhost on port 5173 restarted. Nine missing beginner image cells generated and installed; source/prompt documented in GENERATED_ASSETS.md.
+- Updated privacy, terms and deletion pages built and deployed successfully through Cloudflare; subsequent public HTTPS page verification pending.
+- Added persistent cooking timer and per-account recipe progress; full recipe resume needs iPhone testing.
+- Tested in browser: select simple preset, edit THC/CBD/quantity, save to local and cloud, reopen with the edited quantity preserved. Recipe catalogue now has all 15 illustrative images.
+- Source font files are now bundled under OFL licenses for offline rendering. Added iPhone safe-area layout handling.
+- Fixed sign-in return destination, duplicate save guard, free local save limit, and deletion cleanup of local cooking progress.
+- Blocked saved preset selection when its declared allergens conflict with the user's exclusions. This is not an allergen-safety guarantee.
+- Backend protects against in-flight writes recreating records after deletion. Sixteen unit tests and account-isolation/deletion/provider checks pass. Latest backend deployed to production.
+- Browser controls failed to attach after fresh reconnect attempts during the latest continuation. Do not claim the latest source changes were built/uploaded through Codemagic yet. User does not need to reverify membership; next required input is genuine iPhone behavior.
+
+## iPhone feedback fixes — October 24
+- Fixed the camera plugin's required NSPhotoLibraryAddUsageDescription; added an automated check against the installed plugin's required keys. Capture now returns compressed base64 bytes directly instead of fetching a temporary native file URL. Camera denial and cancellation have distinct handling.
+- Native paywall fetches Apple prices before account creation, with timeout/retry, selected annual styling, computed annual savings and verified eligible trial copy. No invented prices or simulated native purchase success.
+- Calculator uses Ingredient → Label → Servings, explicit units, separate THC/CBD cards, separate whole-batch/per-serving results, and clears values when units change.
+- Multiple diet and allergen selections persist; all selected diets are applied to template matching. Known generated ingredient conflicts are rejected. Model-written dietary claims are discarded.
+- All 15 preset cards have bundled generated illustrative imagery, including nine beginner dishes. Asset prompt/provenance is in GENERATED_ASSETS.md.
+- Pantry AI now selects a compatible template from the catalogue instead of always requesting brownies. Latest functions deployed to development and production. Gemini 2.5 Flash Lite remains the bounded pilot model; this is not a claim that it is universally optimal.
+- 26 automated checks pass; production web build and iOS package synchronization pass. Live recognition/generation and account ownership/deletion checks pass. Real iPhone camera and StoreKit purchases must be retested on this candidate.
+- Ready for a manual Codemagic internal TestFlight build, not a claim of public submission readiness. Remaining public-release blockers listed above still apply, especially Apple authorization revocation, genuine-device purchase checks, final disclosures/screenshots and cook testing.
+
+Reference review: Canabee's Canadian listing displayed 4.7/5 from 13 ratings; Dosed's US listing displayed 4.1/5 from 11 ratings. These small, different storefront samples do not establish a highest-revenue or market-leading app. Adopted clear inputs, ingredient search and distinct batch/serving results rather than copying unsupported potency claims.
+https://apps.apple.com/ca/app/canabee/id1542549490
+https://apps.apple.com/us/app/dosed-cannabis-cooking-calc/id1497228760
+https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase
+

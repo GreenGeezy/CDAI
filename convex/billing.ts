@@ -1,9 +1,17 @@
-import {action,internalMutation} from './_generated/server';
+import {action,query,internalMutation} from './_generated/server';
 import {internal} from './_generated/api';
 import {v} from 'convex/values';
 import {verifiedAccess} from './revenuecatState';
+import {activeUser} from './account';
+export const status=query({args:{},returns:v.union(v.object({expiresAt:v.number(),trial:v.boolean()}),v.null()),handler:async ctx=>{
+ const owner=await activeUser(ctx);if(!owner)return null;
+ const row=await ctx.db.query('entitlements').withIndex('by_owner',q=>q.eq('owner',owner)).unique();
+ return row?{expiresAt:row.expiresAt,trial:row.trial}:null;
+}});
 // Only server-to-server verified state can grant cloud access.
 export const applyVerified=internalMutation({args:{owner:v.string(),expiresAt:v.number(),trial:v.boolean(),trialStartedAt:v.optional(v.number()),eventId:v.optional(v.string())},handler:async(ctx,args)=>{
+ const userId=ctx.db.normalizeId('users',args.owner);
+ if(!userId||!await ctx.db.get(userId)||await ctx.db.query('deletionJobs').withIndex('by_owner',q=>q.eq('owner',userId)).unique())return;
  if(args.eventId){const prior=await ctx.db.query('billingEvents').withIndex('by_event',q=>q.eq('eventId',args.eventId!)).unique();if(prior)return;await ctx.db.insert('billingEvents',{eventId:args.eventId,receivedAt:Date.now()});}
  const old=await ctx.db.query('entitlements').withIndex('by_owner',q=>q.eq('owner',args.owner)).unique();
  const value={owner:args.owner,expiresAt:args.expiresAt,trial:args.trial,verifiedAt:Date.now(),...(args.trialStartedAt===undefined?{}:{trialStartedAt:args.trialStartedAt})};

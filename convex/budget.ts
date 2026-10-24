@@ -5,6 +5,10 @@ import {settledCents} from './costAccounting';
 // Conservative reservations are retained on failure: provider billing can occur
 // even if the client never receives a response. Customer allowance is separate.
 export const reserve=internalMutation({args:{owner:v.string(),requestId:v.string()},handler:async(ctx,{owner,requestId})=>{
+ if(owner!=='internal-pilot'){
+  const userId=ctx.db.normalizeId('users',owner);
+  if(!userId||!await ctx.db.get(userId)||await ctx.db.query('deletionJobs').withIndex('by_owner',q=>q.eq('owner',userId)).unique())throw Error('Sign in to continue.');
+ }
  const prior=await ctx.db.query('requests').withIndex('by_request',q=>q.eq('owner',owner).eq('requestId',requestId)).unique();if(prior)throw new Error('Request already submitted.');
  const now=Date.now();const recent=await ctx.db.query('requests').withIndex('by_owner_createdAt',q=>q.eq('owner',owner).gt('createdAt',now-60000).lte('createdAt',now)).take(6);
  if(recent.length>=6)throw new Error('Please wait a minute before trying again.');
