@@ -29,3 +29,12 @@ test('every preset has explicit prepared-cannabis steps in cooking mode',()=>{fo
 const {includeMissingStaples}=await import(asModule(fs.readFileSync('src/pantryCompleteness.ts','utf8')));
 test('unconfirmed staples are shown even when the model omits them',()=>{assert.deepEqual(includeMissingStaples(['1 cup flour','1/4 tsp salt','2 eggs'],[],JSON.stringify({pantry:'flour, eggs'})),['1/4 tsp salt'])});
 test('confirmed and optional staples do not become shopping requirements',()=>{assert.deepEqual(includeMissingStaples(['1/4 tsp salt','optional sugar'],[],'salt'),[])});
+
+const {freeTrialLabel}=await import(asModule(fs.readFileSync('src/paywallCopy.ts','utf8')));
+test('trial copy follows the actual eligible store offer',()=>{assert.equal(freeTrialLabel({price:0,periodUnit:'DAY',periodNumberOfUnits:3,cycles:1},true),'3-day');assert.equal(freeTrialLabel({price:0,periodUnit:'WEEK',periodNumberOfUnits:1,cycles:2},true),'2-week')});
+test('paid, ineligible and malformed offers never claim a free trial',()=>{const intro={price:0,periodUnit:'DAY',periodNumberOfUnits:3,cycles:1};assert.equal(freeTrialLabel(intro,false),null);assert.equal(freeTrialLabel({...intro,price:1},true),null);assert.equal(freeTrialLabel({...intro,cycles:0},true),null);assert.equal(freeTrialLabel(null,true),null)});
+
+const starterCode=fs.readFileSync('src/starterRecipe.ts','utf8').replace("'./presets'",JSON.stringify(presetsURL)).replace("'./edibleCooking'",JSON.stringify(asModule(edibleCode)));
+const {starterRecord,mergeStarter}=await import(asModule(starterCode));
+test('starter save is idempotent and does not overwrite account records',()=>{const existing={id:'existing',recipe:{title:'My own'}};const first=mergeStarter([existing],starterRecord);assert.equal(first.length,2);assert.equal(mergeStarter(first,starterRecord).length,2);assert.equal(first[1],existing);assert.equal(starterRecord.origin,'onboarding-example');assert.equal(starterRecord.batch,null)});
+test('starter has cannabis preparation steps and no invented package amounts',()=>{assert.match(starterRecord.recipe.steps[0],/prepared cannabis/);assert.ok(starterRecord.recipe.ingredients.some(x=>x.includes('package')));assert.deepEqual(starterRecord.recipe.missingIngredients,['Eggs','Water'])});

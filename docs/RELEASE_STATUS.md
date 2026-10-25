@@ -81,3 +81,14 @@ https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purch
 - 31 automated checks, production build, iOS sync, connected photo-to-recipe flow, sparse pantry tests, account isolation and deletion checks pass.
 - Latest code must be built through Codemagic main / ios-testflight before the iPhone receives frontend changes. The server model upgrade is already live.
 - Remaining public-release blockers above are not waived by these checks. This is an internal TestFlight candidate, not a verified public-release build.
+
+## Interactive starter onboarding — October 25
+- Replaced the scripted scan animation with an interactive, bundled brownie example. No camera, account, AI calls or allowance required.
+- Added ingredient explanations, recipe reveal, optional step/timer preview and shared BatchPlanner example. Sample calculator inputs are never stored as the user's batch.
+- Stable onboarding-example-v1 record saves My first brownies without duplicates. Guest starter merges into the local signed-in collection without overwriting existing records. Cloud synchronization of this imported starter remains dependent on a subsequent ordinary save.
+- Progress and custom preferences persist locally. Paywall purchase/dismissal returns to My Kitchen with Make this recipe and Explore recipes.
+- Trial duration is derived from the store offer; loading retry, mobile spacing and revised offer copy included.
+- Playwright verified welcome/adult/example/ingredient interaction/recipe reveal/save/skip/paywall dismissal/My Kitchen/reload persistence, at 390x844; no browser console errors. Prior browser checks covered multi-select, autocomplete and calculator results. Optional preview interactions and full native flows still require the complete release matrix; not claiming every feature was exercised this run.
+- 35 automated checks, TypeScript, production build and Capacitor iOS sync passed.
+- Funnel events currently stay on device only (bounded 100-event list, no private ingredient content). This is diagnostic instrumentation, not a deployed aggregate conversion dashboard. RevenueCat remains the verified billing source.
+- Still outstanding before public release: native camera/StoreKit/sign-in testing, Apple authorization revocation, final disclosures/screenshots, cook testing and review of cannabinoid calculator classification. This is a TestFlight candidate.

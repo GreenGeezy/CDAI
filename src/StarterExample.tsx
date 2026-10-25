@@ -1,0 +1,15 @@
+import React,{useState} from 'react';
+import {starterRecipe,funnel} from './starterRecipe';
+import {BatchPlanner} from './BatchPlanner';
+import {CookingTimer} from './CookingTimer';
+import type {BatchInput} from './batchCalculation';
+const sample:BatchInput={form:'prepared',basis:'mg/g',label:{thc:2,cbd:1},amount:10,servings:16};
+const ignoreChange=()=>{};
+export function StarterExample({onKeep}:{onKeep:()=>void}){
+ const [stage,S]=useState(()=>localStorage.getItem('infusekit-example-stage')||'ingredients');
+ const [selected,Select]=useState(''),[step,Step]=useState(0);
+ const advance=(value:string)=>{S(value);localStorage.setItem('infusekit-example-stage',value);if(value==='recipe')funnel('recipe_revealed')};
+ return <section className="starter-example"><span className="pro-mark">INTERACTIVE EXAMPLE</span><h1>{stage==='ingredients'?'A few basics. A batch of brownies.':stage==='cook'?'Preview cooking steps':stage==='estimate'?'Example batch estimates':'Your first brownies.'}</h1>
+ {stage==='ingredients'?<><img className="starter-hero" src="/images/brownies.jpg" alt="Illustrative brownies"/><h2>Example ingredients</h2><div className="chips">{['Brownie mix','Prepared butter'].map(x=><button key={x} aria-pressed={selected===x} onClick={()=>Select(x)}>{x}</button>)}</div>{selected&&<p role="status">{selected==='Brownie mix'?'Use your box for amounts, oven temperature and baking time.':'Replace only a chosen portion with matching prepared cannabis butter. Keep the total fat unchanged; check that the mix permits butter.'}</p>}<button className="primary" onClick={()=>advance('recipe')}>See the recipe <span>→</span></button></>:stage==='cook'?<><p>Step {step+1} of {starterRecipe.steps.length}</p><div className="tour-card">{starterRecipe.steps[step]}</div><CookingTimer storageKey="infusekit-example-timer"/><button className="primary" onClick={()=>step<starterRecipe.steps.length-1?Step(step+1):advance('recipe')}>{step<starterRecipe.steps.length-1?'Next step':'Back to recipe'} →</button></>:stage==='estimate'?<><p className="fine">Example inputs: 10 g prepared butter labeled 2 mg THC/g and 1 mg CBD/g, divided into 16 equal servings. These are sample numbers, not a recommended amount.</p><BatchPlanner initial={sample} servings={16} onChange={ignoreChange}/></>:<><div className="preset-image recipe-photo tile-6" role="img" aria-label="Illustrative box-mix brownies"/><p>16 pieces · Follow your package for timing</p><ul className="ingredient-list">{starterRecipe.ingredients.map(x=><li key={x}>{x}</li>)}</ul><div className="notice"><b>You may also need</b><p>Eggs and water</p></div><p>{starterRecipe.steps[0]}</p><button className="secondary-button" onClick={()=>advance('cook')}>Preview cooking steps</button><button className="secondary-button" onClick={()=>advance('estimate')}>See batch estimates</button><button className="primary" onClick={onKeep}>Keep this recipe <span>→</span></button></>}
+ {['cook','estimate'].includes(stage)&&<button className="text-button" onClick={()=>advance('recipe')}>Back to example recipe</button>}</section>
+}
