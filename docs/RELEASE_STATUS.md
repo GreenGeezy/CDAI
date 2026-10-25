@@ -92,3 +92,11 @@ https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purch
 - 35 automated checks, TypeScript, production build and Capacitor iOS sync passed.
 - Funnel events currently stay on device only (bounded 100-event list, no private ingredient content). This is diagnostic instrumentation, not a deployed aggregate conversion dashboard. RevenueCat remains the verified billing source.
 - Still outstanding before public release: native camera/StoreKit/sign-in testing, Apple authorization revocation, final disclosures/screenshots, cook testing and review of cannabinoid calculator classification. This is a TestFlight candidate.
+
+## Dietary examples, consent and calories
+- Added classic, vegan, gluten-free and keto starter choices with matching existing imagery and recipes. THC/CBD example remains separate from saved personal batch inputs.
+- Removed model/provider names from main app screens. Optional explicit AI-sharing permission can be granted in preferences and remembered; privacy disclosure remains linked.
+- Added Prefer organic as a sourcing preference, separate from hard dietary filtering; forwarded to generation without asserting certification.
+- Added local approximate calorie-per-serving display to recipe and example views. Unknown ingredients, package-dependent amounts and unsupported units return details-needed, never zero. Generic household-unit estimates are not brand-specific nutrition analysis.
+- Production build, 37 automated tests and iOS sync passed. Browser verified vegan example selection and reveal, then save to preferences with organic option present.
+- Remains a TestFlight candidate; the prior public-release blockers above still apply.

@@ -6,3 +6,5 @@ export const starterRecipe={title:'My first brownies',servings:base.servings,til
 export const starterRecord={id:'onboarding-example-v1',origin:'onboarding-example' as const,recipe:starterRecipe,batch:null};
 export function mergeStarter<T extends {id:string}>(records:T[],starter:T):T[]{return records.some(r=>r.id===starter.id)?records:[starter,...records]}
 export function funnel(event:string){try{const key='infusekit-local-funnel-v1';const events=JSON.parse(localStorage.getItem(key)||'[]');localStorage.setItem(key,JSON.stringify([...events,{event,at:Date.now()}].slice(-100)))}catch{}}
+
+export const exampleChoices=[{label:"Classic brownies",recipe:starterRecipe},...[["Vegan cookies","vegan-cookies"],["Gluten-free brownies","gf-brownies"],["Keto cookies","almond-cookies"]].flatMap(([label,id])=>{const p=presets.find(p=>p.id===id);return p?[{label,recipe:{title:p.title,servings:p.servings,tile:p.tile,ingredients:p.ingredients,steps:edibleCookingSteps(p.ingredients,p.steps),missingIngredients:[],note:"Example recipe. Check labels for allergens; not automatically adapted to other restrictions."}}]:[]})];

@@ -38,3 +38,7 @@ const starterCode=fs.readFileSync('src/starterRecipe.ts','utf8').replace("'./pre
 const {starterRecord,mergeStarter}=await import(asModule(starterCode));
 test('starter save is idempotent and does not overwrite account records',()=>{const existing={id:'existing',recipe:{title:'My own'}};const first=mergeStarter([existing],starterRecord);assert.equal(first.length,2);assert.equal(mergeStarter(first,starterRecord).length,2);assert.equal(first[1],existing);assert.equal(starterRecord.origin,'onboarding-example');assert.equal(starterRecord.batch,null)});
 test('starter has cannabis preparation steps and no invented package amounts',()=>{assert.match(starterRecord.recipe.steps[0],/prepared cannabis/);assert.ok(starterRecord.recipe.ingredients.some(x=>x.includes('package')));assert.deepEqual(starterRecord.recipe.missingIngredients,['Eggs','Water'])});
+
+const {calorieEstimate}=await import(asModule(fs.readFileSync('src/calories.ts','utf8')));
+test('calories use quantities and serving count',()=>{assert.equal(calorieEstimate(['2 eggs','1 tbsp butter'],2),125);assert.equal(calorieEstimate(['½ cup peanut butter'],2),380)});
+test('calories do not invent unknown package or ingredient values',()=>{assert.equal(calorieEstimate(['1 box brownie mix'],16),null);assert.equal(calorieEstimate(['1 cup mystery powder'],4),null);assert.equal(calorieEstimate(['2 eggs'],0),null)});
