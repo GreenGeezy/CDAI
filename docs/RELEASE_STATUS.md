@@ -100,3 +100,12 @@ https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purch
 - Added local approximate calorie-per-serving display to recipe and example views. Unknown ingredients, package-dependent amounts and unsupported units return details-needed, never zero. Generic household-unit estimates are not brand-specific nutrition analysis.
 - Production build, 37 automated tests and iOS sync passed. Browser verified vegan example selection and reveal, then save to preferences with organic option present.
 - Remains a TestFlight candidate; the prior public-release blockers above still apply.
+
+## Preference conflict and paywall review — October 25
+- Replaced hard dietary dead end with an explicit per-recipe override. Saved diets/exclusions remain intact. Allergy warnings remain visible; generated recipe notes record the override. Pantry suggestions also use the one-recipe override after a failed request.
+- Preset recipes remain openable with their declared allergen information.
+- Fixed localhost authentication timing before generation. Playwright initially reproduced a server sign-in error; after repair a real request with Vegan + Carnivore saved and butter entered returned Easy garlic bread successfully.
+- Shared feature-specific camera/leaf/book icons and benefit copy across preview/native paywalls. Preserved localized native prices, verified trial eligibility, renewal terms, restore, dismissal and duplicate-purchase protection. No conversion lift claimed without measured cohorts.
+- Corrected Home/Back navigation and added top safe-area padding. The conflict notice scrolls into view and replaces the duplicate generation CTA.
+- Playwright checked conflict notice, real override generation, annual/weekly preview selection, dismissal to Kitchen and 390x844 paywall layout. Existing 37 automated tests pass. This does not verify native camera, real StoreKit purchases, account revocation or all release requirements.
+- Apple review guidelines reviewed: subscriptions must be clearly described; final store disclosures, physical-device regression and existing release blockers still required. Not a claim of guaranteed approval or full public-release readiness.
