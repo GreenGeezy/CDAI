@@ -1,8 +1,14 @@
 export type Label={thc:number|null;cbd:number|null};
-export type BatchInput={form:'prepared'|'flower';basis:'mg/ml'|'mg/g'|'container'|'percent';label:Label;amount:number;containerSize?:number;servings:number;recoveryPercent?:number;portion?:number};
+export type BatchInput={form:'prepared'|'flower';basis:'mg/ml'|'mg/g'|'container'|'percent';label:Label;amount:number;containerSize?:number;servings:number;recoveryPercent?:number;portion?:number;preparedYieldGrams?:number;recipeAmountGrams?:number};
 export type BatchEstimate={version:1;kind:'estimated'|'theoretical';thc:{batch:number;serving:number}|null;cbd:{batch:number;serving:number}|null};
 export function calculateBatch(input:BatchInput):BatchEstimate{
- const {amount,servings,portion=1,recoveryPercent}=input;
+ const {amount,servings,recoveryPercent}=input;
+ let portion=input.portion??1;
+ if(input.form==='flower'&&(input.preparedYieldGrams!==undefined||input.recipeAmountGrams!==undefined)){
+ const total=input.preparedYieldGrams,used=input.recipeAmountGrams;
+ if(!Number.isFinite(total)||!Number.isFinite(used)||total!<=0||used!<=0||used!>total!)throw Error('Enter the finished infusion weight and a recipe amount no greater than that weight.');
+ portion=used!/total!;
+ }
  if(!Number.isFinite(amount)||amount<=0||!Number.isInteger(servings)||servings<1||servings>10000||!Number.isFinite(portion)||portion<=0||portion>1)throw Error('Check quantity, servings and fraction used.');
  if(input.form==='flower'&&input.basis!=='percent')throw Error('Flower requires confirmed total cannabinoid percentages.');
  if(input.form==='prepared'&&input.basis==='percent')throw Error('Use labeled mg per gram, ml or container for prepared ingredients.');
