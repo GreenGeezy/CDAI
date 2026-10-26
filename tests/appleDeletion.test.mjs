@@ -1,0 +1,20 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import ts from 'typescript';
+let source=fs.readFileSync('convex/appleTokens.ts','utf8').replace(/^import .*;\r?\n/gm,'');
+source=`const action=x=>x.handler, internalAction=action,internalMutation=action,internalQuery=action;
+const internal={appleTokens:{appleAccount:'account',deletion:'deletion',revoked:'revoked',retry:'retry',revoke:'revoke'},account:{queueDeletion:'queue'},appleNative:{consume:'consume'}};
+const v=new Proxy({},{get:()=>()=>null});const getAuthUserId=async ctx=>ctx.owner;
+class SignJWT {setProtectedHeader(){return this}setIssuer(){return this}setSubject(){return this}setAudience(){return this}setIssuedAt(){return this}setExpirationTime(){return this}async sign(){return 'test-secret'}}
+const importPKCS8=async()=>({}),createRemoteJWKSet=()=>({});
+const jwtVerify=async token=>({payload:{sub:token==='wrong'?'another':'apple-sub',nonce:'n'.repeat(72)}});
+`+source;
+const output=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const mod=await import('data:text/javascript;base64,'+Buffer.from(output).toString('base64'));
+const ctx=(subject='apple-sub')=>({owner:'user-1',calls:[],async runQuery(ref){return ref==='account'?subject:{token:'temporary-token',attempts:0}},async runMutation(ref,args){this.calls.push([ref,args])}});
+test('deletion rejects unauthenticated access and requires Apple reauthentication',async()=>{await assert.rejects(()=>mod.deleteAccount({...ctx(),owner:null},{}),/Sign in/);const c=ctx();assert.deepEqual(await mod.deleteAccount(c,{}),{requiresReauthentication:true});assert.equal(c.calls.length,0)});
+test('Apple identity mismatch cannot revoke or queue another account',async()=>{const c=ctx();await assert.rejects(()=>mod.deleteAccount(c,{authorizationCode:'code',identityToken:'wrong',nonce:'n'.repeat(72)}),/connected/);assert.equal(c.calls.length,0)});
+test('Apple exchange failure never queues deletion',async()=>{const old=global.fetch;global.fetch=async()=>new Response('',{status:503});process.env.APPLE_SIGNIN_KEY_ID='test';process.env.APPLE_SIGNIN_TEAM_ID='test';process.env.APPLE_SIGNIN_PRIVATE_KEY='test';try{const c=ctx();await assert.rejects(()=>mod.deleteAccount(c,{authorizationCode:'code',identityToken:'right',nonce:'n'.repeat(72)}),/confirm/);assert.deepEqual(c.calls.map(x=>x[0]),['consume'])}finally{global.fetch=old}});
+test('verified exchange stores revocation token only in server deletion job',async()=>{const old=global.fetch;global.fetch=async()=>Response.json({id_token:'right',refresh_token:'temporary-token'});try{const c=ctx();const result=await mod.deleteAccount(c,{authorizationCode:'code',identityToken:'right',nonce:'n'.repeat(72)});assert.deepEqual(result,{requiresReauthentication:false});assert.deepEqual(c.calls.at(-1),['queue',{owner:'user-1',appleRefreshToken:'temporary-token'}]);assert.ok(!JSON.stringify(result).includes('token'))}finally{global.fetch=old}});
+test('revocation success starts erasure; temporary failure retains job for retry',async()=>{const old=global.fetch;try{global.fetch=async()=>new Response('',{status:200});const good=ctx();await mod.revoke(good,{id:'job'});assert.equal(good.calls[0][0],'revoked');global.fetch=async()=>new Response('',{status:503});const retry=ctx();await mod.revoke(retry,{id:'job'});assert.equal(retry.calls[0][0],'retry')}finally{global.fetch=old}});

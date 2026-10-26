@@ -13,6 +13,7 @@ import type * as ai from "../ai.js";
 import type * as aiConfig from "../aiConfig.js";
 import type * as allowance from "../allowance.js";
 import type * as appleNative from "../appleNative.js";
+import type * as appleTokens from "../appleTokens.js";
 import type * as auth from "../auth.js";
 import type * as batches from "../batches.js";
 import type * as billing from "../billing.js";
@@ -34,6 +35,7 @@ declare const fullApi: ApiFromModules<{
   aiConfig: typeof aiConfig;
   allowance: typeof allowance;
   appleNative: typeof appleNative;
+  appleTokens: typeof appleTokens;
   auth: typeof auth;
   batches: typeof batches;
   billing: typeof billing;

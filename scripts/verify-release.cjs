@@ -1,0 +1,37 @@
+async page => {
+ const failures=[];const assert=(condition,message)=>{if(!condition)throw Error(message)};
+ page.on('pageerror',error=>failures.push(error.message));
+ await page.getByRole('button',{name:'▤ Recipes',exact:true}).click();
+ await page.getByLabel('Search recipes',{exact:true}).fill('cannabis butter');
+ await page.getByRole('button',{name:/Preparation guide.*Cannabis butter/}).click();
+ assert(await page.getByRole('heading',{name:'Cannabis butter',exact:true}).isVisible(),'Butter recipe missing');
+ await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('infusekit-progress-')&&k.endsWith('-Cannabis butter')).forEach(k=>localStorage.removeItem(k)));
+ await page.getByRole('button',{name:/^Start cooking/}).click();
+ assert(await page.getByText('Step 1 of 6',{exact:true}).isVisible(),'Cooking mode failed');
+ await page.getByRole('button',{name:/^Next step/}).click();
+ assert(await page.getByText('Step 2 of 6',{exact:true}).isVisible(),'Cooking advancement failed');
+ await page.getByRole('button',{name:'▤ Recipes',exact:true}).click();
+ await page.getByRole('button',{name:'Vegan',exact:true}).click();
+ assert(await page.getByRole('heading',{name:'Vegan chocolate cookies',exact:true}).isVisible(),'Diet library filter failed');
+ await page.getByRole('button',{name:'＋ Create',exact:true}).click();
+ await page.getByRole('button',{name:'Add Ingredients',exact:true}).first().click();
+ await page.getByPlaceholder('Start with brownie mix, butter…',{exact:true}).fill('bro');
+ assert(await page.getByRole('button',{name:'Brownie mix ＋',exact:true}).isVisible(),'Ingredient suggestions missing');
+ await page.getByRole('button',{name:'Brownie mix ＋',exact:true}).click();
+ await page.getByRole('button',{name:'＋ Butter',exact:true}).click();
+ assert(await page.getByRole('button',{name:'Remove Brownie mix',exact:true}).isVisible(),'Ingredient chip missing');
+ await page.getByRole('button',{name:'♡ My Kitchen',exact:true}).click();
+ assert(await page.getByRole('heading',{name:'My first brownies',exact:true}).isVisible(),'Starter lost');
+ await page.reload();
+ await page.getByRole('button',{name:'My Kitchen',exact:true}).click();
+ assert(await page.getByRole('heading',{name:'My first brownies',exact:true}).isVisible(),'Starter lost on reload');
+ await page.getByRole('button',{name:'Edit diet & allergy preferences →',exact:true}).click();
+ assert(await page.getByRole('button',{name:'Vegan ✓',exact:true}).getAttribute('aria-pressed')==='true','Vegan preference lost');
+ assert(await page.getByRole('button',{name:'Prefer organic ✓',exact:true}).getAttribute('aria-pressed')==='true','Organic preference lost');
+ assert(failures.length===0,failures.join('; '));
+ await page.setViewportSize({width:375,height:812});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.screenshot({path:'output/playwright/infusekit-release-preferences.png'});
+ const report={passed:['butter recipe','cooking steps','vegan filter','ingredient autocomplete','ingredient chips','saved starter','reload persistence','multiple diet preferences','reduced motion render'],pageErrors:failures};
+ console.log(JSON.stringify(report));
+}
