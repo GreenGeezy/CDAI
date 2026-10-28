@@ -1,20 +1,21 @@
 # InfuseKit
 
-React/TypeScript/Capacitor MVP under active implementation.
+React, TypeScript, Capacitor 8 and Convex cooking application with RevenueCat subscriptions. Android work is isolated on `codex/android`; the iOS release remains on `main`.
 
-The current entry point is an isolated design prototype with five simulated scenarios. It makes no backend or billing calls. See PROTOTYPE_REVIEW.md for the walkthrough and DESIGN_RESEARCH.md for the evidence and design decisions. Previous local UI is preserved in src/LegacyApp.tsx.
+## Development
 
-## Run
-`npm install`, then `npm run dev`. `npm run build` checks TypeScript and builds the browser bundle.
+Use Node 22, `npm ci`, then `npm run dev`. Copy `.env.example` to a local environment file and supply public client configuration. `npm run build` checks TypeScript and builds the web app. `node --test tests/*.test.mjs` runs regression checks. `npx convex dev --once` checks and deploys the development backend. Production deployment is separate.
 
-## Deployment boundaries
-Working brand and bundle identifier are provisional. No store records, purchases, domain registration, or production deployment have been performed. The UI currently includes a clearly labeled, non-purchasable paywall preview. Do not enable checkout until store prices and eligibility are fetched from RevenueCat.
+## Android release
 
-## Secrets
-Put `OPENROUTER_API_KEY` exclusively in the Convex server environment. Never expose it through VITE variables or commit it. Use a dedicated OpenRouter key with a $5 monthly limit in addition to the server-side atomic budget ledger.
+See ANDROID_RELEASE.md for the build workflow and outstanding acceptance checks. Codemagic app: InfuseKit Android. Workflow: `android-internal`. Branch: `codex/android`. A successful build does not establish that installed-device Google sign-in or Play purchases work.
 
-## Release blockers
-Google/Apple OAuth provider credentials and native redirects; RevenueCat purchase integration and real store products; reviewed recipe library; native-device testing; legal pages and store submission. Convex development deployment and the capped server-only OpenRouter key are configured. RevenueCat Test Store products and pricing are configured. Organization enrollment already verified as Agcom Solutions LLC; do not ask the owner to verify it again.
+## Credentials and budget
 
-## Verification
-Run `node --test tests/*.test.mjs` for calculation and allowance tests. Run `npx convex dev --once` to typecheck and deploy the development backend. The first internal AI smoke test completed successfully; do not treat that as a full quality benchmark.
+Keep OpenRouter, RevenueCat REST, signing and demo credentials in server settings or protected build storage. Only public SDK keys and the Google token audience belong in the client. `.private/`, `.tools/` and local environment files are ignored.
+
+The shared AI ceiling is configured with `AI_MONTHLY_BUDGET_USD`, capped at $25/month across both platforms. Verify the provider-side spending limit separately. Failed calls retain conservative reservations. Pro does not grant unlimited AI.
+
+## Website and artwork
+
+The Astro website under `website/` requires Node 24. Google Play copy is in `scripts/google-play-copy.json`. Artwork and submission evidence are in ignored `output/google-play/`. Screenshots must come from verified Android screens; generated culinary artwork is used only for the feature graphic.

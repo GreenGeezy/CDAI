@@ -47,24 +47,37 @@ workflows:
         submit_to_app_store: false
         # Internal testers receive processed builds through Apple's automatic distribution.
   android-internal:
-    name: InfuseKit Android bundle
+    name: InfuseKit Android internal
     instance_type: linux_x2
     max_build_duration: 30
     environment:
       node: 22.22.0
       java: 21
-      android_signing:
-        - infusekit_upload
+      groups:
+        - infusekit_android
     scripts:
+      - name: Prepare Android upload key
+        script: |
+          set -euo pipefail
+          test -n "$INFUSEKIT_KEYSTORE_B64"
+          printf '%s' "$INFUSEKIT_KEYSTORE_B64" | base64 --decode > "$CM_BUILD_DIR/infusekit-upload.jks"
+          echo "CM_KEYSTORE_PATH=$CM_BUILD_DIR/infusekit-upload.jks" >> "$CM_ENV"
       - name: Build web application
         script: |
+          set -euo pipefail
           npm ci
+          node scripts/validate-android-release.mjs
           node --test tests/*.test.mjs
           npm run build
           npx cap sync android
+      - name: Set unique Android version
+        script: |
+          echo "BUILD_NUMBER=$(($(date +%s) / 60))" >> $CM_ENV
       - name: Build Android bundle
         script: |
+          set -euo pipefail
           cd android
+          chmod +x gradlew
           ./gradlew bundleRelease
     artifacts:
       - android/app/build/outputs/**/*.aab

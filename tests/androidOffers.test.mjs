@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import ts from 'typescript';
+const source=ts.transpileModule(fs.readFileSync('src/androidOffers.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const {androidOption,androidPresentation,androidTrial,sameAndroidOffer}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const phase=(amount,period)=>({price:{amountMicros:amount,formatted:amount?'$39.99':'$0.00',currencyCode:'USD'},billingPeriod:{iso8601:period}});
+const annual={id:'annual',productId:'infusekit_pro',isBasePlan:true,pricingPhases:[phase(39990000,'P1Y')]};
+const trial={...annual,id:'annual:trial-3-days',isBasePlan:false,pricingPhases:[phase(0,'P3D'),phase(39990000,'P1Y')]};
+test('Android annual uses the exact eligible three-day launch offer',()=>{const option=androidOption({subscriptionOptions:[annual,trial]},true);assert.equal(option,trial);assert.equal(androidTrial(option),'3-day');assert.deepEqual(androidPresentation(option),{price:39.99,priceString:'$39.99',currencyCode:'USD'})});
+test('Ineligible annual uses paid base plan; unrelated promotions are ignored',()=>{assert.equal(androidOption({subscriptionOptions:[annual,{...trial,id:'annual:winback'}]},true),annual);assert.equal(androidTrial(annual),null);assert.equal(androidOption({subscriptionOptions:[trial]},false),null)});
+test('Weekly never selects a trial and changed price requires terms review',()=>{const weekly={...annual,id:'weekly',pricingPhases:[phase(4990000,'P1W')]};assert.equal(androidOption({subscriptionOptions:[weekly,{...trial,id:'weekly:trial'}]},false),weekly);assert.equal(sameAndroidOffer(trial,{...trial}),true);assert.equal(sameAndroidOffer(trial,annual),false);assert.equal(sameAndroidOffer(annual,{...annual,pricingPhases:[phase(49990000,'P1Y')]}),false)});

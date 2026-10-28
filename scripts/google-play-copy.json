@@ -1,0 +1,21 @@
+{
+  "name": "InfuseKit Edibles Made Easy",
+  "shortDescription": "Make homemade edibles with easy recipes, pantry ideas and THC & CBD estimates.",
+  "description": "Your first homemade edible starts in your kitchen.\n\nInfuseKit brings beginner-friendly cannabis edible recipes, pantry ideas and clear batch estimates together in one cooking companion. Choose a recipe, review your ingredients, follow the steps and save a favourite to make again.\n\nMAKE SOMETHING YOU UNDERSTAND\nExplore brownies, cookies and other easy recipe drafts, plus cannabis butter and oil preparation guides. Guided steps and a cooking timer help you keep your place.\n\nSTART WITH WHAT YOU HAVE\nAdd ingredients manually or, with your permission, analyse a pantry photo for ingredient suggestions. Review and correct detected ingredients before requesting an AI recipe adaptation. Additional ingredients are listed so you can check what else you need.\n\nUNDERSTAND YOUR BATCH\nEnter label information, quantities and servings for input-based THC and CBD estimates. Keep whole-batch and per-serving figures separate. Save preparation batches and reuse the amount added to a later recipe. Unknown potency stays unknown.\n\nMAKE IT YOUR OWN\nExplore vegan, keto, gluten-free and other recipe options. Choose dietary preferences and exclusions, check labels, and keep recipe and batch notes for next time. Illustrative images do not show laboratory-tested or cook-tested results.\n\nFREE AND PRO\nFree access includes starter recipes, basic calculations, guided cooking, three saved batches and one successful AI recipe session per account. Pro adds unlimited saved text recipes and batches, cloud synchronisation and 20 successful AI recipe sessions per rolling 30 days while subscribed. The eligible trial includes three successful sessions. AI availability is subject to service capacity; saved recipes and calculations remain useful when generation is unavailable.\n\nSUBSCRIPTIONS\nU.S. Google Play prices: $4.99 per week, billed immediately with no free trial; or three days free for eligible new subscribers, then $39.99 per year. Customers who are ineligible for the trial pay the yearly price immediately. Both plans provide the same Pro features. Prices may vary by country; see your local price and offer before confirming. Payment is charged through Google Play. Subscriptions renew automatically unless cancelled before renewal. Manage or cancel in Google Play subscriptions. Deleting the app or account does not cancel a subscription.\n\nFOR ADULTS WHERE LAWFUL\nInfuseKit is intended for adults 21 and older where lawful. It does not sell cannabis or arrange delivery or pickup. Photos cannot measure cannabinoids, establish allergen safety or determine a personal dose. Calculations are estimates from your inputs, not laboratory measurements, medical advice or personal consumption recommendations. Check ingredient labels, equipment instructions and local laws. Recipe drafts require your judgment; actual results vary with preparation and mixing.\n\nSupport: infusekitapp@gmail.com\nWebsite: https://infusekit.mastergrowbot.com\nPrivacy: https://infusekit.mastergrowbot.com/privacy\nTerms: https://infusekit.mastergrowbot.com/terms\nAccount deletion: https://infusekit.mastergrowbot.com/delete-account",
+  "category": "Food & Drink",
+  "supportEmail": "infusekitapp@gmail.com",
+  "language": "en-US",
+  "packageName": "com.agcomsolutions.infusekit",
+  "territories": [
+    "AR",
+    "AU",
+    "CA",
+    "IL",
+    "MX",
+    "ZA",
+    "CH",
+    "GB",
+    "US",
+    "UY"
+  ]
+}

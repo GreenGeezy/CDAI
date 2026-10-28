@@ -2,6 +2,7 @@ import {internalMutation} from './_generated/server';
 import {v,ConvexError} from 'convex/values';
 import {allowance} from './allowance';
 import {settledCents} from './costAccounting';
+export function monthlyLimitCents(){const value=Number(process.env.AI_MONTHLY_BUDGET_USD??'25');if(!Number.isFinite(value)||value<=0||value>25)throw Error('Invalid AI budget setting.');return Math.floor(value*100)}
 // Conservative reservations are retained on failure: provider billing can occur
 // even if the client never receives a response. Customer allowance is separate.
 export const reserve=internalMutation({args:{owner:v.string(),requestId:v.string()},handler:async(ctx,{owner,requestId})=>{
@@ -17,8 +18,11 @@ export const reserve=internalMutation({args:{owner:v.string(),requestId:v.string
  const history=(await Promise.all((['success','pending'] as const).map(status=>ctx.db.query('requests').withIndex('by_owner_status_createdAt',q=>q.eq('owner',owner).eq('status',status).gte('createdAt',since).lte('createdAt',now)).take(21)))).flat();
  if(owner!=='internal-pilot'&&allowance(history,entitlement,now).remaining===0)throw new ConvexError({code:'ALLOWANCE_REACHED',message:'Your included AI recipes have been used. Choose a recipe below or view Pro plans.'});
  const month=new Date(now).toISOString().slice(0,7);const budget=await ctx.db.query('budgets').withIndex('by_month',q=>q.eq('month',month)).unique();
- const cents=5;if((budget?.reservedCents??0)+cents>500)throw new ConvexError({code:'CAPACITY',message:'AI is busy right now. You can use the suggested recipes below.'});
- if(budget)await ctx.db.patch(budget._id,{reservedCents:budget.reservedCents+cents});else await ctx.db.insert('budgets',{month,reservedCents:cents});
+ const limit=monthlyLimitCents(),cents=5,next=(budget?.reservedCents??0)+cents;
+ if(next>limit)throw new ConvexError({code:'CAPACITY',message:'AI is busy right now. You can use the suggested recipes below.'});
+ const level=next>=limit?100:next>=limit*.8?80:next>=limit*.5?50:0;
+ if(level>(budget?.alertLevel??0)){await ctx.db.insert('budgetAlerts',{month,level,createdAt:now});console.warn(`AI monthly budget reached ${level}%`)}
+ if(budget)await ctx.db.patch(budget._id,{reservedCents:next,alertLevel:Math.max(level,budget.alertLevel??0)});else await ctx.db.insert('budgets',{month,reservedCents:next,alertLevel:level});
  return ctx.db.insert('requests',{owner,requestId,status:'pending',createdAt:now,reservedCents:cents});
 }});
 export const settle=internalMutation({args:{id:v.id('requests'),success:v.boolean(),costUsd:v.optional(v.number())},handler:async(ctx,{id,success,costUsd})=>{
