@@ -57,3 +57,19 @@ Read daily aggregate funnel counts through internal funnel:daily. No photos, pan
 ## Organic launch programme
 
 Days 1-14: prioritise crashes, login, billing and first-recipe completion. Days 15-30: add the verified Android download link and publish two useful beginner articles weekly. Days 31-60: improve the largest measured funnel drop-off and test one listing change at a time. Days 61-90: focus on repeat cooking, saves, retention and strongest organic entry pages. No paid acquisition or automatic budget increases are authorised.
+
+## Build and account progress, 28 October 2026
+
+Android branch is pushed. Commit ad943c9 contains the implementation. The first Codemagic attempt (6ae228f8206ce93970c6ee33) stopped before compilation because linux_x2 requires billing enabled on the personal plan. Commit 6f32679 changes only the Android runner to the included mac_mini_m2 and uses portable base64 decoding. The owner subsequently authorised the assistant to run builds directly.
+
+Replacement build 6ae22982206ce93970c6ee5f was started on codex/android, workflow android-internal. Its last confirmed state was queued/preparing the M2 machine; completion has not yet been verified. Browser control subsequently timed out, including a 120-second connection attempt. Check this existing build before starting another.
+
+Google Play Developer, Reporting and Pub/Sub API enablement was approved and requested; Android Publisher showed Enabled and Pub/Sub API topic creation succeeded. RevenueCat can read the in-app and subscription catalogs. Its remaining purchase-validation error is that Google has no application for the package yet, pending first bundle upload. RevenueCat is connected to projects/booming-landing-513016-t1/topics/InfuseKit-Play-Notifications; a Play test notification has not yet been sent or received.
+
+The new billing service account has app-level access to InfuseKit only, with read-only app information, financial data, orders/subscriptions and store-product management. No MasterGrowbot permissions were changed. A locally secured 2048-bit public certificate was uploaded after the browser download flow failed to provide a retrievable private file. The accepted key ID is a4a3b40c0fb6f7864cbcc4f0f7a69eb3b8bba287, expiring 28 October 2027. Its private JSON remains ignored in .private. Two earlier Google-generated keys (9235cd0de24933a789421ba5e478f41ada194400 and 3c30eafb9d9e62c36588b18d5b80652596d52f17) are unused; revoke them through an approved security-cleanup action after confirming the active key is operational. Do not rotate or change MasterGrowbot's key.
+
+Play privacy, reviewer sign-in details (two accounts), no-ads and non-government declarations are saved. Food & drink category and public support email/website are saved. Financial features was opened but not confirmed saved. All other declarations, final listing and screenshots remain pending.
+
+Website legal pages built successfully. The existing Cloudflare Pages project infusekit is in account 8ca16673abcd97d1eb65beea15a0159e. A production upload of output/google-play/infusekit-website.zip was attempted; the browser timed out at the file-picker step. Verify the existing page before retrying, and do not claim deployment completed. Current previous production deployment was 8c7d740e-0bea-4741-83e5-064e238301cd.
+
+Local Android emulator and API 36 Google Play x86_64 image are installed. The infusekit_phone AVD was created from the Pixel 7 profile in .tools/avd/infusekit-phone.avd. No emulator/device visual verification has been completed. The icon and generated culinary feature graphic have a partial provenance manifest in output/google-play/asset-manifest.json; no fictional app screenshots were produced.
