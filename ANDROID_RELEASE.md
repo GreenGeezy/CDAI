@@ -99,3 +99,25 @@ Google OAuth branding was saved with the live InfuseKit home/privacy/terms URLs 
 Codemagic history was read directly: Android build #1 failed; #2 cancelled; #3 (6ae344e0efa74786046eb49a, commit 0008df2) succeeded and produced version 29887999 uploaded by the owner in the morning. There was no later remote build at the time of this check. The later Android tablet fix passed a LOCAL debug build, not a second Codemagic run. A replacement remote build is required for commit 42ca7a5's tablet layout fix, not for any listing artwork or Google OAuth configuration. Do not tell the owner a remote build ran without a verified build ID.
 
 All six phone and eight tablet images were attached and saved as a Play draft; the Console confirmed the save. AI asset declaration was opened but not yet completed. Apply only warranted asset-specific declarations; real UI capture alone is not AI-generated artwork. Owner selected Downloads/InfuseKit_Universal_5244x2950.png to replace the feature graphic. An imagegen edit preserved its design, adapted the phone and wide aspect, and was resized to 1024x500 in output/google-play/feature-user-1024x500.png (also copied to feature-1024x500.png). Store replacement pending. This does not require an AAB rebuild.
+
+Replacement remote build #4 was explicitly started and verified queued on 29 October: ID 6ae38e3befa74786046ed01e, commit 3ed98d6, workflow android-internal, branch codex/android. This is the first remote build since successful morning #3. Do not start another build while #4 exists. Header change alone requires no build. Final result and upload remain to verify.
+
+## FINAL SUBMISSION HANDOFF — 29 October 2026
+
+This section supersedes earlier pending store/build statuses above.
+
+Owner reported successful physical Android testing of version 29888304 (1.0.0), produced by Codemagic build #4, ID 6ae38e3befa74786046ed01e, commit 3ed98d6. Owner downloaded and uploaded it to internal testing. No further app build is required for the current submission.
+
+The tested bundle was selected from Play's existing library and saved as the production release, with launch release notes. No upload or rebuild was performed. Production countries remain the ten agreed markets. The previously unfinished target audience step was completed as 18 and over and saved. All initial app setup tasks are complete.
+
+Publishing overview now displays an enabled 'Submit 10 changes for review' button. Automatic quick checks completed successfully: 'Your changes can now be sent for review. We may find additional issues when reviewing your app.' No changes have been sent for review. Managed publishing is off, so an approved production release is configured to publish under Google's normal process. The final submission click belongs to the owner.
+
+Name is InfuseKit Edibles Made Easy. The approved plum/lime icon, owner-selected feature graphic adapted to 1024x500, six phone screenshots, four 7-inch and four 10-inch tablet screenshots, full description and all required listing information are saved. The AI asset declaration was applied to the generated/adapted feature graphic, without blanket labels on real UI captures. The package-name '(unreviewed)' label and temporary store information are Google-controlled before first review; changing source code or rebuilding does not remove them. Dashboard shows the correct saved name and icon.
+
+Release validation reports no blocking errors, with two nonblocking diagnostics recommendations: no deobfuscation mapping (minifyEnabled is false, so none is produced) and no native debug symbols for packaged native dependencies. No unsupported mapping/symbol files were fabricated. Target SDK is 36 and min API is 24. The prior 50 checks passed and production reviewer demo sign-in/verified Pro access passed; owner physical test is user-reported, not independently reproduced on their device.
+
+Billing notifications: Play 'Send test notification' succeeded; RevenueCat app settings showed Valid credentials, Connected to Google, and Last received 2026-10-29 6:55 p.m. UTC. Active weekly and annual plans, annual three-day trial and ten regional prices were read from the store through RevenueCat. Apple catalog and prices were preserved.
+
+Proof: output/google-play/ready-for-review.png. Owner creative review: output/google-play/review.html. No guarantee of Google's final approval is made by a completed Console checklist or passing automated checks.
+
+Operational follow-through: account deletion removes application-owned records/auth sessions; billing providers may retain transaction records under disclosed policies/legal obligations. Handle provider erasure/support requests through the relevant provider after verifying account ownership. Keep reviewer credentials private, review AI reports, and maintain the shared server-side $25 budget hard stop. Do not increase the budget or start additional builds automatically.
