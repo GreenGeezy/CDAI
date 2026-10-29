@@ -46,3 +46,8 @@
 .native-paywall .legal-links{align-items:center;flex-wrap:wrap;gap:8px 14px}
 .native-paywall .legal-links a,.native-paywall .legal-links button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:inherit;font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px}
 .onboarding-benefits{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0}.onboarding-benefits span{background:#edf1e4;color:#234d3c;border:1px solid #dce3cf;border-radius:20px;padding:8px 11px;font-size:12px;font-weight:600}
+/* Android tablets use the available width instead of the desktop preview column. */
+.android-workspace{display:block;width:100%;max-width:960px;margin:0 auto;padding:0}
+.android-workspace>.desktop-story{display:none}
+.android-workspace>.app{width:100%;max-width:none;min-height:100dvh;margin:0;border:0;border-radius:0;box-shadow:none}
+@media(min-width:700px){.android-workspace .screen{max-width:840px;margin-inline:auto;padding:20px 40px 40px}.android-workspace header{height:90px;padding-inline:40px}.android-workspace .app>nav{position:sticky;bottom:0;width:100%;max-width:none}.android-workspace .preset-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.android-workspace .batch-planner{max-width:680px;margin-inline:auto}.android-workspace .capture-card,.android-workspace .hero-image{max-width:620px;margin-inline:auto}}
