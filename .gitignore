@@ -19,3 +19,5 @@ ios/App/build/
 website/.astro/
 website/node_modules/
 website/dist/
+.private/
+.tools/

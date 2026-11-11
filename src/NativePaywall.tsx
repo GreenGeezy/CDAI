@@ -1,17 +1,44 @@
 import {PaywallView} from './PaywallView';
 import React,{useEffect,useState,useRef} from 'react';
 import {Purchases} from '@revenuecat/purchases-capacitor';
-import {identifyPurchases} from './services/purchases';
-import {freeTrialLabel,paywallHeading} from './paywallCopy';
+import {ensurePurchases,restorePurchases,recordCustomerInfo,purchaseCancelled,purchasePending,ANNUAL_PRODUCT,WEEKLY_PRODUCT} from './services/purchases';
+import {freeTrialLabel} from './paywallCopy';
 type Offering=Awaited<ReturnType<typeof Purchases.getOfferings>>;
-export function NativePaywall({userId,onClose,onPurchased,onAuthenticate,hasPreferences=false}:{hasPreferences?:boolean;userId:string|null|undefined;onClose:()=>void;onPurchased:()=>Promise<void>;onAuthenticate:()=>Promise<string>}){
+// Purchase and restore never require an InfuseKit account. sessionId is the
+// installation's silent session, when it is already available; the Apple
+// purchase sheet works without it.
+export function NativePaywall({sessionId,alreadyPro=false,onClose,onUnlocked}:{sessionId?:string|null;alreadyPro?:boolean;onClose:()=>void;onUnlocked:(restored:boolean)=>void}){
  const transaction=useRef(false);
- const [offering,O]=useState<Offering|null>(null),[annual,A]=useState(true),[busy,B]=useState(false),[error,E]=useState(''),[trial,T]=useState(false),[loading,L]=useState(true),[attempt,Retry]=useState(0);
- useEffect(()=>{if(transaction.current)return;let active=true;const timeout=setTimeout(()=>{if(active){L(false);E('The App Store is taking longer than expected. Check your connection and retry.')}},15000);
- (async()=>{try{L(true);O(null);T(false);E('');await identifyPurchases(userId||undefined);const value=await Purchases.getOfferings();if(!active)return;O(value);L(false);clearTimeout(timeout);if(!value.current?.annual||!value.current?.weekly)E('Plans could not be loaded from the App Store. Please retry.');const product=value.current?.annual?.product;if(product){try{const eligibility=await Purchases.checkTrialOrIntroductoryPriceEligibility({productIdentifiers:[product.identifier]});if(active)T(eligibility[product.identifier]?.status===2&&product.introPrice?.price===0)}catch{/* Regular price remains purchasable when eligibility is unknown. */}}}catch{if(active){L(false);E('Could not load App Store plans. Check your connection and retry.')}}finally{clearTimeout(timeout)}})();return()=>{active=false;clearTimeout(timeout)}},[userId,attempt]);
- const selected=annual?offering?.current?.annual:offering?.current?.weekly;
- const yearly=offering?.current?.annual?.product,weekly=offering?.current?.weekly?.product;
- const transact=async(restore=false)=>{if(transaction.current)return;transaction.current=true;B(true);E('');try{const identity=userId||await onAuthenticate();await identifyPurchases(identity);if(!restore&&!selected)throw Error('Plans unavailable');if(!restore&&annual&&trial&&selected){const check=await Purchases.checkTrialOrIntroductoryPriceEligibility({productIdentifiers:[selected.product.identifier]});if(check[selected.product.identifier]?.status!==2){T(false);E('A free trial could not be confirmed for this Apple account. Review the yearly price before continuing.');return}}const current=await Purchases.getCustomerInfo();const result=current.customerInfo.entitlements.active.pro?current:restore?await Purchases.restorePurchases():await Purchases.purchasePackage({aPackage:selected!});if(result.customerInfo.entitlements.active.pro){try{await onPurchased();onClose()}catch{E('Your subscription is active. Cloud access is syncing. Use Restore purchases to retry; do not purchase again.')}}else E(restore?'No active subscription was found.':'Your purchase is being confirmed. Try Restore purchases shortly.')}catch(e){if(!(e as {userCancelled?:boolean}).userCancelled&&(e as {code?:string}).code!=='1'&&!/cancel|1001/i.test(String(e)))E('Could not complete the store request. Please try again.')}finally{transaction.current=false;B(false)}};
+ const [offering,O]=useState<Offering|null>(null),[annual,A]=useState(true),[busy,B]=useState(false),[error,E]=useState(''),[notice,N]=useState(''),[trial,T]=useState(false),[loading,L]=useState(true),[attempt,Retry]=useState(0);
+ const packages=(value:Offering|null)=>{
+  const yearly=value?.current?.annual,weekly=value?.current?.weekly;
+  return {yearly:yearly?.product.identifier===ANNUAL_PRODUCT?yearly:undefined,weekly:weekly?.product.identifier===WEEKLY_PRODUCT?weekly:undefined};
+ };
+ useEffect(()=>{if(transaction.current)return;let active=true;const timeout=setTimeout(()=>{if(active){L(false);E('The App Store is taking longer than expected. Check your connection and retry. You can still restore a purchase.')}},15000);
+ (async()=>{try{L(true);O(null);T(false);E('');await ensurePurchases(sessionId||undefined);const value=await Purchases.getOfferings();if(!active)return;O(value);L(false);clearTimeout(timeout);const found=packages(value);if(!found.yearly||!found.weekly)E('Plans could not be loaded from the App Store. Please retry. You can still restore a purchase.');const product=found.yearly?.product;if(product){try{const eligibility=await Purchases.checkTrialOrIntroductoryPriceEligibility({productIdentifiers:[product.identifier]});if(active)T(eligibility[product.identifier]?.status===2&&product.introPrice?.price===0)}catch{/* Regular price remains purchasable when eligibility is unknown. */}}}catch{if(active){L(false);E('Could not load App Store plans. Check your connection and retry. You can still restore a purchase.')}}finally{clearTimeout(timeout)}})();return()=>{active=false;clearTimeout(timeout)}},[attempt]);
+ const current=packages(offering);
+ const selected=annual?current.yearly:current.weekly;
+ const yearly=current.yearly?.product,weekly=current.weekly?.product;
+ const transact=async(restore=false)=>{if(transaction.current)return;transaction.current=true;B(true);E('');N('');
+  try{
+   if(restore){if(await restorePurchases())onUnlocked(true);else E('No active InfuseKit Pro subscription was found for this Apple Account.');return}
+   if(!selected)throw Error('Plans unavailable');
+   await ensurePurchases(sessionId||undefined);
+   const before=await Purchases.getCustomerInfo();recordCustomerInfo(before.customerInfo);
+   if(before.customerInfo.entitlements.active.pro){onUnlocked(true);return}
+   // Re-read the offer immediately before charging so the sheet matches the screen.
+   const fresh=packages(await Purchases.getOfferings());const latest=annual?fresh.yearly:fresh.weekly;
+   if(!latest)throw Error('Plans unavailable');
+   if(latest.product.priceString!==selected.product.priceString){O(await Purchases.getOfferings());N('The App Store price was updated. Review the plan before continuing.');return}
+   if(annual&&trial){const check=await Purchases.checkTrialOrIntroductoryPriceEligibility({productIdentifiers:[latest.product.identifier]});if(check[latest.product.identifier]?.status!==2){T(false);N('A free trial could not be confirmed for this Apple Account. Review the yearly price before continuing.');return}}
+   const result=await Purchases.purchasePackage({aPackage:latest});recordCustomerInfo(result.customerInfo);
+   if(result.customerInfo.entitlements.active.pro)onUnlocked(false);
+   else N('Your purchase is being confirmed by Apple. InfuseKit Pro unlocks automatically once it completes. You do not need to buy again.');
+  }catch(e){
+   if(purchaseCancelled(e))return;
+   if(purchasePending(e))N('Your purchase is waiting for approval. InfuseKit Pro unlocks automatically once Apple confirms it.');
+   else E(restore?'Could not reach the App Store to restore. Check your connection and try again.':'Could not complete the App Store request. You have not been charged by InfuseKit. Please try again.');
+  }finally{transaction.current=false;B(false)}};
  const trialLength=annual?freeTrialLabel(yearly?.introPrice,trial):null;
- return <PaywallView yearly={yearly} weekly={weekly} annual={annual} trialLength={trialLength} busy={busy} loading={loading} error={error} hasPreferences={hasPreferences} onSelect={A} onPurchase={()=>transact()} onRestore={()=>transact(true)} onRetry={()=>Retry(n=>n+1)} onClose={onClose}/>;
+ return <PaywallView yearly={yearly} weekly={weekly} annual={annual} trialLength={trialLength} busy={busy} loading={loading} error={error} notice={notice} alreadyPro={alreadyPro} onSelect={value=>{if(!transaction.current){A(value);N('')}}} onPurchase={()=>transact()} onRestore={()=>transact(true)} onRetry={()=>Retry(n=>n+1)} onClose={onClose}/>;
 }

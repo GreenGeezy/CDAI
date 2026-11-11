@@ -8,17 +8,19 @@ export const status=query({args:{},returns:v.union(v.object({expiresAt:v.number(
  const row=await ctx.db.query('entitlements').withIndex('by_owner',q=>q.eq('owner',owner)).unique();
  return row?{expiresAt:row.expiresAt,trial:row.trial}:null;
 }});
-// Only server-to-server verified state can grant cloud access.
-export const applyVerified=internalMutation({args:{owner:v.string(),expiresAt:v.number(),trial:v.boolean(),trialStartedAt:v.optional(v.number()),eventId:v.optional(v.string())},handler:async(ctx,args)=>{
+// Only server-to-server verified state can grant cloud access. The customer key is
+// always the authenticated session's own id; the app never submits a customer id,
+// plan, price or expiry.
+export const applyVerified=internalMutation({args:{owner:v.string(),expiresAt:v.number(),trial:v.boolean(),trialStartedAt:v.optional(v.number()),chain:v.optional(v.string()),environment:v.optional(v.string()),eventId:v.optional(v.string())},handler:async(ctx,args)=>{
  const userId=ctx.db.normalizeId('users',args.owner);
  if(!userId||!await ctx.db.get(userId)||await ctx.db.query('deletionJobs').withIndex('by_owner',q=>q.eq('owner',userId)).unique())return;
  if(args.eventId){const prior=await ctx.db.query('billingEvents').withIndex('by_event',q=>q.eq('eventId',args.eventId!)).unique();if(prior)return;await ctx.db.insert('billingEvents',{eventId:args.eventId,receivedAt:Date.now()});}
  const old=await ctx.db.query('entitlements').withIndex('by_owner',q=>q.eq('owner',args.owner)).unique();
- const value={owner:args.owner,expiresAt:args.expiresAt,trial:args.trial,verifiedAt:Date.now(),...(args.trialStartedAt===undefined?{}:{trialStartedAt:args.trialStartedAt})};
+ const value={owner:args.owner,expiresAt:args.expiresAt,trial:args.trial,verifiedAt:Date.now(),...(args.trialStartedAt===undefined?{}:{trialStartedAt:args.trialStartedAt}),...(args.chain?{chain:args.chain}:{}),...(args.environment?{environment:args.environment}:{})};
  if(old)await ctx.db.replace(old._id,value);else await ctx.db.insert('entitlements',value);
 }});
 export const reconcile=action({args:{},returns:v.object({active:v.boolean()}),handler:async(ctx):Promise<{active:boolean}>=>{
- const owner=await ctx.runQuery(internal.account.active,{});if(!owner)throw Error('Sign in to refresh your subscription.');
+ const owner=await ctx.runQuery(internal.account.active,{});if(!owner)throw Error('Your session is still connecting. Please try again.');
  const key=process.env.REVENUECAT_SECRET_KEY;if(!key)throw Error('Subscription verification is not configured yet.');
  const base='https://api.revenuecat.com/v2/projects/proj0b7d159b/customers/'+encodeURIComponent(owner);
  async function list(resource:'active_entitlements'|'subscriptions'){

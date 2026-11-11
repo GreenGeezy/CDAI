@@ -43,11 +43,13 @@ async function adapt(templateId:string,ingredients:string,selectedModel=model){
 
 export const personalize=action({args:{templateId:v.string(),ingredients:v.string(),requestId:v.string()},handler:async(ctx,args)=>{
   const identity=await ctx.runQuery(internal.account.active,{});
-  if(!identity)throw new Error('Sign in to personalize your recipe.');
+  if(!identity)throw new Error('Your session is still connecting. Please try again.');
   if(args.requestId.length<8||args.requestId.length>100)throw new Error('Invalid request identifier.');
   if((args.templateId!=='auto'&&!recipes.some(recipe=>recipe.id===args.templateId))||args.ingredients.length>2000)throw new Error('Invalid recipe request.');
  const selectedId=args.templateId==='auto'?selectRecipeTemplate(args.ingredients).id:args.templateId;
- await ctx.runAction(api.billing.reconcile,{});
+ // Refresh verified access; a provider outage keeps the last verified state
+ // (still bounded by its stored expiry) instead of failing the request.
+ try{await ctx.runAction(api.billing.reconcile,{})}catch{console.warn('Subscription refresh unavailable; using last verified state')}
   const id=await ctx.runMutation(internal.budget.reserve,{owner:identity,requestId:args.requestId});
   try{
     const result=await adapt(selectedId,args.ingredients);

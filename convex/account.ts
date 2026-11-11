@@ -29,7 +29,9 @@ export const erase=internalMutation({args:{id:v.id('deletionJobs')},returns:v.nu
  // Bounded, retryable stages keep deletion within transaction limits.
  for(const table of ['batches','reports','requests','entitlements'] as const){
   const rows=await ctx.db.query(table).withIndex('by_owner',q=>q.eq('owner',owner)).take(100);
-  for(const row of rows)await ctx.db.delete(row._id);
+  // Usage counted against a store subscription is kept without its owner, so erasing
+  // and restoring cannot reset that subscription's allowance. It holds no content.
+  for(const row of rows){if(table==='requests'&&'chain' in row&&row.chain)await ctx.db.patch(row._id,{owner:'erased'});else await ctx.db.delete(row._id)}
   if(rows.length){await ctx.scheduler.runAfter(0,internal.account.erase,{id});return null;}
  }
  const sessions=await ctx.db.query('authSessions').withIndex('userId',q=>q.eq('userId',owner)).take(20);

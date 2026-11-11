@@ -19,8 +19,12 @@ import type * as batches from "../batches.js";
 import type * as billing from "../billing.js";
 import type * as budget from "../budget.js";
 import type * as costAccounting from "../costAccounting.js";
+import type * as demoAccess from "../demoAccess.js";
+import type * as funnel from "../funnel.js";
+import type * as googleNative from "../googleNative.js";
 import type * as http from "../http.js";
 import type * as revenuecatState from "../revenuecatState.js";
+import type * as sessions from "../sessions.js";
 import type * as vision from "../vision.js";
 
 import type {
@@ -41,8 +45,12 @@ declare const fullApi: ApiFromModules<{
   billing: typeof billing;
   budget: typeof budget;
   costAccounting: typeof costAccounting;
+  demoAccess: typeof demoAccess;
+  funnel: typeof funnel;
+  googleNative: typeof googleNative;
   http: typeof http;
   revenuecatState: typeof revenuecatState;
+  sessions: typeof sessions;
   vision: typeof vision;
 }>;
 

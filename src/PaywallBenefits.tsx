@@ -1,2 +1,3 @@
 import React from 'react';
-export function PaywallBenefits(){return <ul className="benefits pro-benefits">{[['💸','Save on store-bought edibles'],['📷','Turn pantry photos into recipe ideas'],['🌿','Lower-sugar options that fit your diet'],['📖','Keep every favorite ready to make again']].map(([icon,text])=><li key={text}><span className="benefit-icon" aria-hidden="true">{icon}</span><span>{text}</span></li>)}</ul>}
+import {proBenefits} from './paywallCopy';
+export function PaywallBenefits(){return <ul className="benefits pro-benefits">{proBenefits.map(([icon,title,detail])=><li key={title}><span className="benefit-icon" aria-hidden="true">{icon}</span><span><b>{title}</b><small>{detail}</small></span></li>)}</ul>}
