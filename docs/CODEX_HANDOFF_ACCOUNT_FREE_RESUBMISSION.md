@@ -1,12 +1,12 @@
 # InfuseKit iOS 1.0 resubmission — handoff to Codex
 
-Written November 11, 2026. Workspace `C:/Users/elidu/Desktop/CannaChef AI App`, branch `fable/account-free-ios` (cut from `origin/main` at `b92bc6b`). The changes are staged in the working tree and **not yet committed or pushed**; nothing has been deployed to production and nothing has been changed in App Store Connect or RevenueCat.
+Written November 11, 2026. Workspace `C:/Users/elidu/Desktop/CannaChef AI App`, branch `fable/account-free-ios` (cut from `origin/main` at `b92bc6b`). The code changes are committed as `4076e8f` and pushed to `origin/fable/account-free-ios`. Nothing has been deployed to production and nothing has been changed in App Store Connect or RevenueCat.
 
 ---
 
 ## 1. Prompt to paste into Codex
 
-> You are continuing the InfuseKit iOS 1.0 resubmission. Read `docs/CODEX_HANDOFF_ACCOUNT_FREE_RESUBMISSION.md` in the workspace `C:/Users/elidu/Desktop/CannaChef AI App` on branch `fable/account-free-ios` and carry out section 4 in order. The code that removes the sign-in requirement is already written and passes tests, type checks and a web build; do not redesign it. Your job is the parts that need the browser, a Mac build and a physical device: commit and push the branch, deploy the backward-compatible backend to production Convex, run the Codemagic `ios-testflight` workflow, test on a real iPhone and iPad with sandbox Apple Accounts, then update App Store Connect (Age Rating, metadata, privacy answers, subscription review screenshots, header/product-page artwork, build selection) and prepare the reply to App Review.
+> You are continuing the InfuseKit iOS 1.0 resubmission. Read `docs/CODEX_HANDOFF_ACCOUNT_FREE_RESUBMISSION.md` in the workspace `C:/Users/elidu/Desktop/CannaChef AI App` on branch `fable/account-free-ios` and carry out section 4 in order. The code that removes the sign-in requirement is already written and passes tests, type checks and a web build; do not redesign it. Your job is the parts that need the browser, a Mac build and a physical device: deploy the backward-compatible backend to production Convex, run the Codemagic `ios-testflight` workflow, test on a real iPhone and iPad with sandbox Apple Accounts, then update App Store Connect (Age Rating, metadata, privacy answers, subscription review screenshots, header/product-page artwork, build selection) and prepare the reply to App Review.
 >
 > Rules: (1) Stop and ask the owner before the three irreversible steps — `npx convex deploy` to production, changing any RevenueCat project setting, and pressing Submit/Resubmit for Review. (2) Never state a number of recipes or AI requests anywhere user-facing (app, store listing, website, review notes); the owner will raise the allowance after approval. Never say "unlimited AI" either. (3) Do not reintroduce any sign-in, account or registration screen on iOS. (4) If a device test in section 5 fails, fix it on this branch, re-run section 3's checks and rebuild before touching App Store Connect. (5) Record the commit SHA, Codemagic build number and device/OS for every test you report. Report anything you could not verify as not verified.
 
@@ -61,8 +61,8 @@ Apple's message asked for exactly these two things. No other guideline was cited
 
 ## 4. Tasks for Codex, in order
 
-### 4.1 Commit and push
-`git add -A . ':!public/images/infusekit-icon-v2.png'` (the owner's untracked icon must stay untracked), commit, push `fable/account-free-ios`. Record the SHA.
+### 4.1 Confirm the branch
+The work is already committed and pushed (code at `4076e8f`). Run `git fetch` and `git status` to confirm the checkout matches `origin/fable/account-free-ios`, and record the SHA you build from. The untracked `public/images/infusekit-icon-v2.png` is the owner's file and must stay untracked.
 
 ### 4.2 Production backend (ask the owner before deploying)
 1. In the Convex production dashboard confirm these exist without printing their values: `REVENUECAT_SECRET_KEY`, `OPENROUTER_API_KEY`, `JWT_PRIVATE_KEY`, `JWKS`, `SITE_URL`, `GOOGLE_WEB_CLIENT_ID`, `REVIEW_DEMO_CREDENTIALS`, the three `APPLE_SIGNIN_*`. Confirm `AI_MONTHLY_BUDGET_USD` is unset or ≤ 25 and `INSTALL_SESSIONS` is not `off`.
