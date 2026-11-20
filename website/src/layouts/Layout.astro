@@ -1,6 +1,103 @@
 ---
-const {title}=Astro.props;
+import '../styles/global.css';
+import {Image} from 'astro:assets';
+import icon from '../assets/infusekit-icon-v3.png';
+import {APP_FULL_NAME, COMPANY, SITE, SUPPORT_EMAIL} from '../site';
+
+interface Props {title: string; description?: string; home?: boolean}
+const {
+  title,
+  description = 'InfuseKit makes homemade cannabis edibles easy: easy recipes, step-by-step butter and oil guides, pantry-to-recipe ideas and clear THC & CBD batch estimates from your own inputs. No account needed. For adults 21+.',
+  home = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE);
+const fullTitle = home ? title : `${title} · InfuseKit`;
+const year = new Date().getFullYear();
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: APP_FULL_NAME,
+  url: `${SITE}/`,
+  operatingSystem: 'iOS',
+  applicationCategory: 'LifestyleApplication',
+  contentRating: '21+',
+  description: 'Homemade cannabis edible recipes, butter and oil preparation guides and input-based THC & CBD batch estimates.',
+  offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
+  publisher: {'@type': 'Organization', name: COMPANY},
+};
+const p = home ? '' : '/';
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>{title} · InfuseKit</title><meta name="description" content="Explore homemade cannabis edible recipes, butter and oil preparation guides, pantry ideas, and input-based THC and CBD batch estimates with InfuseKit."/><link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}/><style is:global>
-*{box-sizing:border-box}body{margin:0;background:#f7f4ee;color:#18231e;font:17px/1.65 system-ui}header,footer,main{max-width:1080px;margin:auto;padding:26px}header{display:flex;justify-content:space-between}a{color:#173f35;text-underline-offset:4px}nav{display:flex;gap:20px;flex-wrap:wrap}.brand{font-size:25px;font-weight:800;text-decoration:none}h1,h2{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(38px,6vw,72px);letter-spacing:-2px}h2{font-size:30px}main{min-height:70vh}article{max-width:750px}article h1{font-size:45px}p,li{max-width:70ch}.hero{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center;padding:45px 0}.hero img{width:100%;border-radius:28px}.badge{display:inline-block;border:1px solid #bbc8b8;border-radius:30px;padding:5px 13px;font-size:14px;margin:4px}.button{display:inline-block;background:#a63f2b;color:white;padding:14px 24px;border-radius:16px;text-decoration:none;font-weight:700}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:white;padding:25px;border-radius:22px}footer{border-top:1px solid #d8d9d0;font-size:14px}small{color:#526257}@media(max-width:650px){.hero,.cards{grid-template-columns:1fr}.hero{padding:12px 0;gap:20px}header,main,footer{padding:20px}}
-</style></head><body><header><a class="brand" href="/">✳ infusekit</a><nav><a href="/support">Support</a><a href="/privacy">Privacy</a></nav></header><main><slot/></main><footer><p>InfuseKit · From the creator of MasterGrowbot</p><nav><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a><a href="/delete-account">Delete account</a></nav><p>Adults 21+. For lawful use only.</p></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#22082a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="InfuseKit" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="InfuseKit home">
+        <Image src={icon} alt="" width={68} height={68} loading="eager" />
+        infusekit
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href={`${p}#how`}>How it works</a>
+        <a href={`${p}#features`}>Features</a>
+        <a href={`${p}#pricing`}>Pricing</a>
+        <a href={`${p}#faq`}>FAQ</a>
+        <a class="nav-cta" href={`${p}#download`}>Get the app</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="/"><Image src={icon} alt="" width={68} height={68} /> infusekit</a>
+          <p class="footer-note">Edibles made easy. Recipes, infusion guides and clear batch estimates for adults 21+ who cook where cannabis is legal.</p>
+        </div>
+        <div>
+          <h4>App</h4>
+          <ul>
+            <li><a href="/#how">How it works</a></li>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Help &amp; legal</h4>
+          <ul>
+            <li><a href="/support">Support</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Use</a></li>
+            <li><a href="/delete-account">Erase your data</a></li>
+            <li><a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <span>© {year} {COMPANY}. InfuseKit is from the creator of MasterGrowbot.</span>
+        <span>For adults 21+ where cannabis is legal. Not medical advice. Estimates are not lab results.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

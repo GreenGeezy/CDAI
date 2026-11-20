@@ -1,11 +1,550 @@
-<div class="announcement">From the creator of MasterGrowbot <span>Coming to iPhone & Android ↗</span></div>
-<section class="hero-new"><div><span class="eyebrow">YOUR NEXT HOMEMADE EDIBLE</span><h1>Homemade<br/>cannabis edibles.<br/><em>A clearer place to start.</em></h1><p>Explore easy recipes, prepare cannabis butter or oil, and keep your ingredients, batch estimates, and kitchen notes together.</p><a class="button" href="#how">Explore InfuseKit ↘</a><small>For adults 21+ · For lawful use only</small></div><div class="phone"><div class="phone-bar">✳ infusekit <span>PANTRY → RECIPE</span></div><div class="scanner"><img src="/images/pantry.jpg" alt="Illustrative pantry ingredients" width="1254" height="1254"/><div class="sweep"></div><div class="tags"><span>✓ Cocoa</span><span>✓ Eggs</span><span>✓ Flour</span></div></div><div class="match"><img src="/images/brownies.jpg" alt="Illustrative brownies" width="1254" height="1254"/><div><small>ONE POSSIBILITY</small><h2>Fudgy brownies</h2><p>Simple ingredients. A very good idea.</p></div><b>↗</b></div><small>Illustrative walkthrough · confirm ingredients before cooking</small></div></section>
-<div class="preferences"><em>A kitchen that feels like yours.</em><div><span>❋ Plant-based</span><span>◒ Lower sugar</span><span>✧ Gluten-free options</span></div></div>
-<section id="how" class="how"><span class="eyebrow">LESS SEARCHING. MORE MAKING.</span><h2>From “what’s here?”<br/>to “let’s make that.”</h2><div class="three"><article><span>01 ⌁</span><h3>Start with a simple recipe.</h3><p>Choose brownies, cookies, or a butter and oil preparation guide. You can also scan a pantry photo or add ingredients.</p></article><article><span>02 ✓</span><h3>Understand your batch.</h3><p>Enter quantities and label information for THC and CBD estimates. Photos cannot measure potency.</p></article><article><span>03 ♡</span><h3>Keep the good ones.</h3><p>Follow the recipe, save your notes, and find your favorites in My Kitchen.</p></article></div></section>
-<section class="feature"><img src="/images/brownies.jpg" alt="Illustrative chocolate brownies on parchment" width="1254" height="1254" loading="lazy"/><div><span class="eyebrow">YOUR NEXT “MAKE AGAIN”</span><h2>A recipe.<br/>A clear next step.<br/><em>A little less effort.</em></h2><h3>✧ Your ingredients come first.</h3><p>Review what the camera found before a recipe is created.</p><h3>❋ Your preferences belong here.</h3><p>Choose a dietary starting point and flag ingredients you avoid. Always check labels.</p><h3>↻ A head start on your next batch.</h3><p>Keep favorites and notes together, ready for next time.</p></div></section>
-<section class="pricing"><div><span class="eyebrow">MAKE ROOM FOR MORE POSSIBILITIES</span><h2>Meet InfuseKit Pro.</h2><p>Personalized ideas. More room for favorites. A kitchen that remembers.</p><small>U.S. pricing. Localized prices and trial eligibility appear in the app before purchase.</small></div><div class="price-card"><span class="eyebrow">YEARLY · BEST VALUE</span><p class="price">$49.99<small>/ year</small></p><p>3 days free for eligible subscribers</p><ul><li>20 AI recipe sessions per rolling 30 days</li><li>Unlimited saved recipes and batch notes</li><li>Cloud synchronization</li></ul><small>Then $49.99/year. Renews automatically unless canceled through your store. Trial includes 3 successful AI sessions.</small><p class="weekly">Prefer weekly? <b>$5.99/week</b> · No trial</p></div></section>
-<section class="questions"><div><span class="eyebrow">A FEW THINGS TO KNOW</span><h2>Before you get cooking.</h2></div><div><details><summary>Can I try it before subscribing?</summary><p>Free access includes starter recipes, basic calculations, three saved batches and one successful AI recipe. Eligible annual subscribers can try Pro free for three days.</p></details><details><summary>Can a photo measure THC or CBD?</summary><p>No. Enter label information and quantities for estimates of the whole batch and each equal portion. Flower inputs show theoretical content unless you enter preparation assumptions. Actual amounts can vary; these are not laboratory measurements or personal consumption advice.</p></details><details><summary>What about dietary restrictions?</summary><p>Choose multiple preferences, including vegan, keto, gluten-free, or a preference for organic ingredients. You can continue with a recipe outside your saved preferences. Verify labels and substitutions: preferences do not guarantee allergen safety or organic certification.</p></details><details><summary>When can I download it?</summary><p>The apps are in development. Official store links will appear here when each app is available.</p></details></div></section>
-<section class="closing"><span class="eyebrow">GOOD THINGS START WITH WHAT’S HERE.</span><h2>Your next homemade edible<br/>starts with a clear plan.</h2><p>InfuseKit is coming to iPhone and Android.</p><div><span>◉ iPhone · Coming soon</span><span>◇ Android · Coming soon</span></div><a href="/support">Questions? Get in touch →</a></section>
+---
+import {Image} from 'astro:assets';
+import AppStoreButton from './AppStoreButton.astro';
+import brownies from '../assets/brownies.jpg';
+import pantry from '../assets/pantry.jpg';
+import library from '../assets/recipe-library.png';
+import gallery from '../assets/beginner-recipes.png';
+import {PRICE_WEEKLY, PRICE_YEARLY, TRIAL_DAYS} from '../site';
+
+const yearly = parseFloat(PRICE_YEARLY.slice(1));
+const weekly = parseFloat(PRICE_WEEKLY.slice(1));
+const perWeek = (yearly / 52).toFixed(2);
+const savePct = Math.floor((1 - yearly / (weekly * 52)) * 100);
+
+const check = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 3.2L15 6.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Edibles made easy · for iPhone</span>
+      <h1 class="display">Homemade edibles,<br/><em>made easy.</em></h1>
+      <p class="hero-lede">Pick a recipe, make your butter or oil step by step, and see a clear THC&nbsp;&amp;&nbsp;CBD estimate for the whole batch and every piece — before you bake. InfuseKit turns guesswork into a plan you can follow.</p>
+      <div class="hero-ctas">
+        <AppStoreButton location="hero" />
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+      <ul class="hero-proof">
+        <li set:html={check + 'Free to download'} />
+        <li set:html={check + 'No account or sign-in'} />
+        <li set:html={check + 'Recipes stay on your phone'} />
+      </ul>
+    </div>
+
+    <div class="hero-visual" aria-label="Illustration of the InfuseKit app showing a brownie recipe with a batch estimate">
+      <div class="phone">
+        <div class="phone-notch" aria-hidden="true"></div>
+        <div class="screen">
+          <div class="screen-photo">
+            <Image src={brownies} alt="" widths={[360, 720]} sizes="320px" loading="eager" />
+            <span class="screen-pill">Beginner friendly</span>
+          </div>
+          <div class="screen-body">
+            <small class="screen-kicker">Recipe</small>
+            <b class="screen-title">Fudgy brownies</b>
+            <div class="screen-meta"><span>16 pieces</span><span>45 min</span><span>Cannabutter</span></div>
+            <div class="estimate">
+              <div class="estimate-head"><span>Batch estimate</span><span class="tag">From your inputs</span></div>
+              <div class="estimate-row"><span>Whole batch</span><b>160 mg THC</b></div>
+              <div class="estimate-row strong"><span>Each piece</span><b>≈ 10 mg THC</b></div>
+              <div class="bar" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="screen-steps">
+              <span class="done">Ingredients</span><span class="done">Infusion</span><span class="now">Bake</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="float float-a">
+        <span class="float-icon" aria-hidden="true">◐</span>
+        <div><small>Cannabutter guide</small><b>Step 3 of 6 · Strain</b></div>
+      </div>
+      <div class="float float-b">
+        <span class="float-icon lime" aria-hidden="true">✦</span>
+        <div><small>From your pantry</small><b>Cocoa · Eggs · Flour</b></div>
+      </div>
+      <p class="visual-note">Illustrative example. Estimates depend on the label information and quantities you enter.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE STRIP -->
+<div class="strip" aria-label="Highlights">
+  <div class="wrap strip-row">
+    <span>No account needed</span><i aria-hidden="true">✦</i>
+    <span>Butter &amp; oil guides</span><i aria-hidden="true">✦</i>
+    <span>THC &amp; CBD batch math</span><i aria-hidden="true">✦</i>
+    <span>Vegan · gluten-free · keto options</span><i aria-hidden="true">✦</i>
+    <span>Private by design</span>
+  </div>
+</div>
+
+<!-- PROBLEM -> SOLUTION -->
+<section class="section why">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Why InfuseKit</span>
+      <h2 class="h2">The baking is easy.<br/><em>The guesswork isn’t.</em></h2>
+      <p class="lede">Most homemade edibles go wrong before the oven: a fuzzy infusion, a hopeful guess at strength, a recipe scribbled on a napkin. InfuseKit answers the three questions every home cook asks.</p>
+    </div>
+    <div class="qa-grid">
+      <article class="qa">
+        <p class="q">“How strong is this batch?”</p>
+        <p class="a"><b>Know before you bake.</b> Enter what’s on your label and how much you’re using. InfuseKit estimates the THC and CBD in the whole batch and in each equal piece — and shows you exactly what the math is based on.</p>
+      </article>
+      <article class="qa">
+        <p class="q">“How do I make cannabutter?”</p>
+        <p class="a"><b>Follow a guide, not a forum.</b> Clear, step-by-step guides for cannabis butter and oil, written for real home kitchens, then linked straight into your recipe.</p>
+      </article>
+      <article class="qa">
+        <p class="q">“What can I make with what I have?”</p>
+        <p class="a"><b>Start from your pantry.</b> Snap a photo or type your ingredients. Confirm what’s there and get recipe ideas, including anything you might still need.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2 class="h2">From “what’s in the pantry?”<br/>to <em>“these are perfect.”</em></h2>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-num">01</span>
+        <h3>Choose your recipe</h3>
+        <p>Browse brownies, cookies, no-bake bites and savory favorites — or let InfuseKit suggest ideas from a photo of your pantry.</p>
+      </li>
+      <li class="step">
+        <span class="step-num">02</span>
+        <h3>Prepare your infusion</h3>
+        <p>Make cannabis butter or oil with a calm, step-by-step guide and built-in timers, or start with an infused ingredient you already have.</p>
+      </li>
+      <li class="step">
+        <span class="step-num">03</span>
+        <h3>Know your batch</h3>
+        <p>Add your label information and quantities. See the estimated THC &amp; CBD for the batch and per piece, then save it to make again.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- FEATURES BENTO -->
+<section class="section features" id="features">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Everything in one kitchen</span>
+      <h2 class="h2">One calm app for<br/><em>every batch you make.</em></h2>
+    </div>
+    <div class="bento">
+      <article class="tile tile-library">
+        <div class="tile-copy">
+          <span class="tile-kicker">Recipe library</span>
+          <h3>Recipes you’ll actually want to make.</h3>
+          <p>Fudgy brownies, chewy cookies, energy bites, chia pudding and savory bakes — each with clear ingredients and steps.</p>
+        </div>
+        <Image class="tile-img" src={library} alt="A spread of homemade brownies, oat bites, cookies, chia pudding, yogurt bowls and savory egg muffins" widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 760px" loading="lazy" />
+      </article>
+
+      <article class="tile tile-calc">
+        <span class="tile-kicker">Batch calculator</span>
+        <h3>Clear numbers. No mental math.</h3>
+        <div class="calc" aria-hidden="true">
+          <div class="calc-in"><span>Flower or concentrate</span><b>From your label</b></div>
+          <div class="calc-in"><span>Amount used</span><b>Your quantity</b></div>
+          <div class="calc-in"><span>Pieces</span><b>Equal portions</b></div>
+          <div class="calc-out"><span>Whole batch</span><span>Each piece</span></div>
+        </div>
+        <p>Whole-batch and per-piece estimates shown side by side. Flower results separate theoretical content from estimates that include your preparation assumptions.</p>
+      </article>
+
+      <article class="tile tile-pantry">
+        <Image class="tile-bg" src={pantry} alt="" widths={[480, 800]} sizes="(max-width: 900px) 100vw, 400px" loading="lazy" />
+        <div class="tile-overlay">
+          <span class="tile-kicker light">Pantry to recipe</span>
+          <h3>Snap your pantry. Get ideas.</h3>
+          <p>You review and correct the ingredients before any recipe is created.</p>
+        </div>
+      </article>
+
+      <article class="tile tile-diet">
+        <span class="tile-kicker">Your way</span>
+        <h3>Made for how you eat.</h3>
+        <div class="chips">
+          <span>Vegan</span><span>Gluten-free</span><span>Keto</span><span>Lower sugar</span><span>Dairy-free</span><span>High protein</span>
+        </div>
+        <p>Set dietary preferences and ingredients to avoid. Always check labels for allergens.</p>
+      </article>
+
+      <article class="tile tile-kitchen">
+        <span class="tile-kicker">My Kitchen</span>
+        <h3>Keep the good ones.</h3>
+        <ul class="saved" aria-hidden="true">
+          <li><span>Fudgy brownies</span><em>Make again</em></li>
+          <li><span>Garlic-herb oil</span><em>Notes</em></li>
+          <li><span>Oat energy bites</span><em>Make again</em></li>
+        </ul>
+        <p>Save recipes, batch details and notes so your next batch starts where your best one left off.</p>
+      </article>
+
+      <article class="tile tile-private">
+        <span class="tile-kicker light">Private by design</span>
+        <h3>No account. Ever.</h3>
+        <p>Open the app and start cooking. Your saved recipes and batches stay on your device, and photos are only sent for AI ideas when you say so.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY BAND -->
+<section class="gallery">
+  <Image class="gallery-img" src={gallery} alt="Brownies, chocolate chip cookies, crispy rice treats, chocolate bark, garlic bread, cinnamon toast, buttered pasta and chocolate cookies" widths={[640, 1024, 1254]} sizes="100vw" loading="lazy" />
+  <div class="gallery-copy">
+    <span class="eyebrow light">Sweet, savory &amp; everything between</span>
+    <p class="display">From fudgy brownies<br/>to garlic bread. <em>Your next favorite is in here.</em></p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing" id="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Pricing</span>
+      <h2 class="h2">Start free.<br/><em>Go Pro when you’re ready.</em></h2>
+      <p class="lede">The recipe library, infusion guides and batch calculator are free. Pro adds custom AI recipes built from your pantry and room for every batch you love.</p>
+    </div>
+
+    <div class="plans">
+      <article class="plan">
+        <h3>Free</h3>
+        <p class="plan-price"><b>$0</b><span>forever</span></p>
+        <p class="plan-sub">Everything you need for your first great batch.</p>
+        <ul class="plan-list">
+          <li set:html={check + 'Recipe library'} />
+          <li set:html={check + 'Butter &amp; oil preparation guides'} />
+          <li set:html={check + 'THC &amp; CBD batch calculator'} />
+          <li set:html={check + 'A starter set of saved recipes'} />
+          <li set:html={check + 'Your first custom AI recipe'} />
+        </ul>
+        <a class="btn plan-btn" href="#download">Download free</a>
+      </article>
+
+      <article class="plan plan-pro">
+        <span class="plan-badge">Best value · save {savePct}%</span>
+        <h3>Pro Yearly</h3>
+        <p class="plan-price"><b>{PRICE_YEARLY}</b><span>per year</span></p>
+        <p class="plan-sub">That’s about <b>${perWeek} a week</b>. Try it free for {TRIAL_DAYS} days if you’re eligible.</p>
+        <ul class="plan-list">
+          <li set:html={check + 'Everything in Free'} />
+          <li set:html={check + 'More custom AI recipes from your pantry'} />
+          <li set:html={check + 'Ideas tailored to your dietary preferences'} />
+          <li set:html={check + 'Room to save every recipe and batch'} />
+          <li set:html={check + 'Restore purchases with your Apple Account'} />
+        </ul>
+        <a class="btn plan-btn lime" href="#download">Start your free trial</a>
+        <small class="plan-fine">{TRIAL_DAYS}-day free trial for eligible new subscribers, then {PRICE_YEARLY}/year.</small>
+      </article>
+
+      <article class="plan">
+        <h3>Pro Weekly</h3>
+        <p class="plan-price"><b>{PRICE_WEEKLY}</b><span>per week</span></p>
+        <p class="plan-sub">All Pro features, billed weekly. Ideal for a single project.</p>
+        <ul class="plan-list">
+          <li set:html={check + 'Every Pro feature'} />
+          <li set:html={check + 'Cancel anytime in Settings'} />
+          <li set:html={check + 'No free trial on weekly'} />
+        </ul>
+        <a class="btn plan-btn" href="#download">Choose weekly</a>
+      </article>
+    </div>
+    <p class="pricing-legal">U.S. prices shown. Your local price and trial eligibility appear in the app before you buy. Payment is charged to your Apple Account at confirmation of purchase, or when an eligible free trial ends. Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in your App Store account settings. See our <a href="/terms">Terms of Use</a> and <a href="/privacy">Privacy Policy</a>.</p>
+  </div>
+</section>
+
+<!-- RESPONSIBLE / HONEST -->
+<section class="section honest">
+  <div class="wrap honest-grid">
+    <div>
+      <span class="eyebrow light">Honest by design</span>
+      <h2 class="h2 light">Built for grown-up kitchens.</h2>
+      <p class="lede light">We’ll never pretend a phone can do a lab’s job. InfuseKit gives you clear, transparent estimates and good recipes — you stay in charge of your kitchen.</p>
+    </div>
+    <ul class="honest-list">
+      <li><b>Estimates you can trace.</b> Every number comes from the inputs you enter, with assumptions shown. Actual amounts can vary with preparation and mixing.</li>
+      <li><b>No potency from photos.</b> A camera can’t measure THC or CBD, so InfuseKit never claims to.</li>
+      <li><b>Cooking, not medicine.</b> InfuseKit offers recipes and estimates, not medical advice or personal consumption recommendations.</li>
+      <li><b>Adults 21+, where legal.</b> Made for adults who cook where cannabis use and preparation are lawful.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="h2">Good questions,<br/><em>straight answers.</em></h2>
+      <p class="lede">Still curious? <a href="/support">Visit support</a> — a real person reads every message.</p>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>Is InfuseKit free?</summary>
+        <p>Yes. Downloading is free, and the recipe library, butter and oil guides, THC &amp; CBD batch calculator, a starter set of saved recipes and your first custom AI recipe are all included. InfuseKit Pro is an optional subscription for more custom AI recipes and room to save everything.</p>
+      </details>
+      <details>
+        <summary>Do I need to create an account?</summary>
+        <p>No. InfuseKit never asks you to sign up or sign in. Subscribing and restoring purchases only need the Apple Account you already use with the App Store.</p>
+      </details>
+      <details>
+        <summary>How does the THC &amp; CBD calculator work?</summary>
+        <p>You enter the information from your product label and the quantities you use. InfuseKit calculates an estimate for the whole batch and for each equal piece. For flower, it shows theoretical content separately from estimates that include preparation assumptions. These are estimates, not laboratory measurements.</p>
+      </details>
+      <details>
+        <summary>Can the app read potency from a photo?</summary>
+        <p>No — and no app honestly can. Photos are used only to suggest which ingredients are in your pantry, which you confirm before anything is created. Potency estimates always come from the numbers you enter.</p>
+      </details>
+      <details>
+        <summary>What happens to my photos and recipes?</summary>
+        <p>Saved recipes and batches stay on your device. If you choose to use pantry ideas, InfuseKit asks your permission first, removes photo metadata and sends a compressed image or your ingredient list to our AI provider to create suggestions. Original photos aren’t stored in our database. Read the <a href="/privacy">Privacy Policy</a> for details.</p>
+      </details>
+      <details>
+        <summary>Does it work for vegan, gluten-free or keto baking?</summary>
+        <p>Yes. Choose one or more dietary preferences and flag ingredients you avoid. Preferences guide suggestions but can’t guarantee allergen safety, so always check labels.</p>
+      </details>
+      <details>
+        <summary>How do the free trial and cancellation work?</summary>
+        <p>Eligible new subscribers to the yearly plan get a {TRIAL_DAYS}-day free trial, then {PRICE_YEARLY}/year. Cancel at least 24 hours before the trial or period ends in Settings → your name → Subscriptions, and you won’t be charged for the next period.</p>
+      </details>
+      <details>
+        <summary>Does InfuseKit work on iPad?</summary>
+        <p>Yes. InfuseKit runs on iPhone and iPad. If you reinstall the app, tap Restore purchases on the InfuseKit Pro screen to bring back your subscription — no account needed.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="download">
+  <div class="wrap final-inner">
+    <span class="eyebrow light">Your next batch starts here</span>
+    <h2 class="display">Edibles,<br/><em>made easy.</em></h2>
+    <p>Recipes, infusion guides and clear batch estimates — in one calm, private app. Free to download.</p>
+    <AppStoreButton location="final" />
+    <small>For adults 21+ where cannabis is legal. Works on iPhone and iPad.</small>
+  </div>
+</section>
+
 <style>
-.announcement{display:flex;justify-content:space-between;border-block:1px solid #d8dfd2;padding:14px 0;font-size:11px;color:#5f705f}.hero-new{display:grid;grid-template-columns:1.1fr 1fr;gap:65px;align-items:center;padding:70px 0 90px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:#5b735b}.hero-new h1{font-size:clamp(52px,6vw,78px);letter-spacing:-3.8px;font-weight:400;line-height:1.02;margin:25px 0}.hero-new em,.feature em{color:#7b8b58}.hero-new p{font-size:17px;color:#5f6d5d;max-width:370px}.hero-new .button{margin:15px 0;border-radius:12px;padding:16px 24px}.hero-new small{display:block;font-size:10px}.phone{background:#173f35;border-radius:26px;padding:18px;transform:rotate(2deg);box-shadow:0 24px 60px #173f3520}.phone-bar{display:flex;justify-content:space-between;color:#fff;font-weight:700;margin-bottom:14px}.phone-bar span{font-size:8px;border:1px solid #ffffff50;padding:5px 10px;border-radius:30px}.scanner{aspect-ratio:1;position:relative;overflow:hidden;border-radius:15px}.scanner>img{display:block;width:100%;height:100%;object-fit:cover}.sweep{position:absolute;inset:0;background:linear-gradient(transparent 45%,#def9be80 49%,#def9be 50%,transparent 51%);animation:scan 5s ease-in-out infinite}.tags{position:absolute;bottom:20px;left:20px;display:flex;gap:8px}.tags span{font-size:11px;border-radius:25px;background:#ffffffda;padding:5px 10px}.match{display:flex;gap:12px;align-items:center;background:#fffdf7;border-radius:16px;padding:12px;margin:-14px -35px 0 8px;position:relative;transform:rotate(-4deg);box-shadow:0 8px 22px #0002}.match img{width:65px;height:75px;object-fit:cover;border-radius:9px}.match h2{font-size:23px;margin:5px 0;letter-spacing:-.6px}.match p{font-size:10px;margin:0}.match small{font-size:8px;color:#a63f2b}.match b{margin-left:auto;font-size:26px;color:#a63f2b}.phone>small{text-align:center;color:#d7e4ce;font-size:8px;margin-top:20px}.preferences{display:flex;justify-content:space-between;align-items:center;gap:15px;border-block:1px solid #d8dfd2;padding:23px 0}.preferences em{font:italic 18px Georgia}.preferences div{display:flex;flex-wrap:wrap;gap:8px}.preferences span{padding:7px 12px;border-radius:25px;background:#e7ecdc;font-size:11px}.how{padding:85px 0}.how h2,.feature h2,.pricing h2,.questions h2,.closing h2{font-size:clamp(34px,4vw,48px);font-weight:400;letter-spacing:-1.8px;margin:18px 0}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:40px}.three article{border-top:1px solid #cbd5c2;padding-top:20px}.three article>span{font-size:12px;color:#7a8a69}.three h3{font-size:19px}.three p,.feature p{font-size:14px;color:#667360}.feature{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center;padding-bottom:85px}.feature>img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px}.feature h3{font-size:15px;margin:25px 0 5px}.feature p{margin:0}.pricing{display:grid;grid-template-columns:1fr 1fr;gap:55px;background:#e9eddf;border-radius:26px;padding:42px}.pricing p{font-size:14px;color:#5d6c57}.pricing small{font-size:10px}.price-card{padding:28px;background:#fffdf7;border-radius:18px}.price-card .price{font-size:48px;line-height:1;letter-spacing:-2px;color:#173f35;margin:25px 0 10px}.price small{font-size:14px;letter-spacing:0;margin-left:8px}.price-card ul{font-size:12px;border-block:1px solid #dde4d2;padding:18px}.price-card .weekly{font-size:11px}.questions{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;padding:85px 0}.questions details{border-bottom:1px solid #d8dfd2;padding:18px 0}.questions summary{font-size:14px;font-weight:600;cursor:pointer}.questions p{font-size:13px;color:#667360}.closing{text-align:center;background:#173f35;color:#f7f4ee;padding:60px 25px;border-radius:26px;margin-bottom:30px}.closing .eyebrow{color:#bfd1b4}.closing p{margin-inline:auto;color:#d8e4d0;font-size:14px}.closing div{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px 0}.closing div span{border:1px solid #ffffff40;padding:11px 18px;border-radius:10px;font-size:12px}.closing a{color:#d8e4d0;font-size:12px}@keyframes scan{0%,100%{transform:translateY(-40%)}50%{transform:translateY(40%)}}@media(prefers-reduced-motion:reduce){.sweep{animation:none}}@media(max-width:700px){.announcement span{display:none}.hero-new{grid-template-columns:1fr;gap:35px;padding:40px 0 60px}.hero-new h1{font-size:60px}.phone{max-width:420px;margin-right:15px}.match{margin-right:-20px}.preferences{display:block}.preferences div{margin-top:12px}.three,.feature,.pricing,.questions{grid-template-columns:1fr;gap:25px}.how,.questions{padding:55px 0}.feature{padding-bottom:55px}.pricing{padding:25px}.closing{padding:40px 20px}}
+/* ---------- HERO ---------- */
+.hero{position:relative;background:var(--plum);color:#fff;overflow:hidden;padding:84px 0 110px}
+.hero-glow{position:absolute;inset:0;background:
+  radial-gradient(600px 420px at 85% 20%,rgba(200,243,29,.20),transparent 70%),
+  radial-gradient(700px 500px at 10% 110%,rgba(122,52,140,.55),transparent 70%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:center}
+.hero .eyebrow{color:var(--lime)}
+.hero h1{font-size:clamp(52px,7.4vw,98px);margin:22px 0 24px}
+.hero h1 em{color:var(--lime)}
+.hero-lede{font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:rgba(255,255,255,.78);max-width:560px;margin:0 0 34px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero-proof{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:600;color:rgba(255,255,255,.82)}
+.hero-proof li{display:flex;align-items:center;gap:8px}
+.hero-proof :global(svg),.plan-list :global(svg){width:18px;height:18px;flex:none;color:var(--lime);background:rgba(200,243,29,.14);border-radius:50%;padding:2px}
+
+.hero-visual{position:relative;display:flex;flex-direction:column;align-items:center}
+.phone{position:relative;width:min(330px,82vw);aspect-ratio:9/19;background:#0e0310;border-radius:52px;padding:12px;box-shadow:0 60px 120px -40px rgba(0,0,0,.7),0 0 0 1.5px rgba(255,255,255,.12) inset;transform:rotate(-3deg);animation:bob 7s ease-in-out infinite}
+.phone-notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#0e0310;z-index:2}
+.screen{height:100%;border-radius:41px;overflow:hidden;background:var(--cream);color:var(--ink);display:flex;flex-direction:column}
+.screen-photo{position:relative;height:42%}
+.screen-photo :global(img){width:100%;height:100%;object-fit:cover}
+.screen-pill{position:absolute;left:14px;bottom:12px;background:rgba(255,253,248,.92);font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px}
+.screen-body{padding:16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.screen-kicker{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--plum-3)}
+.screen-title{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1;letter-spacing:-.02em;margin-top:-4px}
+.screen-meta{display:flex;gap:6px;flex-wrap:wrap}
+.screen-meta span{font-size:10.5px;font-weight:700;background:var(--sand);padding:4px 9px;border-radius:999px}
+.estimate{background:var(--plum);color:#fff;border-radius:18px;padding:13px 14px;display:grid;gap:7px}
+.estimate-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:rgba(255,255,255,.7)}
+.estimate .tag{font-size:9px;background:rgba(200,243,29,.16);color:var(--lime);padding:3px 7px;border-radius:999px}
+.estimate-row{display:flex;justify-content:space-between;font-size:12.5px;color:rgba(255,255,255,.8)}
+.estimate-row b{color:#fff}
+.estimate-row.strong b{color:var(--lime);font-size:15px}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--lime),var(--lime-2));border-radius:6px}
+.screen-steps{display:flex;gap:6px;margin-top:auto}
+.screen-steps span{flex:1;text-align:center;font-size:10px;font-weight:700;padding:7px 0;border-radius:10px;background:var(--sand);color:var(--muted)}
+.screen-steps .done{background:var(--lime-soft);color:var(--plum)}
+.screen-steps .now{background:var(--plum);color:#fff}
+.float{position:absolute;display:flex;align-items:center;gap:11px;background:rgba(255,253,248,.97);color:var(--ink);border-radius:18px;padding:11px 16px 11px 11px;box-shadow:var(--shadow)}
+.float small{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.float b{font-size:13.5px}
+.float-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--plum);color:var(--lime);font-size:17px}
+.float-icon.lime{background:var(--lime);color:var(--plum)}
+.float-a{top:16%;left:-4%;animation:bob 6s ease-in-out infinite .6s}
+.float-b{bottom:20%;right:-6%;animation:bob 6.5s ease-in-out infinite 1.2s}
+.visual-note{font-size:11.5px;color:rgba(255,255,255,.5);margin:30px 0 0;text-align:center;max-width:320px}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+
+/* ---------- STRIP ---------- */
+.strip{background:var(--lime);color:var(--plum);font-weight:800;font-size:14px;letter-spacing:.01em}
+.strip-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 22px;padding:18px 28px}
+.strip i{font-style:normal;opacity:.5;font-size:11px}
+
+/* ---------- SECTIONS ---------- */
+.section{padding:120px 0}
+.section-head{max-width:720px;margin-bottom:56px}
+.section-head.center{margin-inline:auto;text-align:center}
+.section-head.center .lede{margin-inline:auto}
+.section-head.center .eyebrow::before{display:none}
+
+.qa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.qa{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px;transition:transform .25s,box-shadow .25s}
+.qa:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.q{font-family:var(--serif);font-style:italic;font-size:25px;line-height:1.2;letter-spacing:-.01em;margin:0 0 18px;color:var(--plum-3)}
+.a{margin:0;color:var(--muted);font-size:16px}
+.a b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+
+.how{background:var(--sand)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{position:relative;background:var(--paper);border-radius:var(--radius);padding:38px 32px 36px;border:1px solid var(--line)}
+.step-num{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--plum);color:var(--lime);font-weight:800;font-size:16px;margin-bottom:24px}
+.step h3{font-family:var(--serif);font-weight:500;font-size:28px;letter-spacing:-.015em;margin:0 0 10px}
+.step p{margin:0;color:var(--muted)}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-19px;top:50px;width:36px;height:36px;display:grid;place-items:center;background:var(--lime);color:var(--plum);border-radius:50%;font-weight:800;z-index:1}
+
+/* ---------- BENTO ---------- */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(0,auto);gap:20px}
+.tile{position:relative;border-radius:var(--radius);padding:32px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.tile h3{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.1;letter-spacing:-.015em;margin:10px 0 10px}
+.tile p{margin:0;color:var(--muted);font-size:15.5px}
+.tile-kicker{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--plum-3)}
+.tile-kicker.light{color:var(--lime)}
+.tile-library{grid-column:span 4;display:grid;grid-template-columns:1fr 1.25fr;gap:28px;align-items:center;padding-right:0;padding-block:0}
+.tile-library .tile-copy{padding:32px 0}
+.tile-library :global(.tile-img){width:100%;height:100%;object-fit:cover;min-height:320px}
+.tile-calc{grid-column:span 2;background:var(--plum);color:#fff;border:0}
+.tile-calc .tile-kicker{color:var(--lime)}
+.tile-calc p{color:rgba(255,255,255,.7);font-size:14.5px}
+.calc{display:grid;gap:8px;margin:18px 0 18px}
+.calc-in{display:flex;justify-content:space-between;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 13px;font-size:13px}
+.calc-in span{color:rgba(255,255,255,.7)}
+.calc-out{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.calc-out span{background:var(--lime);color:var(--plum);font-weight:800;text-align:center;padding:12px 6px;border-radius:12px;font-size:13px}
+.tile-pantry{grid-column:span 2;min-height:400px;padding:0;border:0;color:#fff}
+.tile-pantry :global(.tile-bg){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile-overlay{position:absolute;inset:auto 0 0 0;padding:30px;background:linear-gradient(transparent,rgba(20,4,24,.92) 45%)}
+.tile-overlay h3{color:#fff}
+.tile-overlay p{color:rgba(255,255,255,.8)}
+.tile-diet{grid-column:span 2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px}
+.chips span{font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px;background:var(--lime-soft);color:var(--plum)}
+.chips span:nth-child(even){background:var(--sand)}
+.tile-kitchen{grid-column:span 2}
+.saved{list-style:none;margin:16px 0 18px;padding:0;display:grid;gap:8px}
+.saved li{display:flex;justify-content:space-between;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:14px;font-weight:700}
+.saved em{font-style:normal;font-size:11.5px;color:var(--plum);background:var(--lime-soft);padding:3px 9px;border-radius:999px}
+.tile-private{grid-column:span 6;background:linear-gradient(120deg,var(--plum) 0%,var(--plum-3) 100%);color:#fff;border:0;display:grid;grid-template-columns:auto 1fr 1.3fr;gap:10px 40px;align-items:center;padding:40px 44px}
+.tile-private h3{color:#fff;font-size:34px;margin:0}
+.tile-private p{color:rgba(255,255,255,.78);font-size:16.5px}
+
+/* ---------- GALLERY ---------- */
+.gallery{position:relative;height:clamp(420px,62vw,640px);overflow:hidden}
+.gallery :global(.gallery-img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gallery-copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(28px,calc((100vw - var(--wrap))/2 + 28px)) 70px;background:linear-gradient(180deg,rgba(20,4,24,0) 30%,rgba(20,4,24,.85) 100%);color:#fff}
+.gallery-copy .display{font-size:clamp(34px,5vw,64px);margin:16px 0 0;max-width:900px}
+.gallery-copy em{color:var(--lime)}
+.eyebrow.light{color:var(--lime)}
+
+/* ---------- PRICING ---------- */
+.plans{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:22px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:38px 32px 32px}
+.plan h3{font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:0;color:var(--plum-3)}
+.plan-price{display:flex;align-items:baseline;gap:8px;margin:18px 0 6px}
+.plan-price b{font-family:var(--serif);font-weight:500;font-size:56px;letter-spacing:-.03em;line-height:1}
+.plan-price span{color:var(--muted);font-weight:600}
+.plan-sub{color:var(--muted);margin:0 0 22px;font-size:15px}
+.plan-list{list-style:none;margin:0 0 30px;padding:22px 0 0;border-top:1px solid var(--line);display:grid;gap:12px;font-size:15px;font-weight:600}
+.plan-list li{display:flex;gap:10px;align-items:flex-start}
+.plan-list :global(svg){color:var(--plum);background:var(--lime-soft);margin-top:2px}
+.plan-btn{margin-top:auto;padding:16px;border:1.5px solid var(--plum);color:var(--plum)}
+.plan-btn:hover{background:var(--plum);color:#fff}
+.plan-pro{background:var(--plum);color:#fff;border:0;box-shadow:var(--shadow);transform:translateY(-14px)}
+.plan-pro h3{color:var(--lime)}
+.plan-pro .plan-price span,.plan-pro .plan-sub{color:rgba(255,255,255,.72)}
+.plan-pro .plan-sub b{color:#fff}
+.plan-pro .plan-list{border-color:rgba(255,255,255,.14)}
+.plan-pro .plan-list :global(svg){color:var(--lime);background:rgba(200,243,29,.16)}
+.plan-btn.lime{background:var(--lime);border-color:var(--lime);color:var(--plum)}
+.plan-btn.lime:hover{background:var(--lime-2);color:var(--plum)}
+.plan-badge{position:absolute;top:-15px;left:32px;background:var(--lime);color:var(--plum);font-size:12px;font-weight:800;letter-spacing:.04em;padding:7px 14px;border-radius:999px}
+.plan-fine{display:block;margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.6);text-align:center}
+.pricing-legal{max-width:820px;margin:44px auto 0;text-align:center;font-size:13px;color:var(--muted)}
+
+/* ---------- HONEST ---------- */
+.honest{background:var(--plum);color:#fff}
+.honest-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+.h2.light{color:#fff}
+.lede.light{color:rgba(255,255,255,.72)}
+.honest-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.honest-list li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:20px 24px;color:rgba(255,255,255,.72);font-size:15.5px}
+.honest-list b{display:block;color:var(--lime);font-size:16.5px;margin-bottom:4px}
+
+/* ---------- FAQ ---------- */
+.faq-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+.faq .section-head{position:sticky;top:110px}
+.faq .lede a{color:var(--plum-3);font-weight:700}
+.faq-list{display:grid;gap:12px}
+.faq-list details{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:0 26px;transition:box-shadow .2s}
+.faq-list details[open]{box-shadow:0 16px 40px -24px rgba(34,8,42,.35)}
+.faq-list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:700;font-size:17px}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sand);font-size:20px;font-weight:600;transition:transform .2s,background .2s}
+.faq-list details[open] summary::after{transform:rotate(45deg);background:var(--lime)}
+.faq-list details p{margin:0 0 24px;color:var(--muted)}
+.faq-list a{color:var(--plum-3)}
+
+/* ---------- FINAL ---------- */
+.final{position:relative;background:var(--plum);color:#fff;text-align:center;overflow:hidden;padding:130px 0}
+.final::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(200,243,29,.18),transparent 60%)}
+.final-inner{position:relative;display:flex;flex-direction:column;align-items:center}
+.final .eyebrow::before{display:none}
+.final h2{font-size:clamp(56px,9vw,120px);margin:20px 0 22px}
+.final h2 em{color:var(--lime)}
+.final p{font-size:19px;color:rgba(255,255,255,.75);max-width:520px;margin:0 0 36px}
+.final small{display:block;margin-top:26px;color:rgba(255,255,255,.5);font-size:13px}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:70px}
+  .hero{padding:64px 0 90px}
+  .float-a{left:2%}.float-b{right:2%}
+  .qa-grid,.steps{grid-template-columns:1fr}
+  .step:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-19px;transform:translateX(-50%)}
+  .bento{grid-template-columns:1fr 1fr}
+  .tile-library,.tile-private{grid-column:1/-1}
+  .tile-calc,.tile-pantry,.tile-diet,.tile-kitchen{grid-column:span 1}
+  .tile-private{grid-template-columns:1fr;gap:10px}
+  .plans{grid-template-columns:1fr;max-width:520px;margin-inline:auto}
+  .plan-pro{transform:none;order:-1}
+  .honest-grid,.faq-grid{grid-template-columns:1fr;gap:40px}
+  .faq .section-head{position:static}
+}
+@media(max-width:680px){
+  .section{padding:84px 0}
+  .wrap{padding:0 20px}
+  .hero-ctas .btn{width:100%}
+  .float{transform:scale(.88)}
+  .float-a{left:-2%;top:10%}.float-b{right:-2%;bottom:22%}
+  .bento{grid-template-columns:1fr}
+  .tile-library{grid-template-columns:1fr;padding:0}
+  .tile-library .tile-copy{padding:28px 28px 0}
+  .tile-library :global(.tile-img){min-height:240px}
+  .tile-calc,.tile-pantry,.tile-diet,.tile-kitchen{grid-column:1/-1}
+  .tile-private{padding:32px 28px}
+  .strip-row{gap:8px 14px;font-size:13px}
+  .gallery-copy{padding-bottom:44px}
+}
 </style>

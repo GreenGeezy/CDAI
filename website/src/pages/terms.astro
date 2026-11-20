@@ -1,4 +1,76 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import DocPage from '../components/DocPage.astro';
+import {COMPANY, LEGAL_UPDATED, PRICE_WEEKLY, PRICE_YEARLY, SUPPORT_EMAIL, TRIAL_DAYS} from '../site';
+const toc: [string, string][] = [
+  ['agreement', 'Agreement'],
+  ['eligibility', 'Eligibility'],
+  ['service', 'What InfuseKit is'],
+  ['estimates', 'Recipes and estimates'],
+  ['subscriptions', 'Subscriptions and trials'],
+  ['fair-use', 'Fair use of AI features'],
+  ['conduct', 'Acceptable use'],
+  ['content', 'Your content'],
+  ['ip', 'Our content'],
+  ['disclaimers', 'Disclaimers and liability'],
+  ['apple', 'Apple'],
+  ['general', 'General'],
+];
 ---
-<Layout title="Terms of service"><article><h1>Terms of service</h1><p>Effective October 24, 2026. InfuseKit is provided by Agcom Solutions LLC. Contact infusekitapp@gmail.com.</p><h2>Use of the service</h2><p>You must be at least 21 and use InfuseKit only as permitted by applicable law. This prelaunch website provides product information; it does not sell cannabis or subscriptions.</p><h2>Recipes and AI</h2><p>Recipes and AI suggestions require your judgment. Check ingredient labels, allergens, quantities, food handling and equipment instructions. Images cannot establish allergen absence or potency. InfuseKit provides no medical advice, personal-dose recommendation or laboratory cannabinoid measurement. Batch estimates depend on your inputs and assumptions; preparation losses and uneven mixing change actual amounts. Calorie values are estimates.</p><h2>Subscriptions</h2><p>Purchases are handled by the App Store and, when available, Google Play. The app shows the actual price, period, trial eligibility and renewal terms before purchase. Subscriptions renew automatically unless canceled through the store. Deleting the app or account does not cancel a subscription. Refund requests are subject to store procedures and applicable rights.</p><h2>AI recipe allowance</h2><p>Free accounts include one successful AI recipe session. The introductory trial includes three successful sessions. Pro includes 20 successful AI recipe sessions per rolling 30 days while subscribed. Recognition and its resulting recipe count as one session. Failed generation does not consume your allowance. Saved recipes and basic calculations remain available when cloud generation is unavailable.</p><h2>Acceptable use</h2><p>Do not bypass usage limits, submit unlawful content or attempt unauthorized access. Upload only material you have permission to share.</p><h2>Consumer rights</h2><p>Nothing in these terms excludes rights or remedies that cannot lawfully be excluded. We do not guarantee uninterrupted operation or a particular result.</p><h2>Apple license</h2><p>The <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple standard end-user license agreement</a> applies to the iOS app unless a different valid license is supplied.</p></article></Layout>
+<DocPage
+  title="Terms of Use"
+  eyebrow="Terms of Use"
+  heading="The ground rules."
+  intro={`The terms for using the InfuseKit app for iPhone and iPad and this website. Last updated ${LEGAL_UPDATED}.`}
+  description="InfuseKit terms of use: eligibility, recipes and estimates, subscriptions and free trials, and the Apple standard license."
+  toc={toc}
+>
+  <h2 id="agreement">Agreement</h2>
+  <p>These Terms of Use (“Terms”) are between you and {COMPANY} (“we”, “us”), the provider of InfuseKit. The App is licensed to you under Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Licensed Application End User License Agreement</a> (the “Standard EULA”). These Terms add to the Standard EULA; if they conflict, the Standard EULA controls to the extent required by Apple. By downloading or using InfuseKit, you agree to these Terms and our <a href="/privacy">Privacy Policy</a>.</p>
+
+  <h2 id="eligibility">Eligibility</h2>
+  <p>You must be at least 21 years old and use InfuseKit only where cannabis possession, use and preparation are lawful for you. You are responsible for knowing and following the laws that apply where you live. Don’t share edibles with anyone under the legal age, and store them safely away from children and pets.</p>
+
+  <h2 id="service">What InfuseKit is</h2>
+  <p>InfuseKit is a cooking companion: a recipe library, butter and oil preparation guides, AI-assisted pantry and recipe suggestions, and a calculator that estimates THC and CBD from information you enter. InfuseKit does not sell, deliver or advertise cannabis or cannabis products, and this website does not sell subscriptions.</p>
+
+  <h2 id="estimates">Recipes and estimates</h2>
+  <div class="callout"><p><b>Estimates are not lab results, and InfuseKit is not medical advice.</b> InfuseKit does not recommend how much cannabis anyone should consume.</p></div>
+  <ul>
+    <li>THC and CBD figures are estimates calculated from the label information, quantities and preparation assumptions you enter. Actual amounts vary with product accuracy, preparation losses, heating and uneven mixing.</li>
+    <li>Photos cannot measure potency, and image recognition cannot confirm that an ingredient is free from allergens.</li>
+    <li>AI-generated suggestions may be incomplete or inaccurate. Use your judgment, check ingredient labels and allergens, follow safe food handling, and use equipment as its manufacturer instructs.</li>
+    <li>Dietary preferences guide suggestions but do not guarantee that a recipe meets a diet, allergy or certification standard. Calorie values, where shown, are estimates.</li>
+  </ul>
+
+  <h2 id="subscriptions">Subscriptions and trials</h2>
+  <p>InfuseKit is free to download. InfuseKit Pro is an optional auto-renewing subscription sold through the App Store, offered yearly and weekly. In the United States, Pro costs {PRICE_YEARLY} per year or {PRICE_WEEKLY} per week; prices in other countries may differ, and the App shows your price before purchase.</p>
+  <ul>
+    <li>Payment is charged to your Apple Account at confirmation of purchase or, for an eligible free trial, when the trial ends.</li>
+    <li>The yearly plan may include a {TRIAL_DAYS}-day free trial for eligible new subscribers. The weekly plan has no free trial. If you cancel during a trial, you won’t be charged.</li>
+    <li>Your subscription renews automatically at the same price and period unless you cancel at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the period ends.</li>
+    <li>Manage or cancel your subscription in your <a href="https://apps.apple.com/account/subscriptions">App Store account settings</a>. Deleting the App or erasing your data does not cancel a subscription.</li>
+    <li>Refunds are handled by Apple under its policies; you can request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+    <li>Use “Restore purchases” in the App to restore an active subscription; no InfuseKit account is needed.</li>
+  </ul>
+
+  <h2 id="fair-use">Fair use of AI features</h2>
+  <p>Custom AI recipes rely on paid third-party services. To keep them fast and available for everyone, AI features are subject to reasonable usage limits that may vary by plan and over time. If you reach a limit, the App will tell you, and recipes, guides, saved batches and the calculator continue to work. Requests that fail to produce a recipe don’t count toward your usage.</p>
+
+  <h2 id="conduct">Acceptable use</h2>
+  <p>Don’t use InfuseKit to break the law; to submit unlawful, harmful or infringing content; to photograph people or private documents; to bypass usage limits or security; to scrape, reverse engineer or overload the service; or to resell or redistribute it. We may limit or suspend access for misuse.</p>
+
+  <h2 id="content">Your content</h2>
+  <p>You keep ownership of the photos, ingredients, notes and reports you submit. You give us permission to process them only as needed to provide and protect the service, as described in our <a href="/privacy">Privacy Policy</a>. Only submit content you have the right to share.</p>
+
+  <h2 id="ip">Our content</h2>
+  <p>The App, recipes, guides, design, text and graphics are owned by {COMPANY} or its licensors and are protected by intellectual property laws. You may use them for your personal, non-commercial cooking. Recipes generated for you may be used for your own personal purposes.</p>
+
+  <h2 id="disclaimers">Disclaimers and limitation of liability</h2>
+  <p>InfuseKit is provided “as is” and “as available”. To the fullest extent permitted by law, we disclaim warranties of any kind, and we don’t guarantee that the service will be uninterrupted, error-free, or that any recipe or estimate will produce a particular result. To the fullest extent permitted by law, {COMPANY} is not liable for indirect, incidental, special or consequential damages, or for harm resulting from how you prepare, store, share or consume food, and our total liability is limited to the amount you paid for InfuseKit Pro in the twelve months before the claim. Nothing in these Terms excludes rights or remedies that cannot lawfully be excluded, including your consumer rights.</p>
+
+  <h2 id="apple">Apple</h2>
+  <p>These Terms are between you and {COMPANY}, not Apple. Apple is not responsible for the App or its content, has no obligation to provide maintenance or support, and is not responsible for addressing any claims relating to the App, including product liability, legal or regulatory compliance, consumer protection or intellectual property claims. If the App fails to conform to an applicable warranty, you may notify Apple for a refund of the purchase price, if any; to the maximum extent permitted by law, Apple has no other warranty obligation. Apple and its subsidiaries are third-party beneficiaries of these Terms and may enforce them against you. You confirm that you are not located in a country subject to a U.S. government embargo and are not on any U.S. government list of prohibited or restricted parties.</p>
+
+  <h2 id="general">General</h2>
+  <p>We may update these Terms as InfuseKit changes. We will post the new version here and update the date above; material changes will be highlighted in the App. If you keep using InfuseKit after changes take effect, the updated Terms apply. If any part of these Terms is unenforceable, the rest remains in effect. Questions: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p>
+</DocPage>

@@ -1,1 +1,1 @@
-{"version":"0.0.1","configurations":[{"name":"infusekit-web","runtimeExecutable":"npm","runtimeArgs":["run","dev","--","--port","5173","--strictPort"],"port":5173}]}
+{"version":"0.0.1","configurations":[{"name":"infusekit-web","runtimeExecutable":"npm","runtimeArgs":["run","dev","--","--port","5173","--strictPort"],"port":5173},{"name":"infusekit-site","runtimeExecutable":"npx","runtimeArgs":["-y","node@24","website/node_modules/astro/bin/astro.mjs","preview","--root","website","--port","4321","--host","127.0.0.1"],"port":4321}]}

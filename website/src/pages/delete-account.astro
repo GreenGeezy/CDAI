@@ -1,4 +1,26 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import DocPage from '../components/DocPage.astro';
+import {SUPPORT_EMAIL, mailto} from '../site';
 ---
-<Layout title="Delete account"><article><h1>Delete your account</h1><p>In InfuseKit, open My Kitchen → Account &amp; support → Delete account. Confirm to remove account-linked recipes, batch notes, reports, usage records and application sign-in records. For Apple-linked accounts, confirm your Apple identity so we can revoke access. Deletion may take additional time if Apple is temporarily unavailable.</p><p>If you cannot access the app, use the email request below. Send from your account email when possible. We may verify ownership; never send passwords or authentication tokens.</p><a class="button" href="mailto:infusekitapp@gmail.com?subject=InfuseKit%20account%20deletion">Request deletion</a><p>Deleting an account does not cancel an App Store or Google Play subscription. Manage subscriptions in your store settings. Providers may retain transaction records required for billing or legal obligations. Clear remaining device-only copies through app or browser storage settings.</p></article></Layout>
+<DocPage
+  title="Erase your data"
+  eyebrow="Data deletion"
+  heading="Erase your data."
+  intro="InfuseKit doesn’t use accounts, so there’s nothing to sign out of. Here’s how to remove everything the App has stored."
+  description="How to erase your InfuseKit data from your device and our servers."
+>
+  <h2>In the App</h2>
+  <ol>
+    <li>Open InfuseKit and go to <b>My Kitchen</b>.</li>
+    <li>Tap <b>Support, purchases &amp; data</b>.</li>
+    <li>Tap <b>Erase my InfuseKit data</b> and confirm.</li>
+  </ol>
+  <p>This clears your saved recipes, batches, notes and preferences from the device and deletes the server records linked to your installation, such as usage records and reports. The App then returns to its welcome screen. Anonymized subscription usage that is no longer linked to you may be kept so limits can’t be reset, and Apple keeps its own purchase records.</p>
+
+  <div class="callout"><p><b>Erasing data does not cancel a subscription.</b> Cancel in Settings → your name → Subscriptions, or in your <a href="https://apps.apple.com/account/subscriptions">App Store subscriptions</a>. If you resubscribe or tap Restore purchases later, Pro comes back.</p></div>
+
+  <h2>Can’t open the App?</h2>
+  <p>Email us and we’ll help. We may ask a few questions to find the right records; never send passwords or payment details.</p>
+  <p><a class="btn btn-dark" href={mailto('InfuseKit data deletion request')}>Request deletion by email</a></p>
+  <p>Or write to <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. Deleting the App from your device also removes its on-device data.</p>
+</DocPage>

@@ -1,4 +1,52 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import DocPage from '../components/DocPage.astro';
+import {SUPPORT_EMAIL, mailto} from '../site';
+const toc: [string, string][] = [
+  ['contact', 'Contact us'],
+  ['subscriptions', 'Subscriptions & billing'],
+  ['restore', 'Restore purchases'],
+  ['ai', 'Pantry photos & AI'],
+  ['calculator', 'Batch estimates'],
+  ['data', 'Your data'],
+  ['report', 'Report a recipe'],
+];
 ---
-<Layout title="Support"><article><h1>How can we help?</h1><p>Email <a href="mailto:infusekitapp@gmail.com?subject=InfuseKit%20support">infusekitapp@gmail.com</a> with your device, app version and a description of the issue. Avoid sending private photos or payment details.</p><h2>Subscriptions</h2><p>Manage or cancel through <a href="https://apps.apple.com/account/subscriptions">Apple subscriptions</a> or <a href="https://play.google.com/store/account/subscriptions">Google Play subscriptions</a>. Account deletion does not cancel billing.</p><h2>Recipe concerns</h2><p>Tell us the recipe name and what needs correction. Do not rely on image recognition to identify allergens or potency.</p></article></Layout>
+<DocPage
+  title="Support"
+  eyebrow="Support"
+  heading="How can we help?"
+  intro="Quick answers about subscriptions, restoring purchases, AI recipe ideas and your data — and a real person if you need one."
+  description="InfuseKit support: contact us, manage or cancel your subscription, restore purchases, and erase your data."
+  toc={toc}
+>
+  <h2 id="contact">Contact us</h2>
+  <div class="callout">
+    <p>Email <a href={mailto('InfuseKit support')}><b>{SUPPORT_EMAIL}</b></a>. Include your device model, iOS version, the InfuseKit version and what happened. We read every message and reply as soon as we can. Please don’t send passwords, payment details or private photos.</p>
+  </div>
+  <p><a class="btn btn-dark" href={mailto('InfuseKit support')}>Email support</a></p>
+
+  <h2 id="subscriptions">Subscriptions &amp; billing</h2>
+  <h3>How do I cancel or change my plan?</h3>
+  <p>Subscriptions are managed by Apple. On your iPhone or iPad, open <b>Settings → your name → Subscriptions → InfuseKit</b>, or go to your <a href="https://apps.apple.com/account/subscriptions">App Store subscriptions</a>. Cancel at least 24 hours before the current period ends to avoid the next charge. Deleting the App does not cancel a subscription.</p>
+  <h3>How does the free trial work?</h3>
+  <p>Eligible new subscribers to the yearly plan get a free trial before the first payment. The App shows whether you’re eligible and the exact trial length and price before you confirm. Cancel during the trial and you won’t be charged.</p>
+  <h3>Can I get a refund?</h3>
+  <p>Apple handles all payments and refunds. Request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+
+  <h2 id="restore">Restore purchases</h2>
+  <p>InfuseKit has no accounts, so your subscription is tied to your Apple Account. After reinstalling, open the InfuseKit Pro screen or <b>My Kitchen → Support, purchases &amp; data</b> and tap <b>Restore purchases</b>. Make sure you’re signed in to the App Store with the Apple Account you used to subscribe.</p>
+  <p>If Pro shows as active but an AI feature says your subscription is still being confirmed, keep the App open for a moment or tap Retry — you never need to buy again.</p>
+
+  <h2 id="ai">Pantry photos &amp; AI</h2>
+  <p>Pantry ideas and custom AI recipes ask for your permission before a photo or ingredient list is sent to our AI provider. You can decline and still type ingredients, browse recipes and use the calculator. To change your choice, open <b>My Kitchen → Support, purchases &amp; data</b>. Camera and photo access can be changed in iOS Settings → InfuseKit.</p>
+  <p>Always review the detected ingredients before creating a recipe; recognition can miss or misread items and can’t identify allergens.</p>
+
+  <h2 id="calculator">Batch estimates</h2>
+  <p>The calculator uses the label information, quantities and preparation assumptions you enter to estimate THC and CBD for the whole batch and each equal piece. If a number looks off, check the units on your label and the amount of infused butter or oil the recipe uses. Estimates are not laboratory measurements, and InfuseKit does not give personal consumption advice.</p>
+
+  <h2 id="data">Your data</h2>
+  <p>Saved recipes and batches live on your device. To remove everything, open <b>My Kitchen → Support, purchases &amp; data → Erase my InfuseKit data</b>. See <a href="/delete-account">Erase your data</a> and our <a href="/privacy">Privacy Policy</a> for details.</p>
+
+  <h2 id="report">Report a recipe or issue</h2>
+  <p>Spotted a mistake in a recipe or something that doesn’t look right? Use <b>My Kitchen → Support, purchases &amp; data → Report a recipe or issue</b>, or email us with the recipe name and what needs fixing.</p>
+</DocPage>

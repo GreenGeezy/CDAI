@@ -1,4 +1,115 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import DocPage from '../components/DocPage.astro';
+import {COMPANY, LEGAL_UPDATED, SUPPORT_EMAIL, mailto} from '../site';
+const toc: [string, string][] = [
+  ['summary', 'At a glance'],
+  ['collect', 'Information we process'],
+  ['ai', 'Photos and AI features'],
+  ['use', 'How we use information'],
+  ['share', 'Who we share it with'],
+  ['retention', 'How long we keep it'],
+  ['choices', 'Your choices and rights'],
+  ['security', 'Security'],
+  ['children', 'Adults only'],
+  ['website', 'This website'],
+  ['changes', 'Changes and contact'],
+];
 ---
-<Layout title="Privacy policy"><article><h1>Privacy policy</h1><p>Effective October 24, 2026. InfuseKit is operated by Agcom Solutions LLC. Contact <a href="mailto:infusekitapp@gmail.com">infusekitapp@gmail.com</a>.</p><h2>Information we process</h2><p>Apple sign-in provides an account identifier and, if you choose to share it, an email address. Convex stores account records, saved recipes, batch inputs, notes, content reports and usage records. Recipes and progress may also be stored on your device. We do not request precise location.</p><h2>Photos and AI</h2><p>When you allow photo analysis, a compressed image with source metadata removed is sent through Convex to OpenRouter and Google’s AI services. Recipe generation sends the ingredients and preferences you confirm, including dietary exclusions you choose to enter. Avoid personal documents, people or private medical information. Original pantry photos are not saved in our application database. During account deletion, a temporary server-side Apple refresh token may be retained only until revocation succeeds. Providers process requests under their applicable policies; we do not promise zero provider retention.</p><h2>Subscriptions</h2><p>Apple and, when available, Google process store purchases. RevenueCat processes an opaque app account identifier, purchase receipts and subscription status so we can verify access. We do not receive your full payment-card information. Store and billing providers may retain transaction records under their own policies and legal obligations.</p><h2>Website and support</h2><p>Cloudflare processes connection information such as IP addresses to deliver and protect this website. The website does not accept pantry uploads. Email support receives your email address and the information you send. No advertising tracker is installed in the current app or website.</p><h2>Purposes and retention</h2><p>We use this information to provide recipes, synchronize saved records, verify subscriptions, prevent abuse and respond to reports. Account-linked application data is retained while your account exists, unless removed sooner. Usage records contain identifiers, request status and costs, rather than original images. Operational logs, support correspondence and legally required transaction records may have separate retention periods. Providers may process information outside your country.</p><h2>Your choices</h2><p>You can explore local recipes without an account, decline photo processing and edit saved records. Use Account &amp; support → Delete account to request removal of account-linked application and authentication records and revoke linked Apple authorization, or contact us to request access, correction or deletion. We may verify ownership. Device copies can be cleared through app or browser storage settings. Deleting an account does not cancel a store subscription. Applicable privacy rights depend on your location and are not limited by this policy.</p><h2>Providers</h2><p>Our providers include <a href="https://www.convex.dev/legal/privacy">Convex</a>, <a href="https://www.revenuecat.com/privacy/">RevenueCat</a>, <a href="https://openrouter.ai/privacy">OpenRouter</a>, Google’s AI services, Apple, and Cloudflare. Their policies govern their independent handling of information.</p><h2>Adults only</h2><p>InfuseKit is intended for adults 21 and older where lawful. We do not knowingly collect information from children. Contact us about a suspected child account. We will update this page when our practices change.</p></article></Layout>
+<DocPage
+  title="Privacy Policy"
+  eyebrow="Privacy Policy"
+  heading="Your kitchen. Your data."
+  intro={`How InfuseKit handles information in the iPhone and iPad app and on this website. Last updated ${LEGAL_UPDATED}.`}
+  description="InfuseKit privacy policy: no account, recipes stored on your device, AI features only with your permission, no ads or tracking."
+  toc={toc}
+>
+  <p>InfuseKit (“InfuseKit”, “we”, “us”) is operated by {COMPANY}. This policy explains what information the InfuseKit app for iPhone and iPad (the “App”) and this website process, why, who we share it with, and the choices you have. Questions: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p>
+
+  <h2 id="summary">At a glance</h2>
+  <div class="summary-grid">
+    <div><b>No account, ever.</b>The App never asks you to register or sign in, and we don’t ask for your name or email in the App.</div>
+    <div><b>Recipes stay on your device.</b>Saved recipes, batches, notes and preferences are stored locally on your iPhone or iPad.</div>
+    <div><b>AI only with your permission.</b>Photos or ingredient lists are sent for AI recipe ideas only after you agree, and you can withdraw that permission.</div>
+    <div><b>No ads, no tracking, no selling.</b>We don’t show ads, track you across other companies’ apps or websites, or sell your information.</div>
+  </div>
+
+  <h2 id="collect">Information we process</h2>
+  <h3>A random installation identifier</h3>
+  <p>After you confirm the adult acknowledgment, the App creates a random, anonymous identifier for your installation. It contains no name, email address, phone number or Apple Account information. We use it so that server requests, usage limits, subscription checks and any reports you send have an owner.</p>
+  <h3>Purchase and subscription information</h3>
+  <p>Purchases are processed by Apple through the App Store. Our subscription provider, RevenueCat, receives the anonymous identifier together with your subscription status, product, purchase and expiry dates, transaction identifiers and store environment, so we can confirm that InfuseKit Pro is active. We never receive your payment card details or your Apple Account credentials.</p>
+  <h3>Photos and ingredients you choose to submit</h3>
+  <p>If you use pantry ideas or custom AI recipes, the App sends the photo or ingredients you choose, plus the dietary preferences and ingredients to avoid that you select. See <a href="#ai">Photos and AI features</a>.</p>
+  <h3>Usage and service records</h3>
+  <p>Linked to the anonymous identifier, our backend records AI request status, timing and processing cost so we can apply usage limits, keep the service reliable and prevent abuse. These records do not contain your photos.</p>
+  <h3>Aggregate feature counts</h3>
+  <p>The App increments daily totals for a small set of events, such as completing onboarding, saving a recipe, viewing the Pro screen, or starting a purchase or restore. These totals are stored only as a count per day and platform, without your identifier, photos, ingredients or preferences.</p>
+  <h3>Reports and support messages</h3>
+  <p>If you report a recipe or issue in the App, we receive the text you write and the anonymous identifier. If you email us, we receive your email address and whatever you include in your message.</p>
+  <h3>Information stored only on your device</h3>
+  <p>Saved recipes, batch inputs and estimates, notes, dietary preferences and app settings are kept in the App’s storage on your device. We don’t receive them unless you include them in an AI request or a report.</p>
+  <h3>What we don’t collect</h3>
+  <p>The App does not collect your name, email address, contacts, precise or approximate location, health or fitness data, browsing history or advertising identifiers.</p>
+
+  <h2 id="ai">Photos and AI features</h2>
+  <div class="callout"><p><b>Before anything is shared with a third-party AI service, the App asks for your permission.</b> You can decline and still use recipes, guides, the calculator and manual ingredient entry. You can withdraw permission at any time in My Kitchen → Support, purchases &amp; data.</p></div>
+  <p>When you allow it, the App compresses your photo and removes its location and other source metadata. The photo, or the ingredients you type or confirm, together with your selected preferences, are sent securely through our backend to a third-party AI service provider to identify ingredients and draft recipe suggestions. You review and correct detected ingredients before a recipe is created.</p>
+  <p>Original pantry photos are not stored in our database. Our AI service providers process these requests only to return results to us and may keep request data for limited periods, for example for abuse monitoring, under their own terms; we cannot promise zero retention by those providers. Please don’t photograph people, documents or anything private.</p>
+  <p>AI is never used to measure THC or CBD. Batch estimates are calculated on your device by the App from the numbers you enter.</p>
+
+  <h2 id="use">How we use information</h2>
+  <ul>
+    <li>To provide the App’s features, including AI ingredient recognition and recipe suggestions.</li>
+    <li>To verify subscriptions and restore purchases.</li>
+    <li>To apply fair usage limits, prevent fraud and abuse, and keep the service secure and reliable.</li>
+    <li>To review reports, answer support requests and improve recipes and features using aggregate counts.</li>
+    <li>To comply with legal obligations and enforce our <a href="/terms">Terms of Use</a>.</li>
+  </ul>
+  <p>We do not use your information for advertising, we do not build advertising profiles, and we do not sell or “share” personal information for cross-context behavioral advertising.</p>
+
+  <h2 id="share">Who we share it with</h2>
+  <p>We share information only with service providers that help us run InfuseKit, and only what each needs to do its job. We select providers whose terms require them to protect the information they process at a level consistent with this policy.</p>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>Provider</th><th>Purpose</th><th>Information</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.convex.dev/legal/privacy">Convex</a></td><td>Backend hosting and database</td><td>Anonymous identifier, usage records, reports, AI request contents in transit</td></tr>
+        <tr><td>AI service providers</td><td>Ingredient recognition and recipe suggestions</td><td>Compressed photo without metadata, ingredients and selected preferences — only with your permission</td></tr>
+        <tr><td><a href="https://www.revenuecat.com/privacy/">RevenueCat</a></td><td>Subscription verification and restore</td><td>Anonymous identifier, subscription and transaction details</td></tr>
+        <tr><td><a href="https://www.apple.com/legal/privacy/">Apple</a></td><td>App distribution, purchases and billing</td><td>Handled by Apple under its own privacy policy</td></tr>
+        <tr><td><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a></td><td>Hosting and protecting this website</td><td>Connection data such as IP address and browser type</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>We may also disclose information if required by law, to protect the rights, safety and security of our users or others, or as part of a merger, acquisition or sale of assets, in which case this policy will continue to apply to the information transferred.</p>
+
+  <h2 id="retention">How long we keep it</h2>
+  <ul>
+    <li><b>On-device data</b> stays until you delete it, use “Erase my InfuseKit data”, or delete the App.</li>
+    <li><b>Server records linked to your anonymous identifier</b> (usage records and reports) are kept while your installation is in use and deleted when you erase your data or ask us to delete them.</li>
+    <li><b>Subscription usage</b> may be kept in anonymized form, no longer linked to your installation, so that subscription limits can’t be reset by reinstalling.</li>
+    <li><b>Support emails, security logs and transaction records</b> are kept only as long as needed to help you, protect the service, or meet legal and accounting obligations.</li>
+  </ul>
+
+  <h2 id="choices">Your choices and rights</h2>
+  <ul>
+    <li><b>Erase your data:</b> in the App, open My Kitchen → Support, purchases &amp; data → Erase my InfuseKit data. This clears data on your device and deletes server records linked to your installation. <a href="/delete-account">More about erasing data</a>.</li>
+    <li><b>Withdraw AI permission:</b> My Kitchen → Support, purchases &amp; data. You can also deny camera or photo access in iOS Settings.</li>
+    <li><b>Access, correction or deletion requests:</b> email <a href={mailto('InfuseKit privacy request')}>{SUPPORT_EMAIL}</a>. Because we don’t know who you are, we may need you to send the request from the App or describe your installation so we can find the records.</li>
+    <li><b>Subscriptions:</b> erasing data or deleting the App does not cancel a subscription. Manage it in your <a href="https://apps.apple.com/account/subscriptions">App Store account settings</a>.</li>
+  </ul>
+  <p>Depending on where you live (for example California, other U.S. states, the EEA, the UK or Canada), you may have rights to access, correct, delete or port your personal information, to object to or restrict processing, and to appeal a decision we make about your request. We will not discriminate against you for exercising these rights. Where the law requires a legal basis, we rely on performing our contract with you, your consent (for AI features), and our legitimate interests in securing and improving the service. You may also complain to your local data protection authority.</p>
+
+  <h2 id="security">Security and international transfers</h2>
+  <p>Data is encrypted in transit, service credentials stay on our servers, and access to systems is limited. No method of storage or transmission is completely secure, but we work to protect your information. Our providers may process information in the United States and other countries; where required, we rely on appropriate safeguards for those transfers.</p>
+
+  <h2 id="children">Adults only</h2>
+  <p>InfuseKit is intended only for adults 21 and older, where cannabis use and preparation are lawful. It is not directed to children, and we do not knowingly collect information from anyone under 21. If you believe a minor has used the App, contact us and we will delete related records.</p>
+
+  <h2 id="website">This website</h2>
+  <p>This website does not use cookies, analytics, advertising or tracking scripts, and it does not accept uploads. Our hosting provider, Cloudflare, processes connection information such as IP addresses to deliver and protect the site. Links to Apple and other services are governed by their own policies.</p>
+
+  <h2 id="changes">Changes and contact</h2>
+  <p>We will update this page when our practices change and revise the “last updated” date above. If changes are material, we will provide additional notice, for example in the App.</p>
+  <p>{COMPANY} · Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></p>
+</DocPage>
