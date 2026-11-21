@@ -21,7 +21,7 @@ const check = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 
     <div class="hero-copy">
       <span class="eyebrow">Edibles made easy · for iPhone</span>
       <h1 class="display">Homemade edibles,<br/><em>made easy.</em></h1>
-      <p class="hero-lede">Pick a recipe, make your butter or oil step by step, and see a clear THC&nbsp;&amp;&nbsp;CBD estimate for the whole batch and every piece — before you bake. InfuseKit turns guesswork into a plan you can follow.</p>
+      <p class="hero-lede">Easy recipes, step-by-step butter and oil guides, and a clear THC&nbsp;&amp;&nbsp;CBD estimate for the whole batch and every piece — before you bake. Guesswork, gone.</p>
       <div class="hero-ctas">
         <AppStoreButton location="hero" />
         <a class="btn btn-ghost" href="#how">See how it works</a>
@@ -340,22 +340,22 @@ const check = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 
 
 <style>
 /* ---------- HERO ---------- */
-.hero{position:relative;background:var(--plum);color:#fff;overflow:hidden;padding:84px 0 110px}
+.hero{position:relative;background:var(--plum);color:#fff;overflow:hidden;padding:clamp(28px,6vh,72px) 0 clamp(56px,9vh,96px)}
 .hero-glow{position:absolute;inset:0;background:
   radial-gradient(600px 420px at 85% 20%,rgba(200,243,29,.20),transparent 70%),
   radial-gradient(700px 500px at 10% 110%,rgba(122,52,140,.55),transparent 70%)}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:center}
 .hero .eyebrow{color:var(--lime)}
-.hero h1{font-size:clamp(52px,7.4vw,98px);margin:22px 0 24px}
+.hero h1{font-size:clamp(42px,min(6.6vw,10.5vh),94px);margin:clamp(12px,2.2vh,22px) 0 clamp(14px,2.4vh,24px)}
 .hero h1 em{color:var(--lime)}
-.hero-lede{font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:rgba(255,255,255,.78);max-width:560px;margin:0 0 34px}
+.hero-lede{font-size:clamp(16px,min(1.4vw,2.4vh),20px);line-height:1.55;color:rgba(255,255,255,.78);max-width:560px;margin:0 0 clamp(18px,3.4vh,34px)}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.hero-proof{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:600;color:rgba(255,255,255,.82)}
+.hero-proof{list-style:none;padding:0;margin:clamp(16px,3vh,30px) 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:600;color:rgba(255,255,255,.82)}
 .hero-proof li{display:flex;align-items:center;gap:8px}
 .hero-proof :global(svg),.plan-list :global(svg){width:18px;height:18px;flex:none;color:var(--lime);background:rgba(200,243,29,.14);border-radius:50%;padding:2px}
 
 .hero-visual{position:relative;display:flex;flex-direction:column;align-items:center}
-.phone{position:relative;width:min(330px,82vw);aspect-ratio:9/19;background:#0e0310;border-radius:52px;padding:12px;box-shadow:0 60px 120px -40px rgba(0,0,0,.7),0 0 0 1.5px rgba(255,255,255,.12) inset;transform:rotate(-3deg);animation:bob 7s ease-in-out infinite}
+.phone{position:relative;width:clamp(270px,calc((100vh - 150px) * .44),330px);aspect-ratio:9/19;background:#0e0310;border-radius:52px;padding:12px;box-shadow:0 60px 120px -40px rgba(0,0,0,.7),0 0 0 1.5px rgba(255,255,255,.12) inset;transform:rotate(-3deg);animation:bob 7s ease-in-out infinite}
 .phone-notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#0e0310;z-index:2}
 .screen{height:100%;border-radius:41px;overflow:hidden;background:var(--cream);color:var(--ink);display:flex;flex-direction:column}
 .screen-photo{position:relative;height:42%}
@@ -385,7 +385,7 @@ const check = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 
 .float-icon.lime{background:var(--lime);color:var(--plum)}
 .float-a{top:16%;left:-4%;animation:bob 6s ease-in-out infinite .6s}
 .float-b{bottom:20%;right:-6%;animation:bob 6.5s ease-in-out infinite 1.2s}
-.visual-note{font-size:11.5px;color:rgba(255,255,255,.5);margin:30px 0 0;text-align:center;max-width:320px}
+.visual-note{font-size:11.5px;color:rgba(255,255,255,.5);margin:22px 0 0;text-align:center;max-width:320px}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
 
 /* ---------- STRIP ---------- */
@@ -519,7 +519,8 @@ const check = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:1020px){
   .hero-grid{grid-template-columns:1fr;gap:70px}
-  .hero{padding:64px 0 90px}
+  .hero{padding:clamp(24px,4vh,48px) 0 80px}
+  .phone{width:min(300px,78vw)}
   .float-a{left:2%}.float-b{right:2%}
   .qa-grid,.steps{grid-template-columns:1fr}
   .step:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-19px;transform:translateX(-50%)}
@@ -533,6 +534,10 @@ const check = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 
   .faq .section-head{position:static}
 }
 @media(max-width:680px){
+  .hero h1{font-size:clamp(40px,12vw,52px)}
+  .hero-lede{font-size:16px}
+  .hero-ctas{gap:10px}
+  .btn-ghost{padding:13px 22px}
   .section{padding:84px 0}
   .wrap{padding:0 20px}
   .hero-ctas .btn{width:100%}
