@@ -2,12 +2,12 @@
 import '../styles/global.css';
 import {Image} from 'astro:assets';
 import icon from '../assets/infusekit-icon-v3.png';
-import {APP_FULL_NAME, COMPANY, SITE, SUPPORT_EMAIL} from '../site';
+import {APP_FULL_NAME, APP_STORE_ID, APP_STORE_URL, COMPANY, SITE, SUPPORT_EMAIL} from '../site';
 
 interface Props {title: string; description?: string; home?: boolean}
 const {
   title,
-  description = 'InfuseKit makes homemade cannabis edibles easy: easy recipes, step-by-step butter and oil guides, pantry-to-recipe ideas and clear THC & CBD batch estimates from your own inputs. No account needed. For adults 21+.',
+  description = 'InfuseKit makes homemade cannabis edibles easy: recipes, step-by-step butter and oil guides, pantry-to-recipe ideas and clear THC & CBD batch estimates. Free on the App Store. For adults 21+.',
   home = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE);
@@ -18,9 +18,12 @@ const ld = {
   '@type': 'MobileApplication',
   name: APP_FULL_NAME,
   url: `${SITE}/`,
-  operatingSystem: 'iOS',
+  operatingSystem: 'iOS 15.0 or later, iPadOS',
   applicationCategory: 'LifestyleApplication',
-  contentRating: '21+',
+  downloadUrl: APP_STORE_URL,
+  installUrl: APP_STORE_URL,
+  sameAs: [APP_STORE_URL],
+  image: `${SITE}/og-image.jpg`,
   description: 'Homemade cannabis edible recipes, butter and oil preparation guides and input-based THC & CBD batch estimates.',
   offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
   publisher: {'@type': 'Organization', name: COMPANY},
@@ -41,7 +44,13 @@ const p = home ? '' : '/';
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={`${SITE}/og-image.jpg`} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="InfuseKit: homemade edibles, made easy. Free on the App Store." />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content={`${SITE}/og-image.jpg`} />
+  <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
@@ -61,7 +70,7 @@ const p = home ? '' : '/';
         <a href={`${p}#features`}>Features</a>
         <a href={`${p}#pricing`}>Pricing</a>
         <a href={`${p}#faq`}>FAQ</a>
-        <a class="nav-cta" href={`${p}#download`}>Get the app</a>
+        <a class="nav-cta" href={APP_STORE_URL} data-cta-location="nav">Get the app</a>
       </nav>
     </div>
   </header>
@@ -76,6 +85,7 @@ const p = home ? '' : '/';
         <div>
           <h4>App</h4>
           <ul>
+            <li><a href={APP_STORE_URL} data-cta-location="footer">Download on the App Store</a></li>
             <li><a href="/#how">How it works</a></li>
             <li><a href="/#features">Features</a></li>
             <li><a href="/#pricing">Pricing</a></li>

@@ -1,8 +1,7 @@
 // Single source of truth for links and facts shown across the website.
-// After App Store approval, paste the product page link into APP_STORE_URL
-// (for example https://apps.apple.com/us/app/infusekit-edibles-made-easy/id0000000000).
-// Every download button switches from "Coming soon" to a live App Store link.
-export const APP_STORE_URL = '';
+// Every download button, the Smart App Banner and the QR code use these.
+export const APP_STORE_ID = '6826289362';
+export const APP_STORE_URL = 'https://apps.apple.com/us/app/infusekit-edibles-made-easy/id6826289362';
 
 export const APP_NAME = 'InfuseKit';
 export const APP_FULL_NAME = 'InfuseKit: Edibles Made Easy';

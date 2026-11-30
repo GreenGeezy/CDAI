@@ -5,7 +5,22 @@ import brownies from '../assets/brownies.jpg';
 import pantry from '../assets/pantry.jpg';
 import library from '../assets/recipe-library.png';
 import gallery from '../assets/beginner-recipes.png';
-import {PRICE_WEEKLY, PRICE_YEARLY, TRIAL_DAYS} from '../site';
+import {APP_STORE_URL, PRICE_WEEKLY, PRICE_YEARLY, TRIAL_DAYS} from '../site';
+import s1 from '../assets/screens/infusekit-01-first-edible.png';
+import s2 from '../assets/screens/infusekit-02-butter-and-oil.png';
+import s3 from '../assets/screens/infusekit-03-batch-estimates.png';
+import s4 from '../assets/screens/infusekit-04-pantry-recipes.png';
+import s5 from '../assets/screens/infusekit-05-your-preferences.png';
+import s6 from '../assets/screens/infusekit-06-make-again.png';
+
+const screens = [
+  [s1, 'InfuseKit recipe screen: box-mix brownies with simple steps'],
+  [s2, 'InfuseKit cannabis butter and oil preparation guides'],
+  [s3, 'InfuseKit batch calculator showing THC and CBD estimates per serving and per batch'],
+  [s4, 'InfuseKit pantry scan turning a photo of ingredients into recipe ideas'],
+  [s5, 'InfuseKit recipe library with vegan, keto and paleo options'],
+  [s6, 'InfuseKit My Kitchen with saved recipes ready to make again'],
+] as const;
 
 const yearly = parseFloat(PRICE_YEARLY.slice(1));
 const weekly = parseFloat(PRICE_WEEKLY.slice(1));
@@ -19,7 +34,7 @@ const check = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">Edibles made easy · for iPhone</span>
+      <span class="eyebrow"><b class="new-pill">New</b> Now on the App Store</span>
       <h1 class="display">Homemade edibles,<br/><em>made easy.</em></h1>
       <p class="hero-lede">Easy recipes, step-by-step butter and oil guides, and a clear THC&nbsp;&amp;&nbsp;CBD estimate for the whole batch and every piece — before you bake. Guesswork, gone.</p>
       <div class="hero-ctas">
@@ -29,8 +44,9 @@ const check = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 
       <ul class="hero-proof">
         <li set:html={check + 'Free to download'} />
         <li set:html={check + 'No account or sign-in'} />
-        <li set:html={check + 'Recipes stay on your phone'} />
+        <li set:html={check + 'From the makers of 5-star MasterGrowbot AI'} />
       </ul>
+      <p class="desk-hint">On a computer? Search <b>“InfuseKit”</b> in the App Store on your iPhone.</p>
     </div>
 
     <div class="hero-visual" aria-label="Illustration of the InfuseKit app showing a brownie recipe with a batch estimate">
@@ -80,6 +96,24 @@ const check = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 
     <span>Private by design</span>
   </div>
 </div>
+
+<!-- REAL SCREENS -->
+<section class="screens" aria-labelledby="screens-title">
+  <div class="wrap screens-head">
+    <div>
+      <span class="eyebrow">See inside the app</span>
+      <h2 class="h2" id="screens-title">Real screens. <em>Real simple.</em></h2>
+    </div>
+    <a class="btn btn-dark" href={APP_STORE_URL} data-cta-location="screens" rel="noopener">Get it free on the App Store</a>
+  </div>
+  <div class="screens-row" role="list">
+    {screens.map(([src, alt], i) => (
+      <figure class="screen-card" role="listitem">
+        <Image src={src} alt={alt} widths={[240, 480]} sizes="(max-width: 1020px) 62vw, 180px" loading={i < 2 ? 'eager' : 'lazy'} />
+      </figure>
+    ))}
+  </div>
+</section>
 
 <!-- PROBLEM -> SOLUTION -->
 <section class="section why">
@@ -230,7 +264,7 @@ const check = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 
           <li set:html={check + 'A starter set of saved recipes'} />
           <li set:html={check + 'Your first custom AI recipe'} />
         </ul>
-        <a class="btn plan-btn" href="#download">Download free</a>
+        <a class="btn plan-btn" href={APP_STORE_URL} data-cta-location="pricing-free" rel="noopener">Download free</a>
       </article>
 
       <article class="plan plan-pro">
@@ -245,7 +279,7 @@ const check = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 
           <li set:html={check + 'Room to save every recipe and batch'} />
           <li set:html={check + 'Restore purchases with your Apple Account'} />
         </ul>
-        <a class="btn plan-btn lime" href="#download">Start your free trial</a>
+        <a class="btn plan-btn lime" href={APP_STORE_URL} data-cta-location="pricing-yearly" rel="noopener">Start your free trial</a>
         <small class="plan-fine">{TRIAL_DAYS}-day free trial for eligible new subscribers, then {PRICE_YEARLY}/year.</small>
       </article>
 
@@ -258,7 +292,7 @@ const check = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 
           <li set:html={check + 'Cancel anytime in Settings'} />
           <li set:html={check + 'No free trial on weekly'} />
         </ul>
-        <a class="btn plan-btn" href="#download">Choose weekly</a>
+        <a class="btn plan-btn" href={APP_STORE_URL} data-cta-location="pricing-weekly" rel="noopener">Choose weekly</a>
       </article>
     </div>
     <p class="pricing-legal">U.S. prices shown. Your local price and trial eligibility appear in the app before you buy. Payment is charged to your Apple Account at confirmation of purchase, or when an eligible free trial ends. Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in your App Store account settings. See our <a href="/terms">Terms of Use</a> and <a href="/privacy">Privacy Policy</a>.</p>
@@ -334,9 +368,16 @@ const check = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 
     <h2 class="display">Edibles,<br/><em>made easy.</em></h2>
     <p>Recipes, infusion guides and clear batch estimates — in one calm, private app. Free to download.</p>
     <AppStoreButton location="final" />
+    <p class="final-hint">On a computer? Search <b>“InfuseKit”</b> in the App Store on your iPhone or iPad.</p>
     <small>For adults 21+ where cannabis is legal. Works on iPhone and iPad.</small>
   </div>
 </section>
+
+<!-- STICKY MOBILE CTA -->
+<div class="sticky-cta" role="complementary" aria-label="Download InfuseKit">
+  <span class="sticky-copy"><b>InfuseKit</b><small>Free on the App Store</small></span>
+  <a class="sticky-btn" href={APP_STORE_URL} data-cta-location="sticky-mobile" rel="noopener">Get</a>
+</div>
 
 <style>
 /* ---------- HERO ---------- */
@@ -515,6 +556,39 @@ const check = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 
 .final h2 em{color:var(--lime)}
 .final p{font-size:19px;color:rgba(255,255,255,.75);max-width:520px;margin:0 0 36px}
 .final small{display:block;margin-top:26px;color:rgba(255,255,255,.5);font-size:13px}
+
+
+/* ---------- NEW ADDITIONS ---------- */
+.new-pill{display:inline-block;background:var(--lime);color:var(--plum);font-size:10.5px;letter-spacing:.08em;padding:3px 8px;border-radius:999px;margin-right:2px}
+.hero .eyebrow::before{display:none}
+.desk-hint{margin:14px 0 0;font-size:13px;color:rgba(255,255,255,.55)}
+.desk-hint b{color:rgba(255,255,255,.85)}
+.screens{padding:100px 0 30px;overflow:hidden}
+.screens-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.screens-head .h2{margin-bottom:0}
+.screens-row{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;max-width:var(--wrap);margin:0 auto;padding:0 28px 10px}
+.screen-card{margin:0;border-radius:22px;overflow:hidden;background:var(--paper);box-shadow:0 24px 50px -28px rgba(34,8,42,.55);transition:transform .25s}
+.screen-card:hover{transform:translateY(-6px)}
+.screen-card :global(img){width:100%;height:auto;aspect-ratio:1206/2622;object-fit:cover}
+.final-hint{font-size:14px!important;margin:18px 0 0!important;color:rgba(255,255,255,.6)!important}
+.final-hint b{color:#fff}
+.sticky-cta{display:none}
+@media(max-width:1020px){
+  .desk-hint{display:none}
+  .screens{padding-top:80px}
+  .screens-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:0 20px 16px;scrollbar-width:none}
+  .screens-row::-webkit-scrollbar{display:none}
+  .screen-card{flex:0 0 min(62vw,260px);scroll-snap-align:center}
+}
+@media(max-width:680px){
+  .final-hint{display:none}
+  .screens-head .btn{width:100%}
+  .sticky-cta{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;align-items:center;justify-content:space-between;gap:12px;background:rgba(34,8,42,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:10px 10px 10px 18px;box-shadow:0 18px 40px -12px rgba(0,0,0,.5)}
+  .sticky-copy{display:flex;flex-direction:column;line-height:1.2}
+  .sticky-copy b{font-size:15px}
+  .sticky-copy small{font-size:12px;color:rgba(255,255,255,.65)}
+  .sticky-btn{background:var(--lime);color:var(--plum);font-weight:800;text-decoration:none;padding:11px 26px;border-radius:999px;font-size:15px}
+}
 
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:1020px){

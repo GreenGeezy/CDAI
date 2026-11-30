@@ -1,14 +1,10 @@
 ---
-import {APP_STORE_URL, mailto} from '../site';
-const {label = 'Download on the', location = 'page'} = Astro.props;
-const live = APP_STORE_URL.length > 0;
-const href = live ? APP_STORE_URL : mailto('Tell me when InfuseKit is on the App Store');
+import {APP_STORE_URL} from '../site';
+const {label = 'Download free on the', location = 'page'} = Astro.props;
 ---
-<a class="btn btn-store" href={href} data-cta-location={location} rel={live ? 'noopener' : undefined}>
+<a class="btn btn-store" href={APP_STORE_URL} data-cta-location={location} rel="noopener">
   <span class="glyph" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m6.5 10 5.5 5.5 5.5-5.5"/><path d="M5 20h14"/></svg>
   </span>
-  <span class="txt">
-    {live ? <><small>{label}</small><b>App Store · iPhone</b></> : <><small>Coming soon to the App Store</small><b>Get notified at launch</b></>}
-  </span>
+  <span class="txt"><small>{label}</small><b>App Store</b></span>
 </a>

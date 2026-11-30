@@ -98,3 +98,4 @@ table.data th,table.data td{text-align:left;vertical-align:top;padding:12px 14px
 table.data th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--sand)}
 .table-scroll{overflow-x:auto}
 @media(max-width:900px){.doc{grid-template-columns:1fr;gap:30px;padding-top:40px}.doc-toc{position:static}.summary-grid{grid-template-columns:1fr}}
+@media(max-width:680px){.site-footer{padding-bottom:120px}}
