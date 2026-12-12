@@ -1,23 +1,41 @@
 import {Purchases} from '@revenuecat/purchases-capacitor';
 import {nativeIOS} from './apple';
 
-// The App Store products this release sells. Anything else (for example a
-// RevenueCat Test Store placeholder) is never offered for purchase.
-export const ANNUAL_PRODUCT='com.agcomsolutions.infusekit.pro.annual';
-export const WEEKLY_PRODUCT='com.agcomsolutions.infusekit.pro.weekly';
+import {activeUntil,type Info} from '../subscription';
+export {ANNUAL_PRODUCT,WEEKLY_PRODUCT} from '../subscription';
 const PRO_SEEN='infusekit-pro-seen';
 const LAST_SYNC='infusekit-pro-last-sync';
 
-type Info={entitlements?:{active?:Record<string,unknown>}};
 type Listener=(active:boolean)=>void;
 let configured=false;
 let customer:string|undefined;
 let pro=false;
+let expiresAt=0;
+let expiryTimer:ReturnType<typeof setTimeout>|undefined;
+function checkExpiry(){
+ clearTimeout(expiryTimer);
+ if(!expiresAt)return;
+ const left=expiresAt-Date.now();
+ if(left>0){
+  expiryTimer=setTimeout(checkExpiry,Math.min(left,60000));
+  return;
+ }
+ publish(null);
+ // Lock first, then ask for a new receipt. A network failure cannot
+ // prolong an expired trial, even when the app was open overnight.
+ refreshPurchases(true).catch(()=>{});
+}
+export function recheckOnResume(){
+ if(expiresAt&&expiresAt<=Date.now())checkExpiry();
+ else refreshPurchases(true).catch(()=>{});
+}
 let queue:Promise<void>=Promise.resolve();
 const listeners=new Set<Listener>();
 
 function publish(info:Info|null|undefined){
- const next=!!info?.entitlements?.active?.pro;
+ expiresAt=activeUntil(info,Date.now());
+ const next=expiresAt>0;
+ checkExpiry();
  if(next){try{localStorage.setItem(PRO_SEEN,'yes')}catch{/* storage is optional */}}
  if(next===pro)return;
  pro=next;for(const listener of listeners)listener(pro);
@@ -30,7 +48,7 @@ function apiKey(){
 function serial(work:()=>Promise<void>){const task=queue.catch(()=>{}).then(work);queue=task;return task}
 
 export const storeAvailable=()=>nativeIOS();
-export const isPro=()=>pro;
+export const isPro=()=>pro&&expiresAt>Date.now();
 export function onProChange(listener:Listener){listeners.add(listener);return()=>{listeners.delete(listener)}}
 
 // Configures the store once per process. No InfuseKit sign-in is involved: the
@@ -59,9 +77,10 @@ export function ensurePurchases(sessionId?:string){
 // Refreshes entitlement state on launch and resume. If this installation held
 // Pro before and the store receipt may have moved to another of the person's
 // devices, re-associate it quietly (never shows a sign-in prompt).
-export function refreshPurchases(){
+export function refreshPurchases(force=false){
  return serial(async()=>{
   if(!configured)return;
+  if(force){try{await Purchases.invalidateCustomerInfoCache()}catch{/* Still read the latest available receipt. */}}
   publish((await Purchases.getCustomerInfo()).customerInfo as Info);
   if(pro)return;
   let seen=false,last=0;
@@ -77,7 +96,7 @@ export async function restorePurchases(){
  await ensurePurchases();
  const result=await Purchases.restorePurchases();
  publish(result.customerInfo as Info);
- return pro;
+ return isPro();
 }
 export function recordCustomerInfo(info:unknown){publish(info as Info)}
 export function purchaseCancelled(error:unknown){

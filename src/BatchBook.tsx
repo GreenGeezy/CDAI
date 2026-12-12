@@ -26,7 +26,7 @@ function Note({row,save}:{row:Entry;save:(value:string)=>boolean}){
   <small role="status">{status}</small>
  </details>
 }
-export function BatchBook<T extends Entry>({rows,open,save,pro,upgrade}:{rows:T[];open:(row:T)=>void;save:(id:string,text:string)=>boolean;pro:boolean;upgrade:()=>void}){
+export function BatchBook<T extends Entry>({rows,open,save}:{rows:T[];open:(row:T)=>void;save:(id:string,text:string)=>boolean}){
  const [chosen,choose]=useState<string[]>([]);
  const pair=useRef<HTMLElement>(null);
  useEffect(()=>{if(chosen.length===2)pair.current?.scrollIntoView({block:'center'})},[chosen]);
@@ -34,14 +34,14 @@ export function BatchBook<T extends Entry>({rows,open,save,pro,upgrade}:{rows:T[
  const selected=chosen.map(id=>comparable.find(r=>r.id===id)).filter(r=>!!r);
  if(!rows.length)return null;
  return <section className="batch-book">
-  {comparable.length>=2&&(!pro?<button className="compare-offer" onClick={upgrade}>Compare saved batches · Pro →</button>:<>
+  {comparable.length>=2&&<>
    <p>{selected.length===2?'Side-by-side comparison':selected.length?'Select another batch.':'Select two batches to compare.'}</p>
    {selected.length===2&&<section ref={pair} aria-label="Batch comparison">
     <div className="book-pair">{selected.map(r=><article key={r.id}><small>{date(r)}</small><h3>{r.recipe.title}</h3><Facts row={r}/><p>{r.memo}</p></article>)}</div>
     <small>Actual amounts vary with preparation and mixing. Estimates are not personal serving advice.</small>
     <button onClick={()=>choose([])}>Clear comparison</button>
    </section>}
-  </>)}
+  </>}
   {rows.map(row=><article key={row.id}>
    <div className="book-title">{row.recipe.tile!=null&&row.recipe.tile>=0&&<div className={'preset-image tile-'+row.recipe.tile}/>}<div><small>{date(row)}</small><h3>{row.recipe.title}</h3></div></div>
    <Facts row={row}/>
@@ -49,7 +49,7 @@ export function BatchBook<T extends Entry>({rows,open,save,pro,upgrade}:{rows:T[
    <Note row={row} save={value=>save(row.id,value)}/>
    <div className="book-actions">
     <button onClick={()=>open(row)}>Make again →</button>
-    {pro&&comparable.length>=2&&row.batch&&!row.recipe.preparation&&<button aria-pressed={chosen.includes(row.id)} onClick={()=>choose(ids=>ids.includes(row.id)?ids.filter(id=>id!==row.id):[...ids.slice(-1),row.id])}>{chosen.includes(row.id)?'✓ Selected':'Compare'}</button>}
+    {comparable.length>=2&&row.batch&&!row.recipe.preparation&&<button aria-pressed={chosen.includes(row.id)} onClick={()=>choose(ids=>ids.includes(row.id)?ids.filter(id=>id!==row.id):[...ids.slice(-1),row.id])}>{chosen.includes(row.id)?'✓ Selected':'Compare'}</button>}
    </div>
   </article>)}
  </section>

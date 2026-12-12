@@ -20,7 +20,7 @@ test('purchase and restore do not wait for a session or an identity',()=>{
  assert.doesNotMatch(store,/convex|signIn/);
 });
 test('only the two App Store products can be offered',()=>{
- const store=read('src/services/purchases.ts');
+ const store=read('src/subscription.ts');
  assert.match(store,/com\.agcomsolutions\.infusekit\.pro\.annual/);assert.match(store,/com\.agcomsolutions\.infusekit\.pro\.weekly/);
  assert.match(read('src/NativePaywall.tsx'),/identifier===ANNUAL_PRODUCT/);
 });

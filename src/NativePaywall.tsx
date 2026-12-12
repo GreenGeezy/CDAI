@@ -2,7 +2,7 @@ import {funnel} from './starterRecipe';
 import {PaywallView} from './PaywallView';
 import React,{useEffect,useState,useRef} from 'react';
 import {Purchases} from '@revenuecat/purchases-capacitor';
-import {ensurePurchases,restorePurchases,recordCustomerInfo,purchaseCancelled,purchasePending,ANNUAL_PRODUCT,WEEKLY_PRODUCT} from './services/purchases';
+import {isPro,ensurePurchases,restorePurchases,recordCustomerInfo,purchaseCancelled,purchasePending,ANNUAL_PRODUCT,WEEKLY_PRODUCT} from './services/purchases';
 import {freeTrialLabel,offerChanged} from './paywallCopy';
 type Offering=Awaited<ReturnType<typeof Purchases.getOfferings>>;
 // Purchase and restore never require an InfuseKit account. sessionId is the
@@ -13,7 +13,13 @@ export function NativePaywall({sessionId,alreadyPro=false,onClose,onUnlocked}:{s
  const [offering,O]=useState<Offering|null>(null),[annual,A]=useState(true),[busy,B]=useState(false),[error,E]=useState(''),[notice,N]=useState(''),[trials,T]=useState<Record<string,string|null>>({}),[loading,L]=useState(true),[attempt,Retry]=useState(0);
  const packages=(value:Offering|null)=>{
   const yearly=value?.current?.annual,weekly=value?.current?.weekly;
-  return {yearly:yearly?.product.identifier===ANNUAL_PRODUCT?yearly:undefined,weekly:weekly?.product.identifier===WEEKLY_PRODUCT?weekly:undefined};
+  // Suppress a product if its configured free period changes unexpectedly.
+  const matches=(intro:Parameters<typeof freeTrialLabel>[0],expected:string)=>
+   !intro||intro.price!==0||freeTrialLabel(intro,true)===expected;
+  return {
+   yearly:yearly?.product.identifier===ANNUAL_PRODUCT&&matches(yearly.product.introPrice,'7-day')?yearly:undefined,
+   weekly:weekly?.product.identifier===WEEKLY_PRODUCT&&matches(weekly.product.introPrice,'3-day')?weekly:undefined
+  };
  };
  useEffect(()=>{
   let active=true;
@@ -58,7 +64,7 @@ export function NativePaywall({sessionId,alreadyPro=false,onClose,onUnlocked}:{s
    if(!selected)throw Error('Plans unavailable');
    await ensurePurchases(sessionId||undefined);
    const before=await Purchases.getCustomerInfo();recordCustomerInfo(before.customerInfo);
-   if(before.customerInfo.entitlements.active.pro){onUnlocked(true);return}
+   if(isPro()){onUnlocked(true);return}
    // Re-read the offer immediately before charging so the sheet matches the screen.
    const fresh=packages(await Purchases.getOfferings());
    const latest=annual?fresh.yearly:fresh.weekly;
@@ -80,7 +86,7 @@ export function NativePaywall({sessionId,alreadyPro=false,onClose,onUnlocked}:{s
    }
    funnel(annual?'annual_checkout':'weekly_checkout');
    const result=await Purchases.purchasePackage({aPackage:latest});recordCustomerInfo(result.customerInfo);
-   if(result.customerInfo.entitlements.active.pro)onUnlocked(false);
+   if(isPro())onUnlocked(false);
    else N('Your purchase is being confirmed by Apple. InfuseKit Pro unlocks automatically once it completes. You do not need to buy again.');
   }catch(e){
    if(purchaseCancelled(e)){funnel('checkout_cancelled');return}

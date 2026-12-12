@@ -23,18 +23,16 @@ test('the portion diagram preserves the exact number of equal pieces',()=>{
  }
  for(const count of [0,-3,1.5,17,10000])assert.equal(render(PortionMap,{count}),'');
 });
-test('free saves retain notes and individual estimates, but comparisons require Pro',()=>{
- const free=render(BatchBook,{rows,pro:false});
- assert.match(free,/Square pan/);
- assert.match(free,/Unknown/);
- assert.match(free,/Compare saved batches/);
- assert.doesNotMatch(free,/aria-pressed/);
- const pro=render(BatchBook,{rows,pro:true});
+test('saved batches show notes, estimates and comparison controls in the subscribed kitchen',()=>{
+ const pro=render(BatchBook,{rows});
+ assert.match(pro,/Square pan/);
+ assert.match(pro,/Unknown/);
+ assert.doesNotMatch(pro,/Compare saved batches/);
  assert.equal(pro.split('aria-pressed="false"').length-1,2);
 });
 test('preparation and legacy recipes do not become serving comparisons',()=>{
  const mixed=[rows[0],{...rows[1],recipe:{title:'Oil',preparation:true}},{id:'old',recipe:{title:'Cookies'},batch:null}];
- const view=render(BatchBook,{rows:mixed,pro:true});
+ const view=render(BatchBook,{rows:mixed});
  assert.doesNotMatch(view,/aria-pressed/);
  assert.match(view,/Cookies/);
 });
