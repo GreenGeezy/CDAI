@@ -80,3 +80,38 @@ test('app copy states no recipe or AI-request counts and never promises unlimite
  assert.doesNotMatch(copy,/\b\d+\s+(custom\s+)?(AI\s+)?(recipes?|sessions?|scans?|requests?)\b/i);
  assert.doesNotMatch(copy,/includes \d+ AI|every 30 days|unlimited AI/i);
 });
+
+const {recordKitchenUse,canAskForReview,scheduleReview}=await import(asModule(read('src/reviewPolicy.ts')));
+test('rating eligibility waits for repeat value and respects release and time limits',()=>{
+ const store=memory(),now=1800000000000,day=86400000;
+ recordKitchenUse(store,now);
+ recordKitchenUse(store,now+day);
+ assert.equal(canAskForReview(store,now,false),false);
+ assert.equal(canAskForReview(store,now,true),true);
+ assert.equal(canAskForReview(store,now+day,false),true);
+ store.setItem('infusekit-review-requested',JSON.stringify({release:'1.1.0',at:now}));
+ assert.equal(canAskForReview(store,now+150*day,true),false);
+ store.setItem('infusekit-review-requested',JSON.stringify({release:'1.0',at:now}));
+ assert.equal(canAskForReview(store,now+day,true),false);
+ assert.equal(canAskForReview(store,now+121*day,true),true);
+});
+test('rating requests cancel on user input and a native dismissal never triggers a second prompt',async t=>{
+ const store=memory();
+ const doc=new EventTarget();
+ doc.visibilityState='visible';
+ globalThis.document=doc;
+ globalThis.window=new EventTarget();
+ t.after(()=>{delete globalThis.document;delete globalThis.window});
+ let calls=0,fire;
+ t.mock.method(globalThis,'setTimeout',fn=>{fire=fn;return 1});
+ t.mock.method(globalThis,'clearTimeout',()=>{fire=null});
+ const ask=async()=>{calls++};
+ scheduleReview(store,true,ask);
+ doc.dispatchEvent(new Event('pointerdown'));
+ assert.equal(fire,null);
+ assert.equal(calls,0);
+ scheduleReview(store,true,ask);
+ fire();
+ assert.equal(calls,1);
+ assert.equal(canAskForReview(store,Date.now(),true),false);
+});

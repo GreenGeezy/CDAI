@@ -28,6 +28,7 @@ export function AccountControls({ensureSession,onRestored,onErased}:{ensureSessi
   {nativeIOS()&&<button className="text-button" disabled={busy} onClick={restore}>Restore purchases</button>}
   {nativeIOS()&&<a className="text-button" href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noreferrer">Manage subscription</a>}
   <div className="legal-links"><a href="https://infusekit.mastergrowbot.com/privacy" target="_blank" rel="noreferrer">Privacy</a><a href="https://infusekit.mastergrowbot.com/terms" target="_blank" rel="noreferrer">Terms</a></div>
+  {nativeIOS()&&<a className="secondary-button" target="_blank" rel="noreferrer" href="https://apps.apple.com/app/id6826289362?action=write-review">Write an App Store review</a>}
   <label className="field">Report a recipe or issue<textarea maxLength={2000} value={text} onChange={e=>T(e.target.value)}/></label>
   <button className="secondary-button" disabled={busy||!text.trim()} onClick={submit}>Send report</button>
   <button className="text-button" disabled={busy} onClick={()=>C(!confirm)}>Erase my InfuseKit data</button>
