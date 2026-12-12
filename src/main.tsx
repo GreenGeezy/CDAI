@@ -10,7 +10,7 @@ import {PaywallView} from './PaywallView';
 import {FirstBatch} from './FirstBatch';
 import {RecipeCalories} from './RecipeCalories';
 import {StarterExample} from './StarterExample';
-import {starterRecord,mergeStarter,funnel} from './starterRecipe';
+import {starterRecipe,starterRecord,mergeStarter,funnel} from './starterRecipe';
 import React,{useState,useEffect,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
 
@@ -18,7 +18,7 @@ import './prototype.css';
 import {IngredientEntry} from './IngredientEntry';
 import {CookingTimer} from './CookingTimer';
 import {AccountControls} from './AccountControls';
-import {ensurePurchases,recheckOnResume,refreshPurchases,onProChange,isPro,storeAvailable} from './services/purchases';
+import {warmOfferings,ensurePurchases,recheckOnResume,refreshPurchases,onProChange,isPro,storeAvailable} from './services/purchases';
 import {loadCollection,storeCollection,clearDevice} from './deviceStore';
 import {NativePaywall} from './NativePaywall';
 
@@ -140,6 +140,10 @@ const [tour,T]=useState(0),[returnPage,RP]=useState('create');
 const go=(p:string)=>{M('');PreferenceWarning(false);P(p);if(['welcome','adult','first','demo','preferences','paywall'].includes(p)&&localStorage.getItem('infusekit-onboarding-complete')!=='yes')localStorage.setItem('infusekit-onboarding-page',p);if(p==='first')funnel('sample_viewed');if(p==='demo')funnel('example_started');window.scrollTo(0,0)};
 const keepStarter=(recipe=starterRecord.recipe)=>{try{const chosen={...starterRecord,recipe};const next=[chosen,...collection.filter(item=>item.id!==starterRecord.id)];storeCollection(localStorage,next);SetCollection(next);funnel('starter_saved');go('preferences');M('Saved for when you’re ready.')}catch{M('Could not save on this device. Please free some storage and try again.')}};
 const finishOnboarding=()=>{localStorage.setItem('infusekit-onboarding-complete','yes');localStorage.removeItem('infusekit-onboarding-page');go('create')};
+const [samplePieces, setSamplePieces]=useState<number>(starterRecipe.servings);
+useEffect(()=>{
+ if(page==='first'&&storeAvailable())warmOfferings();
+},[page]);
 const paywallReturn=useRef('first');
 useEffect(()=>{if(page==='paywall'&&!pro&&!checkingStore){window.scrollTo(0,0);funnel('paywall_viewed')}},[page,pro,checkingStore]);
 const openPaywall=(from:string)=>{paywallReturn.current=from==='paywall'?'kitchen':from;go('paywall')};
@@ -171,12 +175,14 @@ return <div className="workspace"><KitchenAside page={page} tile={generated?.til
 {(page==='welcome'||page==='adult')&&<>
  <div className="pantry-hero"><Photo pantry/><div className="mini-match"><img src="/images/brownies.jpg" alt="Example brownies"/><div><small>SAMPLE PANTRY</small><b>Brownie mix → brownies</b></div></div></div>
  <h1>What’s in each piece?</h1>
- <p className="camera-promise">See a brownie batch split into equal pieces with THC and CBD estimates. No photo or account needed.</p>
+ <p className="camera-promise">See THC and CBD estimates for a sample pan of brownies. No photo or account needed.</p>
  <p className="adult-note">By continuing, I confirm I’m 21 or older and will only use InfuseKit where cannabis is legal.</p>
  {action('I’m 21+ · See a sample',()=>{A(true);go('first')})}
- <p className="fine centered">Subscription required beyond the sample. Cooking information only.</p>
+ <p className="fine centered">Subscription required after the sample.</p>
 </>}
-{page==='first'&&<FirstBatch plans={()=>openPaywall('first')}/>}
+{page==='first'&&<FirstBatch pieces={samplePieces} onCut={count=>{
+ if(count!==samplePieces){setSamplePieces(count);funnel('sample_portions_changed')}
+}} plans={()=>{funnel('sample_cta_tapped');openPaywall('first')}}/>}
 {page==='demo'&&<StarterExample onKeep={keepStarter}/>}
 {page==='preferences'&&<><div className="step-heading"><span>Optional</span><button onClick={()=>go(editingPrefs?'kitchen':'paywall')}>{editingPrefs?'Back to My Kitchen':'Skip'}</button></div>{title('','Edibles that fit how you eat.')}<p className="supporting">Choose all that fit, or skip.</p><div className="chips">{diets.map(d=><button key={d} aria-pressed={(d==='No preference'?diet.length===0:diet.includes(d))} className={(d==='No preference'?diet.length===0:diet.includes(d))?'selected':''} onClick={()=>toggleDiet(d)}>{d}{(d==='No preference'?diet.length===0:diet.includes(d))?' ✓':''}</button>)}</div><h2 className="section-title">Anything to avoid?</h2><p className="supporting">Select allergies or ingredients you avoid.</p><div className="chips">{allergens.map(a=><button key={a} aria-pressed={allergies.includes(a)} className={allergies.includes(a)?'selected':''} onClick={()=>L(allergies.includes(a)?allergies.filter(x=>x!==a):[...allergies,a])}>{a}{allergies.includes(a)?' ✓':''}</button>)}</div><label className="field">Something else?<input value={other} onChange={e=>O(e.target.value)} placeholder="Other allergies or preferences"/></label><p className="fine">Always check labels. A photo cannot reliably identify allergens.</p><label className="consent"><input type="checkbox" checked={consent} onChange={e=>{Consent(e.target.checked);localStorage.setItem('infusekit-ai-consent-v1',e.target.checked?'yes':'no')}}/><span>Allow third-party AI to process my photos, ingredients and preferences when I request recipe suggestions. <a href="https://infusekit.mastergrowbot.com/privacy" target="_blank" rel="noreferrer">Data sharing details</a></span></label>{action(editingPrefs?'Save preferences':'Continue with my preferences',()=>{if(editingPrefs){EP(false);go('kitchen');M('Preferences saved.')}else go('paywall')})}</>}
 {page==='paywall'&&nativeDevice()&&<NativePaywall sessionId={accountId} alreadyPro={pro} onClose={closePaywall} onUnlocked={restored=>{funnel(restored?'pro_restored':'pro_unlocked');syncBilling();finishOnboarding();M(restored?'InfuseKit Pro restored. Welcome back.':'Welcome to InfuseKit Pro.')}}/>} {page==='paywall'&&!nativeDevice()&&<>

@@ -122,3 +122,32 @@
  .first-batch .portion-data b {animation:estimate-in .22s ease-out}
  @keyframes estimate-in {from {opacity:.45;transform:translateY(3px)}}
 }
+
+.first-batch .primary {min-height:54px;margin:4px 0 8px}
+.first-batch #next-step {color:#41564b;font-size:14px;line-height:1.4}
+.native-paywall .plan-details {flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;text-align:left}
+.native-paywall .plan-details b {margin-right:auto}
+.native-paywall .plan-details small {width:100%;margin:0;overflow-wrap:anywhere}
+.native-paywall .plan-details .trial-label {background:#dff0bb;color:#163a28;padding:4px 9px;border-radius:16px;font-size:14px;font-weight:750}
+.native-paywall .plans .plan-note {margin:0;font-size:12px;line-height:1.3;color:#435747}
+.native-paywall .plans button small.full-price {font-size:18px;color:#163a28}
+.native-paywall .billing {color:#405247}
+@media(max-height:700px){
+ .first-batch .match-photo img {height:94px}
+ .first-batch .portion-card {margin:8px 0}
+ .first-batch .portion-data span {padding:6px 8px}
+ .first-batch .primary {min-height:48px}
+}
+.native-paywall .plan-note strong {color:#1a5036}
+@media(max-height:740px) and (orientation:portrait){
+ .welcome .pantry-hero .food-photo {height:clamp(100px,calc(100vh - 515px),190px)}
+ .welcome h1 {font-size:clamp(24px,7vw,30px);margin:10px 0 6px}
+ .welcome .camera-promise {line-height:1.4;margin:0 0 10px}
+ .welcome .adult-note {margin:10px 0}
+}
+@media(max-height:600px) and (orientation:portrait){
+ .first-batch .match-photo {display:none}
+ .first-batch h1 {font-size:24px}
+ .first-batch .portion-card {padding:10px}
+ .first-batch .portion-title b {font-size:13px}
+}

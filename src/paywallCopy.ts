@@ -10,15 +10,15 @@ export function freeTrialLabel(intro:Intro|null|undefined, eligible:boolean):str
 // '3-day' -> '3 days', '1-week' -> '1 week'
 export function trialDuration(label:string):string{const [count,unit]=label.split('-');return `${count} ${unit}${count==='1'?'':'s'}`}
 export function paywallHeading(_hasPreferences?:boolean){
- return 'Plan your own batch.';
+ return 'Make the recipe yours.';
 }
 // What InfuseKit Pro unlocks. Copy deliberately states no recipe or AI-request
 // counts: the server allowance (convex/allowance.ts) can be raised without an app
 // update. Never describe AI recipes as unlimited while an allowance is enforced.
 export const proBenefits:[string,string,string][]=[
- ['✦','Turn your pantry into recipes','Scan or type ingredients for tailored ideas. AI usage limits apply.'],
- ['♡','See estimates for every piece','Adjust the cut to see THC and CBD estimates.'],
- ['⇄','Compare batches side by side','Save recipes and notes to repeat what worked.'],
+ ['▦','Estimate THC and CBD per piece','Use your label, batch size and cut.'],
+ ['✦','Find recipes for your pantry','Scan or type ingredients. AI usage limits apply.'],
+ ['⇄','Repeat your best batches','Save notes and compare batches side by side.'],
 ];
 // Weekly equivalent of a yearly price, in the store currency. Shown only as a
 // secondary comparison beside the full billed amount.

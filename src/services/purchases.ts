@@ -107,3 +107,12 @@ export function purchasePending(error:unknown){
  const value=error as {code?:string|number;message?:string};
  return String(value?.code)==='20'||/pending/i.test(String(value?.message||''));
 }
+
+// Let RevenueCat warm its own product cache without requesting eligibility,
+// starting checkout or blocking the sample. The paywall still checks live terms.
+let warmed=false;
+export function warmOfferings(){
+ if(warmed||!storeAvailable())return;
+ warmed=true;
+ ensurePurchases().then(()=>Purchases.getOfferings()).catch(()=>{warmed=false});
+}
