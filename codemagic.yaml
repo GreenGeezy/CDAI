@@ -22,8 +22,12 @@ workflows:
         script: npm ci
       - name: Validate application
         script: |
+          set -e
           node --test tests/*.test.mjs
+          # Always use the InfuseKit production backend for TestFlight and review.
+          export VITE_CONVEX_URL=https://wonderful-cassowary-1.convex.cloud
           npm run build
+          grep -Fq "$VITE_CONVEX_URL" dist/assets/*.js
       - name: Synchronize native packages on macOS
         script: npx cap sync ios
       - name: Configure signing
