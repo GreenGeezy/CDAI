@@ -4,21 +4,20 @@ export function freeTrialLabel(intro:Intro|null|undefined, eligible:boolean):str
  const units=intro.periodNumberOfUnits*intro.cycles;
  const unit:Record<string,string>={DAY:'day',WEEK:'week',MONTH:'month',YEAR:'year'};
  if(!unit[intro.periodUnit]||!Number.isInteger(units)||units<1)return null;
+ if(intro.periodUnit==='WEEK'&&units===1)return '7-day';
  return `${units}-${unit[intro.periodUnit]}`;
 }
 // '3-day' -> '3 days', '1-week' -> '1 week'
 export function trialDuration(label:string):string{const [count,unit]=label.split('-');return `${count} ${unit}${count==='1'?'':'s'}`}
 export function paywallHeading(_hasPreferences?:boolean){
- return 'Turn what’s in your kitchen into edibles you’ll love.';
+ return 'Make more with your pantry.';
 }
 // What InfuseKit Pro unlocks. Copy deliberately states no recipe or AI-request
 // counts: the server allowance (convex/allowance.ts) can be raised without an app
 // update. Never describe AI recipes as unlimited while an allowance is enforced.
 export const proBenefits:[string,string,string][]=[
- ['✨','Custom AI recipes, made for your kitchen','Built around the ingredients you already have'],
- ['📷','Snap your pantry, skip the typing','Photo-to-ingredient scanning you review before cooking'],
- ['🌿','Recipes that fit how you eat','Vegan, keto, gluten-free, lower sugar and more'],
- ['📖','Save every recipe and batch','Keep each favorite with its THC & CBD estimate'],
+ ['✦','More custom AI recipes','Use ingredients you have and your food preferences. Usage limits apply.'],
+ ['♡','Keep every batch','Save recipes, notes and estimates together.'],
 ];
 // Weekly equivalent of a yearly price, in the store currency. Shown only as a
 // secondary comparison beside the full billed amount.
@@ -29,4 +28,10 @@ export function weeklyEquivalent(price:number|undefined,currencyCode:string|unde
 export function savingsPercent(yearly:number|undefined,weekly:number|undefined):number{
  if(typeof yearly!=='number'||typeof weekly!=='number'||!(weekly>0)||!(yearly>0))return 0;
  return Math.max(0,Math.floor((1-yearly/(weekly*52))*100));
+}
+
+type Price = {price:number;priceString:string;currencyCode:string};
+export function offerChanged(displayed:Price,fresh:Price,trial:string|null,confirmed:string|null){
+ return displayed.price!==fresh.price || displayed.currencyCode!==fresh.currencyCode ||
+  displayed.priceString!==fresh.priceString || trial!==confirmed;
 }

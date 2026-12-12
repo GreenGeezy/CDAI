@@ -42,3 +42,23 @@ test('starter has cannabis preparation steps and no invented package amounts',()
 const {calorieEstimate}=await import(asModule(fs.readFileSync('src/calories.ts','utf8')));
 test('calories use quantities and serving count',()=>{assert.equal(calorieEstimate(['2 eggs','1 tbsp butter'],2),125);assert.equal(calorieEstimate(['½ cup peanut butter'],2),380)});
 test('calories do not invent unknown package or ingredient values',()=>{assert.equal(calorieEstimate(['1 box brownie mix'],16),null);assert.equal(calorieEstimate(['1 cup mystery powder'],4),null);assert.equal(calorieEstimate(['2 eggs'],0),null)});
+
+test('both plan trials use store duration and independent eligibility',()=>{
+ const intro={price:0,periodUnit:'WEEK',periodNumberOfUnits:1,cycles:1};
+ assert.equal(freeTrialLabel(intro,true),'7-day');
+ assert.equal(freeTrialLabel({...intro,periodUnit:'DAY',periodNumberOfUnits:3},true),'3-day');
+ assert.equal(freeTrialLabel(intro,false),null);
+ assert.equal(freeTrialLabel({...intro,periodUnit:'UNKNOWN'},true),null);
+});
+test('a changed offer requires another purchase decision',async()=>{
+ const {offerChanged}=await import(asModule(fs.readFileSync('src/paywallCopy.ts','utf8')));
+ const weekly={price:5.99,priceString:'$5.99',currencyCode:'USD'};
+ assert.equal(offerChanged(weekly,{...weekly},'3-day','3-day'),false);
+ assert.equal(offerChanged(weekly,weekly,null,null),false);
+ for(const [before,after] of [['3-day',null],[null,'3-day'],['7-day','3-day']]){
+  assert.equal(offerChanged(weekly,weekly,before,after),true);
+ }
+ for(const change of [{price:6.99},{priceString:'$6.99'},{currencyCode:'CAD'}]){
+  assert.equal(offerChanged(weekly,{...weekly,...change},null,null),true);
+ }
+});

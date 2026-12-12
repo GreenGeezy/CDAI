@@ -49,3 +49,31 @@
 
 .pro-benefits li>span:last-child{display:flex;flex-direction:column}.pro-benefits b{font-size:14px;font-weight:700;color:#22332a}.pro-benefits small{font-size:12px;color:#5d6b58;margin-top:2px}.native-paywall .plans .plan-note{font-size:12px;color:#5d6b58;margin-top:3px}.trial-timeline{list-style:none;margin:14px 0 0;padding:14px 16px;background:#eef2e4;border:1px solid #d5dfc7;border-radius:14px;display:grid;gap:10px}.trial-timeline li{display:grid;grid-template-columns:92px 1fr;gap:10px;font-size:12px;line-height:1.45;color:#3d4d3c}.trial-timeline b{color:#244d3a}.paywall-assurance{text-align:center;font-size:12px;font-weight:600;color:#3a5930;margin:6px 0 4px}.store-notice{padding:14px;background:#eef2e4;border:1px solid #d5dfc7;border-radius:12px;font-size:13px;margin:10px 0}.store-notice p{margin:0}.store-error{margin:10px 0}.paywall-skip{min-height:44px;margin-top:4px}.paywall-manage{display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;color:inherit}.upgrade-card{width:100%;text-align:left;display:flex;flex-direction:column;gap:6px;padding:18px;margin:14px 0;border-radius:18px;background:#244d3a;color:#fff;box-shadow:0 8px 20px #244d3a26}.upgrade-card .pro-mark{color:#cfe3bf}.upgrade-card b{font-size:16px;line-height:1.3}.upgrade-card small{font-size:12px;color:#dbe7d0}.pro-status{padding:16px 18px;margin:14px 0;border-radius:18px;background:#edf2e6;border:1px solid #cbd6c2}.pro-status p{margin:8px 0 0;font-size:13px;color:#3d4d3c}.inline-link{min-height:0;padding:0;font-size:inherit;color:#244d3a;font-weight:700;text-decoration:underline;text-underline-offset:3px}.feedback-panel .text-button{min-height:44px;display:flex;align-items:center;justify-content:center}
 .native-paywall h1{font-size:27px;line-height:1.15;letter-spacing:-1px;margin:10px 0 12px}.native-paywall .benefits{margin:12px 0;font-size:14px}.native-paywall .benefits li{margin:6px 0;min-height:0}.native-paywall .benefit-icon{flex-basis:34px;height:34px;font-size:18px}.native-paywall .plans{gap:8px}.native-paywall .plans>button{min-height:0;padding:12px 14px}.native-paywall .plans>button.selected{padding:11px 13px}.native-paywall .plans small{margin-top:3px}.native-paywall .primary{margin:12px 0 8px}.native-paywall .trial-timeline{margin:10px 0}@media(max-width:360px){.native-paywall h1{font-size:24px}.pro-benefits small{display:none}}
+
+/* First launch */
+.adult-note{font-size:14px;color:#425046;line-height:1.4;margin:14px 0}
+.first-batch .match-photo{position:relative;border-radius:24px;overflow:hidden}
+.match-photo img{width:100%;height:clamp(140px,25vh,240px);object-fit:cover;display:block}
+.match-photo span{position:absolute;left:14px;bottom:14px;background:#f1ffc4;color:#183e2b;border-radius:24px;font-weight:700;font-size:13px;padding:6px 12px}
+.first-batch h1{font-size:clamp(26px,7vw,34px);margin:16px 0 4px;letter-spacing:-1.3px}
+.first-batch p{margin:0;font-size:14px}
+.portion-card{background:#eaf0df;border-radius:22px;margin:18px 0;padding:14px}
+.portion-title,.portion-data{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.portion-title div{display:flex;background:#fffdf6;border-radius:24px}
+.portion-title button{min-width:44px;min-height:44px;border-radius:24px;font-weight:700}
+.portion-title button[aria-pressed=true]{background:#214d39;color:white}
+.portion-data{margin:12px 0}
+.portion-data span{flex:1;background:#fffdf6;border-radius:14px;padding:12px;font-size:13px;color:#234d39}
+.portion-data b{display:block;font-size:21px;letter-spacing:-.6px}
+.portion-card small{display:block;line-height:1.4;color:#425046}
+.first-batch .primary,.first-batch .text-button{margin:4px 0;min-height:46px;width:100%}
+.first-batch summary{padding:14px;text-align:center;cursor:pointer}
+.first-batch li{margin:8px 0}
+.native-paywall .plans b{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.native-paywall .plans button small:first-of-type{font-weight:700;font-size:16px;color:#163a28}
+.native-paywall .plans .trial-label{font-size:14px;font-weight:700;color:#205138}
+.native-paywall .billing{font-size:13px;line-height:1.4}
+@media(prefers-reduced-motion:reduce){.app *{animation:none!important;transition:none!important}}
+.first-batch details{margin:0}
+.first-batch .text-button,.native-paywall .paywall-skip{font-size:14px}
+.first-batch .portion-title button{padding:0}
