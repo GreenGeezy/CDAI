@@ -8,17 +8,18 @@ type Offering=Awaited<ReturnType<typeof Purchases.getOfferings>>;
 // Purchase and restore never require an InfuseKit account. sessionId is the
 // installation's silent session, when it is already available; the Apple
 // purchase sheet works without it.
-export function NativePaywall({sessionId,alreadyPro=false,onClose,onUnlocked}:{sessionId?:string|null;alreadyPro?:boolean;onClose:()=>void;onUnlocked:(restored:boolean)=>void}){
+export function NativePaywall({sessionId,alreadyPro=false,diet,onClose,onUnlocked}:{sessionId?:string|null;alreadyPro?:boolean;diet?:string[];onClose:()=>void;onUnlocked:(restored:boolean)=>void}){
  const transaction=useRef(false);
  const [offering,O]=useState<Offering|null>(null),[annual,A]=useState(true),[busy,B]=useState(false),[error,E]=useState(''),[notice,N]=useState(''),[trials,T]=useState<Record<string,string|null>>({}),[loading,L]=useState(true),[attempt,Retry]=useState(0);
  const packages=(value:Offering|null)=>{
   const yearly=value?.current?.annual,weekly=value?.current?.weekly;
-  // Suppress a product if its configured free period changes unexpectedly.
-  const matches=(intro:Parameters<typeof freeTrialLabel>[0],expected:string)=>
-   !intro||intro.price!==0||freeTrialLabel(intro,true)===expected;
+  // The store decides the free period. Hide a product only when its free
+  // period cannot be described accurately.
+  const readable=(intro:Parameters<typeof freeTrialLabel>[0])=>
+   !intro||intro.price!==0||freeTrialLabel(intro,true)!==null;
   return {
-   yearly:yearly?.product.identifier===ANNUAL_PRODUCT&&matches(yearly.product.introPrice,'7-day')?yearly:undefined,
-   weekly:weekly?.product.identifier===WEEKLY_PRODUCT&&matches(weekly.product.introPrice,'3-day')?weekly:undefined
+   yearly:yearly?.product.identifier===ANNUAL_PRODUCT&&readable(yearly.product.introPrice)?yearly:undefined,
+   weekly:weekly?.product.identifier===WEEKLY_PRODUCT&&readable(weekly.product.introPrice)?weekly:undefined
   };
  };
  useEffect(()=>{
@@ -94,5 +95,5 @@ export function NativePaywall({sessionId,alreadyPro=false,onClose,onUnlocked}:{s
    else E(restore?'Could not reach the App Store to restore. Check your connection and try again.':'Could not complete the App Store request. Check your subscriptions or restore before retrying.');
   }finally{transaction.current=false;B(false)}};
 
- return <PaywallView yearly={yearly} weekly={weekly} annual={annual} annualTrial={trials[ANNUAL_PRODUCT]} weeklyTrial={trials[WEEKLY_PRODUCT]} busy={busy} loading={loading} error={error} notice={notice} alreadyPro={alreadyPro} onSelect={value=>{if(!transaction.current){A(value);N('')}}} onPurchase={()=>transact()} onRestore={()=>transact(true)} onRetry={()=>Retry(n=>n+1)} onClose={()=>{if(!transaction.current)onClose()}}/>;
+ return <PaywallView diet={diet} yearly={yearly} weekly={weekly} annual={annual} annualTrial={trials[ANNUAL_PRODUCT]} weeklyTrial={trials[WEEKLY_PRODUCT]} busy={busy} loading={loading} error={error} notice={notice} alreadyPro={alreadyPro} onSelect={value=>{if(!transaction.current){A(value);N('')}}} onPurchase={()=>transact()} onRestore={()=>transact(true)} onRetry={()=>Retry(n=>n+1)} onClose={()=>{if(!transaction.current)onClose()}}/>;
 }

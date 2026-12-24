@@ -89,7 +89,7 @@ test('rating eligibility waits for repeat value and respects release and time li
  assert.equal(canAskForReview(store,now,false),false);
  assert.equal(canAskForReview(store,now,true),true);
  assert.equal(canAskForReview(store,now+day,false),true);
- store.setItem('infusekit-review-requested',JSON.stringify({release:'1.1.0',at:now}));
+ store.setItem('infusekit-review-requested',JSON.stringify({release:'1.2.0',at:now}));
  assert.equal(canAskForReview(store,now+150*day,true),false);
  store.setItem('infusekit-review-requested',JSON.stringify({release:'1.0',at:now}));
  assert.equal(canAskForReview(store,now+day,true),false);

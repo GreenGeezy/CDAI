@@ -2,7 +2,7 @@
 // StoreKit alone decides whether to show a sheet. No satisfaction or rating data.
 const reviewKey='infusekit-review-requested';
 const firstUseKey='infusekit-kitchen-first-use';
-const release='1.1.0';
+const release='1.2.0';
 type Store=Pick<Storage,'getItem'|'setItem'>;
 export function recordKitchenUse(store:Store,now:number){
  try{if(!store.getItem(firstUseKey))store.setItem(firstUseKey,String(now))}catch{}

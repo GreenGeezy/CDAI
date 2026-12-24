@@ -151,3 +151,23 @@
  .first-batch .portion-card {padding:10px}
  .first-batch .portion-title b {font-size:13px}
 }
+
+/* 1.2: way of eating, matched sample and seven-day trial */
+.pantry-hero .food-photo>.preset-image{width:100%;height:100%;aspect-ratio:auto;background-size:300% auto;background-position-y:88%}
+.mini-match>.preset-image{flex:0 0 52px;width:52px;height:52px;border-radius:12px}
+.eating-style h1{margin:14px 0 6px}
+.style-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 22px}
+.style-grid button{display:flex;align-items:center;gap:10px;text-align:left;min-height:60px;padding:10px 14px;border:1px solid #cbd7c2;border-radius:16px;background:#fffdf7;font-size:15px;font-weight:650;line-height:1.25;color:#22332a}
+.style-grid button span{flex:0 0 24px;height:24px;display:grid;place-items:center;border-radius:50%;border:1px solid #b9c7ae;font-size:14px;color:#315746}
+.style-grid button[aria-pressed=true]{background:#eaf4d6;border-color:#214d39;box-shadow:inset 0 0 0 1px #214d39}
+.style-grid button[aria-pressed=true] span{background:#214d39;border-color:#214d39;color:#fff}
+.first-batch .match-photo .preset-image{width:100%;aspect-ratio:auto;height:clamp(120px,21vh,210px);background-size:300% auto}
+.match-tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;padding:0}
+.first-batch .match-tags li{margin:0;padding:4px 10px;border-radius:14px;background:#dff0bb;color:#163a28;font-size:13px;font-weight:700}
+.first-batch .made-with{font-size:13px;line-height:1.45;color:#425046;margin:6px 0 0}
+.native-paywall .due-today{text-align:center;font-size:14px;font-weight:700;color:#205138;margin:0 0 6px}
+.pantry-hero .food-photo>small{top:10px;bottom:auto;left:12px;right:auto;font-size:10px}
+.first-batch .primary,.eating-style .primary{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2}
+@media(max-width:390px){.style-grid button{gap:8px;padding:10px;font-size:14px}}
+@media(max-height:700px){.first-batch .match-photo .preset-image{height:84px}.first-batch h1{font-size:23px}.style-grid{gap:8px;margin:14px 0 16px}.style-grid button{min-height:52px}}
+@media(max-width:340px){.style-grid{grid-template-columns:1fr}}

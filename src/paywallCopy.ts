@@ -9,15 +9,19 @@ export function freeTrialLabel(intro:Intro|null|undefined, eligible:boolean):str
 }
 // '3-day' -> '3 days', '1-week' -> '1 week'
 export function trialDuration(label:string):string{const [count,unit]=label.split('-');return `${count} ${unit}${count==='1'?'':'s'}`}
-export function paywallHeading(_hasPreferences?:boolean){
- return 'Make the recipe yours.';
+const headings:[string,string][]=[['Lower sugar','Lower-sugar'],['Vegan','Vegan'],['Keto','Keto'],['Gluten-free','Gluten-free'],['Dairy-free','Dairy-free'],['High protein','High-protein'],['Mediterranean','Mediterranean'],['Paleo','Paleo'],['Vegetarian','Vegetarian']];
+// Speaks to the way of eating chosen before the sample. Never a health claim.
+export function paywallHeading(diet:string[]=[]){
+ const match=headings.find(([name])=>diet.includes(name));
+ return (match?match[1]:'Homemade')+' edibles, made your way.';
 }
 // What InfuseKit Pro unlocks. Copy deliberately states no recipe or AI-request
 // counts: the server allowance (convex/allowance.ts) can be raised without an app
 // update. Never describe AI recipes as unlimited while an allowance is enforced.
 export const proBenefits:[string,string,string][]=[
- ['▦','Estimate THC and CBD per piece','Use your label, batch size and cut.'],
- ['✦','Find recipes for your pantry','Scan or type ingredients. AI usage limits apply.'],
+ ['✓','Recipes for how you eat','Lower sugar, vegan, gluten-free, keto and more.'],
+ ['▦','THC and CBD in every piece','Estimates from your label, batch size and cut.'],
+ ['✦','Cook with what you have','Scan or type ingredients. AI usage limits apply.'],
  ['⇄','Repeat your best batches','Save notes and compare batches side by side.'],
 ];
 // Weekly equivalent of a yearly price, in the store currency. Shown only as a

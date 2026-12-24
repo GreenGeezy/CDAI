@@ -27,6 +27,9 @@ test('old onboarding progress, expired sessions and unexpected navigation cannot
   assert.equal(screenFor(route,true,false),'paywall');
   assert.equal(screenFor(route,false,true),'welcome');
  }
- assert.equal(screenFor('first',true,false),'first');
- assert.equal(screenFor('first',true,true),'create');
+ for(const open of ['goals','first']){
+  assert.equal(screenFor(open,true,false),open);
+  assert.equal(screenFor(open,true,true),'create');
+  assert.equal(screenFor(open,false,false),'welcome');
+ }
 });

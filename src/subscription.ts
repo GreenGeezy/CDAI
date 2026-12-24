@@ -16,6 +16,6 @@ export function activeUntil(info:Info|null|undefined,now:number){
 
 export function screenFor(request:string,adult:boolean,subscribed:boolean){
  if(!adult)return 'welcome';
- if(!subscribed)return request==='first'?'first':'paywall';
- return ['welcome','adult','first'].includes(request)?'create':request;
+ if(!subscribed)return ['goals','first'].includes(request)?request:'paywall';
+ return ['welcome','adult','goals','first'].includes(request)?'create':request;
 }
