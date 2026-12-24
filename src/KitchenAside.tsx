@@ -11,8 +11,8 @@ const stories:Record<string,[string,string,number]>={
  paywall:['Keep what','worked.',3]
 };
 export function KitchenAside({page,tile}:{page:string;tile?:number}){
- const [heading,accent,image]=stories[page]||['Your next','homemade edible.',0];
- const photo=(page==='recipe'||page==='cook')&&tile!=null?tile:image;
+ const [heading,accent,image]=stories[page]||['Your next','homemade edible.',3];
+ const photo=['first','recipe','cook'].includes(page)&&tile!=null?tile:image;
  return <aside className="desktop-story">
   <div className="wordmark"><img className="brand-icon" src="/images/infusekit-icon-v3.png" alt=""/>infusekit</div>
   <h2>{heading}<br/><em>{accent}</em></h2>
