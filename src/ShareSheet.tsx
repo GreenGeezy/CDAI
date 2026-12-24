@@ -15,7 +15,7 @@ export function ShareSheet({card,onClose,onMessage}:{card:Card;onClose:()=>void;
   return()=>{live=false;document.removeEventListener('keydown',key);document.body.style.overflow=scroll;before?.focus?.({preventScroll:true})}},[]);
  const label=card.kind==='label';
  const send=async()=>{if(busy)return;setBusy(true);
-  const result=await share({title:card.title,text:card.text,from:card.kind,image,name:card.name});setBusy(false);
+  const result=await share({title:card.title,text:card.text,from:card.kind,alone:label,image,name:card.name});setBusy(false);
   if(result==='cancelled')return;
   if(result==='shared')funnel(label?'label_shared':'recipe_shared');
   onClose();onMessage(result==='shared'?(label?'Your label is ready.':'Recipe sent.'):result==='copied'?'Copied. Paste it anywhere.':'Sharing isn’t available right now. Please try again.')};

@@ -10,7 +10,9 @@ const cancelled=(e:unknown)=>/cancel|abort|dismiss/i.test(e instanceof Error?e.n
 
 // Opens the system share sheet. A picture that cannot be attached never blocks
 // the message, and a missing share sheet falls back to the clipboard.
-export async function share({title,text,from,image,name='infusekit'}:{title:string;text:string;from:Campaign;image?:string|null;name?:string}):Promise<ShareResult>{
+// A label travels alone, because Apple offers Save Image and Print for a picture
+// without words. Its name and QR code are part of the picture.
+export async function share({title,text,from,image,alone=false,name='infusekit'}:{title:string;text:string;alone?:boolean;from:Campaign;image?:string|null;name?:string}):Promise<ShareResult>{
  const message=text.trim()+'\n\n'+appLink(from);
  if(Capacitor.isNativePlatform()){
   let files:string[]|undefined;
@@ -20,7 +22,7 @@ export async function share({title,text,from,image,name='infusekit'}:{title:stri
     files=[saved.uri];
    }catch{/* Send the words alone. */}
   }
-  try{await Share.share({title,text:message,dialogTitle:title,...(files?{files}:{})});return 'shared'}
+  try{await Share.share({title,dialogTitle:title,...(files&&alone?{}:{text:message}),...(files?{files}:{})});return 'shared'}
   catch(e){if(cancelled(e))return 'cancelled'}
   if(files)try{await Share.share({title,text:message,dialogTitle:title});return 'shared'}catch(e){if(cancelled(e))return 'cancelled'}
  }else if(typeof navigator.share==='function'){

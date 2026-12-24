@@ -221,3 +221,7 @@
 @media(max-height:600px) and (max-width:360px){.native-paywall .plan-caption{display:none}.native-paywall .benefits{margin:6px 0}.native-paywall .benefits li{margin:3px 0}.native-paywall h1{margin:6px 0 8px}}
 .ingredient-selected:empty{display:none}
 h1,h2{text-wrap:balance}
+/* The tab bar stays at the bottom of short pages. */
+.app{display:flex;flex-direction:column}.app>main{flex:1 0 auto;width:100%;min-width:0}.app>header,.app>nav{flex:none}
+.pick-row button{flex-basis:min(43%,230px)}
+.calc-results .estimate-grid{margin-top:14px}

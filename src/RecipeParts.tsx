@@ -27,6 +27,9 @@ export function Checklist({items,onSend}:{items:string[];onSend?:(items:string[]
  })}</ul>{onSend&&missing.length>0&&<button className="text-button list-send" onClick={()=>onSend(missing)}>{ready.length?'Send what I still need':'Send as a shopping list'}</button>}</>;
 }
 
+// Keeps ranges such as 12–15 on one line.
+export const keepRanges=(text:string)=>text.replace(/(\d)([–-])(\d)/g,'$1\u2060$2\u2060$3');
+
 export function CookProgress({step,total}:{step:number;total:number}){
  return <>
   <div className="cook-progress" role="progressbar" aria-label="Cooking progress" aria-valuemin={0} aria-valuemax={total} aria-valuenow={step+1}>{Array.from({length:total},(_,i)=><span key={i} className={i<=step?'done':''}/>)}</div>
