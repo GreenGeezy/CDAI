@@ -32,3 +32,10 @@ test('every shared link opens InfuseKit and names its source',()=>{for(const fro
 test('long words and lists stay inside the card',()=>{const c={measureText:t=>({width:t.length*10})};
  assert.deepEqual(wrap(c,'one two three',70,3),['one two','three']);const cut=wrap(c,'aa bb cc dd ee ff gg',50,2);assert.equal(cut.length,2);assert.ok(cut[1].endsWith('…')&&cut[1].length<=5)});
 test('the paywall shows four different recipes that fit first',()=>{for(const diet of [[],...eatingStyles.map(s=>[s]),['Keto','Vegan']]){const picks=paywallPicks(diet);assert.equal(new Set(picks.map(p=>p.id)).size,4,String(diet))}assert.ok(paywallPicks(['Vegan']).every(p=>p.tags.includes('Vegan')))});
+
+test('only known App Store links open a place in the app',async()=>{
+ const {targetFor}=await server.ssrLoadModule('/src/services/links.ts');
+ assert.deepEqual(targetFor('infusekit://lower-sugar'),{page:'library',tag:'Lower sugar',diet:'Lower sugar'});
+ assert.equal(targetFor('infusekit://butter/').tag,'Preparation');assert.equal(targetFor('INFUSEKIT://calculator').page,'calculator');
+ for(const bad of ['','infusekit://','infusekit://kitchen','infusekit://constructor','https://lower-sugar','infusekit://lower-sugar?x=1','javascript:alert(1)'])assert.equal(targetFor(bad),null,bad);
+});

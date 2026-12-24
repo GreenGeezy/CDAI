@@ -1,4 +1,4 @@
-// Only a completed cooking session with a successful device save qualifies.
+// Only a finished batch qualifies: a successful device save, or its label just sent.
 // StoreKit alone decides whether to show a sheet. No satisfaction or rating data.
 const reviewKey='infusekit-review-requested';
 const firstUseKey='infusekit-kitchen-first-use';

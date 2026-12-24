@@ -15,8 +15,8 @@ function Cards({recipes,onSelect}:{recipes:Preset[];onSelect:(recipe:Preset)=>vo
   </button>;
  })}</div>;
 }
-export function PresetLibrary({onSelect,diet=[],avoid=[]}:{onSelect:(recipe:Preset)=>void;diet?:string[];avoid?:string[]}){
- const [search,Search]=useState(''),[tag,Tag]=useState('All');
+export function PresetLibrary({onSelect,start='All',diet=[],avoid=[]}:{onSelect:(recipe:Preset)=>void;start?:string;diet?:string[];avoid?:string[]}){
+ const [search,Search]=useState(''),[tag,Tag]=useState(start);
  const wanted=wantedDiets(diet);
  // The visitor's own ways of eating come first in the filter row.
  const tags=['All',...filters.filter(t=>wanted.includes(t)),...filters.filter(t=>!wanted.includes(t))];
