@@ -1,5 +1,17 @@
 import {presets,type Preset} from './presets';
 export const matchesDiet=(p:Preset,d:string):boolean=>d==='Pescatarian'||d==='Vegetarian'?p.tags.includes('Vegetarian')||p.tags.includes('Vegan'):d==='Lower sugar'?p.tags.includes('Lower sugar'):d==='High protein'?['egg-bites','yogurt-bowl'].includes(p.id):p.tags.includes(d);
+export const timeLabel=(minutes:number):string=>minutes<120?minutes+' min':Math.round(minutes/60*2)/2+' hr';
+// Ways of eating that can be matched to a recipe. Organic describes shopping.
+export const wantedDiets=(diet:string[]):string[]=>diet.filter(d=>!['No preference','Prefer organic'].includes(d));
+export const fitsAll=(p:Preset,wanted:string[],avoid:string[]):boolean=>wanted.every(d=>matchesDiet(p,d))&&!p.allergens.some(a=>avoid.includes(a));
+// Home suggestions: best diet fit first, and never a recipe with an avoided allergen.
+export function picksFor(all:Preset[],diet:string[],avoid:string[],count=6):Preset[]{
+ const wanted=wantedDiets(diet),safe=all.filter(p=>fitsAll(p,[],avoid));
+ if(!wanted.length)return safe.slice(0,count);
+ const score=(p:Preset)=>wanted.filter(d=>matchesDiet(p,d)).length;
+ const full=safe.filter(p=>score(p)===wanted.length);
+ return (full.length?full:safe.filter(p=>score(p)>0).sort((a,b)=>score(b)-score(a))).slice(0,count);
+}
 function rankedRecipes(raw:string):Preset[]{
  let input:{pantry?:unknown;diet?:unknown;avoid?:unknown;other?:unknown}={pantry:raw};
  try{const parsed=JSON.parse(raw);if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))input=parsed}catch{}

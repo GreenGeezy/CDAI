@@ -58,11 +58,15 @@ test('the sample only claims the eating styles its recipe really fits',()=>{
   assert.ok(recipe.tile>=0,style+' needs a photo');
   assert.deepEqual(matched,style==='Prefer organic'?[]:[style]);
  }
- const mixed=sampleFor(['Keto','Vegan']);
+ const both=sampleFor(['Keto','Vegan']);
+ assert.equal(both.recipe.id,'lime-guacamole');
+ assert.deepEqual(both.matched,['Keto','Vegan']);
+ // No recipe is both: only the style that really fits is named.
+ const mixed=sampleFor(['High protein','Vegan']);
  assert.equal(mixed.matched.length,1);
  assert.equal(sampleFor(['Lower sugar','Vegan','Gluten-free','Dairy-free']).recipe.id,'chia-pudding');
  const html=render(FirstBatch,{sample:mixed,pieces:12});
- assert.doesNotMatch(html,/✓ Vegan[^]*✓ Keto|✓ Keto[^]*✓ Vegan/);
+ assert.doesNotMatch(html,/✓ Vegan[^]*✓ High protein|✓ High protein[^]*✓ Vegan/);
  for(const servings of [2,6,12,16])for(const cut of sampleCuts(servings))assert.ok(Number.isInteger(cut)&&cut>=2&&cut<=64);
 });
 test('eating styles are toggles and the paywall speaks to the first supported answer',()=>{

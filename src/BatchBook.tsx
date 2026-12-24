@@ -1,5 +1,6 @@
 import React,{useState,useEffect,useRef} from 'react';
 import {calculateBatch,type BatchInput} from './batchCalculation';
+import type {Card} from './shareContent';
 
 type Entry={id:string;recipe:{title:string;tile?:number;preparation?:boolean};batch:BatchInput|null;savedAt?:number;memo?:string};
 function date(row:Entry){
@@ -26,7 +27,7 @@ function Note({row,save}:{row:Entry;save:(value:string)=>boolean}){
   <small role="status">{status}</small>
  </details>
 }
-export function BatchBook<T extends Entry>({rows,open,save}:{rows:T[];open:(row:T)=>void;save:(id:string,text:string)=>boolean}){
+export function BatchBook<T extends Entry>({rows,open,save,label,send,show}:{rows:T[];open:(row:T)=>void;save:(id:string,text:string)=>boolean;label?:(row:T)=>Card|null;send?:(row:T)=>Card;show?:(card:Card)=>void}){
  const [chosen,choose]=useState<string[]>([]);
  const pair=useRef<HTMLElement>(null);
  useEffect(()=>{if(chosen.length===2)pair.current?.scrollIntoView({block:'center'})},[chosen]);
@@ -49,6 +50,7 @@ export function BatchBook<T extends Entry>({rows,open,save}:{rows:T[];open:(row:
    <Note row={row} save={value=>save(row.id,value)}/>
    <div className="book-actions">
     <button onClick={()=>open(row)}>Make again →</button>
+    {show&&(()=>{const made=label?.(row);if(made)return <button onClick={()=>show(made)}>Make a label</button>;return send?<button onClick={()=>show(send(row))}>Send recipe</button>:null})()}
     {comparable.length>=2&&row.batch&&!row.recipe.preparation&&<button aria-pressed={chosen.includes(row.id)} onClick={()=>choose(ids=>ids.includes(row.id)?ids.filter(id=>id!==row.id):[...ids.slice(-1),row.id])}>{chosen.includes(row.id)?'✓ Selected':'Compare'}</button>}
    </div>
   </article>)}

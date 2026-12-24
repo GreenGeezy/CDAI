@@ -4,7 +4,7 @@ import {matchesDiet} from './recipeMatching';
 // so an answer here is already saved when someone subscribes.
 export const eatingStyles=['Lower sugar','Vegan','Gluten-free','Dairy-free','Keto','High protein','Mediterranean','Prefer organic'];
 // Photographed recipes, best introduction first.
-const order=['almond-cookies','chia-pudding','oat-bites','yogurt-bowl','egg-bites','vegan-cookies','gf-brownies'];
+const order=['almond-cookies','chia-pudding','oat-bites','yogurt-bowl','egg-bites','vegan-cookies','gf-brownies','berry-overnight-oats','banana-oat-cookies','lime-guacamole','olive-oil-hummus','yogurt-berry-bark','crunchy-chickpeas'];
 const byId=(id:string)=>presets.find(p=>p.id===id)!;
 export type Sample={recipe:Preset;matched:string[]};
 export function sampleFor(diet:string[]):Sample{

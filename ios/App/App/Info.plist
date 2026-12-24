@@ -5,7 +5,7 @@
     <key>ITSAppUsesNonExemptEncryption</key>
     <false/>
     <key>NSPhotoLibraryAddUsageDescription</key>
-    <string>Photo access supports selecting your pantry image. InfuseKit does not automatically save photos.</string>
+    <string>Save a recipe card or batch label to your photos when you choose Save Image.</string>
     <key>NSCameraUsageDescription</key>
     <string>Take a pantry photo to identify ingredients for your recipe.</string>
     <key>NSPhotoLibraryUsageDescription</key>

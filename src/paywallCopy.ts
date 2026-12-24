@@ -20,9 +20,9 @@ export function paywallHeading(diet:string[]=[]){
 // update. Never describe AI recipes as unlimited while an allowance is enforced.
 export const proBenefits:[string,string,string][]=[
  ['✓','Recipes for how you eat','Lower sugar, vegan, gluten-free, keto and more.'],
- ['▦','THC and CBD in every piece','Estimates from your label, batch size and cut.'],
- ['✦','Cook with what you have','Scan or type ingredients. AI usage limits apply.'],
- ['⇄','Repeat your best batches','Save notes and compare batches side by side.'],
+ ['▦','Know what’s in every piece','THC and CBD estimates from your label and batch.'],
+ ['✦','Use what’s in your kitchen','Scan or type ingredients. AI usage limits apply.'],
+ ['⇄','Make your best batch again','Save notes, compare batches and make labels.'],
 ];
 // Weekly equivalent of a yearly price, in the store currency. Shown only as a
 // secondary comparison beside the full billed amount.

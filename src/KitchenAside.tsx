@@ -8,7 +8,7 @@ const stories:Record<string,[string,string,number]>={
  kitchen:['Your own','recipe book.',4],
  calculator:['See the','whole batch.',0],
  create:['Start with','your pantry.',-1],
- paywall:['Keep what','worked.',3]
+ paywall:['Made for how','you eat.',3]
 };
 export function KitchenAside({page,tile}:{page:string;tile?:number}){
  const [heading,accent,image]=stories[page]||['Your next','homemade edible.',3];
